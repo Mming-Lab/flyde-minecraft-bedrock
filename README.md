@@ -42,4 +42,4 @@ See [USAGE.md](USAGE.md) for detailed usage instructions.
 
 [PolyForm Noncommercial License 1.0.0](LICENSE.md) — Free for noncommercial use (individuals, schools, nonprofits, etc.) indefinitely. For commercial use, please contact Mming Lab. Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-If you build something with this and share it (a video, blog post, etc.), a mention of Mming Lab / flyde-minecraft-bedrock would be appreciated!
+Creating videos, live streams, and articles about this software — including monetized ones — is explicitly permitted. See [CONTENT-POLICY.md](CONTENT-POLICY.md) for details. A mention of Mming Lab / flyde-minecraft-bedrock would be appreciated!

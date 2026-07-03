@@ -42,4 +42,4 @@ Minecraft Education Edition / Bedrock Edition を、ビジュアルフロープ�
 
 [PolyForm Noncommercial License 1.0.0](LICENSE.md) — 非商用目的（個人・学校・公的機関等）であれば無期限に無料です。商用利用をご希望の場合は Mming Lab にご連絡ください。コントリビューションも歓迎します。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
 
-これを使って何かを作って公開する場合（動画やブログ記事など）、Mming Lab / flyde-minecraft-bedrock への言及をいただけると嬉しいです！
+本ソフトウェアを使った動画・配信・記事などのコンテンツ制作は、収益化を含めて明示的に許可しています。詳しくは [CONTENT-POLICY.ja.md](CONTENT-POLICY.ja.md) を参照してください。Mming Lab / flyde-minecraft-bedrock への言及をいただけると嬉しいです！
