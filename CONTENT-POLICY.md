@@ -18,7 +18,7 @@ Credit (a mention of Mming Lab / flyde-minecraft-bedrock or a link to this repos
 The following are outside the scope of this policy and remain governed by [LICENSE.md](LICENSE.md):
 
 - Selling the software itself, or redistributing it for commercial purposes
-- Offering paid services built on this software (paid classes, corporate training, contract development, etc.) — these count as commercial use, so please contact Mming Lab
+- Offering paid services built on this software (paid classes, corporate training, contract development, etc.)
 - Presenting your content as official or endorsed by Mming Lab
 
 ## Notes

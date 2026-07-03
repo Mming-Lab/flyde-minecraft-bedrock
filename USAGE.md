@@ -81,4 +81,6 @@ The [examples/](examples/) folder contains ready-to-try sample flows. Copy them 
 
 ## About the license
 
-This package is provided under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). It's free to use indefinitely for non-commercial purposes (personal learning, hobby use, schools, nonprofits, etc.). For commercial use (such as for-profit educational businesses like programming schools), please contact Mming Lab.
+This package is provided under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). It's free to use indefinitely for non-commercial purposes (personal learning, hobby use, schools, nonprofits, etc.). Commercial use (including for-profit educational businesses like programming schools) is not permitted.
+
+Note that creating videos, live streams, and articles about this software — including monetized ones — is explicitly permitted. See [CONTENT-POLICY.md](CONTENT-POLICY.md) for details.
