@@ -1,5 +1,13 @@
 import type { CodeNode } from '@flyde/core'
 import { BLOCK_ID_TO, ITEM_ID_TO, MOB_ID_TO, getEnumLabel } from '../../utils/_catalog.ts'
+import { ENUM_KINDS } from '../_enums.ts'
+
+/** LocaleName だけ先頭3つのラベルが "... ID" になっている（公開面なので維持） */
+const CATALOG_LABELS: Record<string, string> = {
+  block: 'Block ID',
+  item:  'Item ID',
+  mob:   'Mob ID',
+}
 
 const STYLE = { color: '#767676' }
 
@@ -15,20 +23,12 @@ export const LocaleName: CodeNode = {
       description: 'Lookup type',
       defaultValue: 'block',
       editorType: 'select',
+      // 先頭3つのラベルだけ Selector と異なる（"Block" ではなく "Block ID"）。
+      // 公開面なので現行の文字列を維持する。
       editorTypeData: {
-        options: [
-          { label: 'Block ID',         value: 'block' },
-          { label: 'Item ID',          value: 'item' },
-          { label: 'Mob ID',           value: 'mob' },
-          { label: 'Travel Method',    value: 'TravelMethod' },
-          { label: 'Teleport Cause',   value: 'TeleportCause' },
-          { label: 'Mob Interaction',  value: 'MobInteraction' },
-          { label: 'Item Use Method',  value: 'ItemUseMethod' },
-          { label: 'Item Acq Method',  value: 'ItemAcqMethod' },
-          { label: 'Equip Slot',       value: 'EquipSlot' },
-          { label: 'Block Break',      value: 'BlockBreakMethod' },
-          { label: 'Block Place',      value: 'BlockPlaceMethod' },
-        ],
+        options: ENUM_KINDS.map(o =>
+          CATALOG_LABELS[o.value] ? { value: o.value, label: CATALOG_LABELS[o.value] } : o
+        ),
       },
     },
   },
