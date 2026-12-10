@@ -2,9 +2,11 @@ import {
   ServerEvent,
   type ItemAcquiredSignal,
   type ItemCraftedSignal,
+  type ItemDroppedSignal,
   type ItemEquippedSignal,
   type ItemInteractedSignal,
   type ItemSmeltedSignal,
+  type ItemUsedSignal,
   type ItemTradedSignal,
 } from 'socket-be'
 import { defineEventNode } from '../_define.ts'
@@ -112,5 +114,39 @@ export const OnItemTraded = defineEventNode<ItemTradedSignal>({
     o.payment_b.next(ev.itemTypeB ?? null)
     o.player_xp.next(ev.playerEmeraldCount)
     o.villager_xp.next(ev.traderEmeraldCount)
+  },
+})
+
+export const OnItemUsed = defineEventNode<ItemUsedSignal>({
+  id: 'OnItemUsed',
+  description: 'プレイヤーがアイテムを使ったとき発火する',
+  event: ServerEvent.ItemUsed,
+  outputs: {
+    item:       { description: 'Item type → pass to item type info node' },
+    use_action: { description: 'How the item was used (Eat / Attack / Throw etc.)' },
+    count:      { description: 'Number of items used' },
+    player:     { description: 'WorldPlayer object → pass to player info node' },
+  },
+  emit: (ev, o) => {
+    o.item.next(ev.item)
+    o.use_action.next(toEnumString('ItemUseAction', ev.useMethod))
+    o.count.next(ev.count)
+    o.player.next(ev.rawPlayer)
+  },
+})
+
+export const OnItemDropped = defineEventNode<ItemDroppedSignal>({
+  id: 'OnItemDropped',
+  description: 'プレイヤーがアイテムを捨てたとき発火する',
+  event: ServerEvent.ItemDropped,
+  outputs: {
+    item:   { description: 'Item type → pass to item type info node' },
+    count:  { description: 'Number of items dropped' },
+    player: { description: 'WorldPlayer object → pass to player info node' },
+  },
+  emit: (ev, o) => {
+    o.item.next(ev.item)
+    o.count.next(ev.count)
+    o.player.next(ev.rawPlayer)
   },
 })

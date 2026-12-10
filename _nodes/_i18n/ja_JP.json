@@ -2038,5 +2038,138 @@
         "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
       }
     }
+  },
+  "OnMobKilled": {
+    "displayName": "モブ討伐時",
+    "menuDisplayName": "ﾓﾌﾞ討伐時",
+    "description": "プレイヤーがモブを倒したときに発火する",
+    "inputs": {
+      "world": {
+        "name": "ワールド",
+        "description": "Minecraft接続ノードのワールド出力"
+      }
+    },
+    "outputs": {
+      "victim": {
+        "name": "倒した相手",
+        "description": "倒したモブ（モブ情報ノードへ）"
+      },
+      "player": {
+        "name": "ﾌﾟﾚｲﾔｰ",
+        "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+      },
+      "weapon": {
+        "name": "武器",
+        "description": "[null可] とどめに使ったアイテム。素手ならnull"
+      },
+      "kill_method": {
+        "name": "倒し方",
+        "description": "death cause の名前（攻撃・飛び道具など）"
+      },
+      "is_monster": {
+        "name": "敵性",
+        "description": "倒した相手が敵対モブかどうか（true/false）"
+      },
+      "armor": {
+        "name": "防具",
+        "description": "相手が着けていた防具 {head, torso, legs, feet, body}"
+      }
+    }
+  },
+  "OnEntitySpawned": {
+    "displayName": "出現時",
+    "menuDisplayName": "出現時",
+    "description": "エンティティが出現したときに発火する",
+    "inputs": {
+      "world": {
+        "name": "ワールド",
+        "description": "Minecraft接続ノードのワールド出力"
+      }
+    },
+    "outputs": {
+      "entity_type": {
+        "name": "種類",
+        "description": "出現したエンティティの種類名"
+      },
+      "spawn_type": {
+        "name": "出現種別",
+        "description": "出現の種別番号（2 = summonコマンド）"
+      },
+      "player": {
+        "name": "ﾌﾟﾚｲﾔｰ",
+        "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+      }
+    }
+  },
+  "OnItemUsed": {
+    "displayName": "ｱｲﾃﾑ使用時",
+    "menuDisplayName": "ｱｲﾃﾑ使用時",
+    "description": "プレイヤーがアイテムを使ったときに発火する",
+    "inputs": {
+      "world": {
+        "name": "ワールド",
+        "description": "Minecraft接続ノードのワールド出力"
+      }
+    },
+    "outputs": {
+      "item": {
+        "name": "ｱｲﾃﾑ",
+        "description": "アイテム種別 → アイテム情報ノードへ"
+      },
+      "use_action": {
+        "name": "使い方",
+        "description": "アイテムの使われ方（食べる・攻撃・投げるなど）"
+      },
+      "count": {
+        "name": "個数",
+        "description": "使った個数"
+      },
+      "player": {
+        "name": "ﾌﾟﾚｲﾔｰ",
+        "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+      }
+    }
+  },
+  "OnItemDropped": {
+    "displayName": "ｱｲﾃﾑ投棄時",
+    "menuDisplayName": "ｱｲﾃﾑ投棄時",
+    "description": "プレイヤーがアイテムを捨てたときに発火する",
+    "inputs": {
+      "world": {
+        "name": "ワールド",
+        "description": "Minecraft接続ノードのワールド出力"
+      }
+    },
+    "outputs": {
+      "item": {
+        "name": "ｱｲﾃﾑ",
+        "description": "アイテム種別 → アイテム情報ノードへ"
+      },
+      "count": {
+        "name": "個数",
+        "description": "捨てた個数"
+      },
+      "player": {
+        "name": "ﾌﾟﾚｲﾔｰ",
+        "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+      }
+    }
+  },
+  "OnEndOfDay": {
+    "displayName": "1日の終わり",
+    "menuDisplayName": "1日の終わり",
+    "description": "ゲーム内の1日が終わったときに発火する",
+    "inputs": {
+      "world": {
+        "name": "ワールド",
+        "description": "Minecraft接続ノードのワールド出力"
+      }
+    },
+    "outputs": {
+      "player": {
+        "name": "ﾌﾟﾚｲﾔｰ",
+        "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+      }
+    }
   }
 }

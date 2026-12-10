@@ -1,35 +1,35 @@
 {
   "activeLocale": "ja_JP",
   "localeHashes": {
-    "bg_BG": "1d20089032dbfe5595800627b4c242f5c6b209d4",
-    "cs_CZ": "f34d0ebc6c9f810b7645b4ff4c8e3f638e0d9ee9",
-    "da_DK": "41607dfda1137bbf46632ab318e3766b9f621d64",
-    "de_DE": "926608f05f405b4d9f59493de16b3cee5757590e",
-    "el_GR": "5430e0ef5831aa31468f3147e8ee14a10fc1c3ed",
-    "en_GB": "f47e76c90e42bc3a1165f475600d63b9ae5f86ad",
-    "en_US": "65be3a5c247c7d94a2ff1e71822e9531d365d53c",
-    "es_ES": "c33fb8e6985f04a10faca4ca9ab164b29bdf97d5",
-    "es_MX": "c33fb8e6985f04a10faca4ca9ab164b29bdf97d5",
-    "fi_FI": "ceb2ce9599bdc1935db130d83a3958afeb86ac67",
-    "fr_CA": "9bc4e9e34bef260d7c1a3a992d3bf260aa06b31b",
-    "fr_FR": "9bc4e9e34bef260d7c1a3a992d3bf260aa06b31b",
-    "hu_HU": "0c3f51972c5003eb41aa833c19e5884dccaaeb6f",
-    "id_ID": "b3686409f9745a1b2569562821bb8d501c8bf63e",
-    "it_IT": "67cf12676666ee5fa6faeda56431960eed1bee97",
-    "ja_JP": "62fd1b24f6687f2b31c71b8cdf1e8e49f9774599",
-    "ko_KR": "ed599cb73c1abb8fd0e47ea1e9f43363ec2f238f",
-    "nb_NO": "f9d54f115e7ebec9685d07cf5c14dec74276d37d",
-    "nl_NL": "2c580ecef2c81ce2d2dc75d653e5e6a06f4a2ba0",
-    "pl_PL": "1cf544071a4eda8620fc113c5f0142cfd1232693",
-    "pt_BR": "f6da1a6caae28d3c2fabe11e654d46d6ac965404",
-    "pt_PT": "44845e3f616e47f1f526f2c66d287e4eefbd1519",
-    "ru_RU": "13592d5dabea1842369b0d44dea6e87d63320304",
-    "sk_SK": "db7a1584395d1b1855032b9e49154ee0c19a290c",
-    "sv_SE": "5264c94c91eab5120a8c33a86808b2f4daea09a7",
-    "tr_TR": "bd9da24449cca14eddf6217f0d301e1610ec369b",
-    "uk_UA": "ff21b7d767d3a1d1f7e94dd9a1d05d968e6070e6",
-    "zh_CN": "64c62fb96b20082254de12237d999d4767554952",
-    "zh_TW": "8f9bdc35603e48dac6293479072cb6fc5f15c2b8"
+    "bg_BG": "a0ba4681dac8d6387fd63a12a9c8ed61ab589dd8",
+    "cs_CZ": "4f23a0aa903a375c1f02051e8a2675555b6b8659",
+    "da_DK": "31fb27866fd82a4a005b46116bef164645440415",
+    "de_DE": "94c6e38676ba586965367a2c4e7cb2e825953de5",
+    "el_GR": "ba3c94f7af15dece3cfcab1ab600f98d2c2aa17a",
+    "en_GB": "c2b5c3cee26c66cd59eff575b534ae952cefd2ac",
+    "en_US": "dee9d51b093c9bfe512ea5af45e78e9da0da484d",
+    "es_ES": "8f3ada3a479932206c2df42dd7a0d3f1051dc424",
+    "es_MX": "8f3ada3a479932206c2df42dd7a0d3f1051dc424",
+    "fi_FI": "f8cb64fc9665f1607eafc72dfafe067c2c1d4181",
+    "fr_CA": "fe5b07fcb5d8fd827cd9256322cb0236a41a12bb",
+    "fr_FR": "fe5b07fcb5d8fd827cd9256322cb0236a41a12bb",
+    "hu_HU": "4357fcc6b4f4237ec18c99995f537111b434543a",
+    "id_ID": "3f324a06ec220122abc874f64033aaac4fedc49b",
+    "it_IT": "a98de38b5383fea67a91102fa00f4febc079cac9",
+    "ja_JP": "8cd8fa5c8a67dd0670f196a7dc611c1f6f021c45",
+    "ko_KR": "280c84a0d477fa28f361ebae0b26c36d6aca93ab",
+    "nb_NO": "12bad120c89c30e6d30bce229ef94f2a1725ca7c",
+    "nl_NL": "48fc45fe15557f4a4d5f9d7f8377a13ada4d0b85",
+    "pl_PL": "8455377de6de6e489a070f1ac80d4a86b5fd5951",
+    "pt_BR": "b361357a284e09fb3489f100fdbbfb99ea26a7ad",
+    "pt_PT": "6c6626d5f89b9eb5629063161374208a5e7eb638",
+    "ru_RU": "fe55a91a960d765707fce6175bc3812072ccf0d5",
+    "sk_SK": "bd7c8587461bdf2fd646ac548d48aac6e4e40c97",
+    "sv_SE": "f00a98d7cf9efe6e9ec3e7d44f8042171ceb4c92",
+    "tr_TR": "52dde9ff4ca5e545a3b04a3dc27a5609dd1f8737",
+    "uk_UA": "7973bf1be41b28266fe6200ed02e27b6222501d9",
+    "zh_CN": "dc3e6d1177da15caf6d11e188eb35c71cbf06d7c",
+    "zh_TW": "1d951e9916d4ddb54e0e2c3084e9089e3b0f677b"
   },
   "detail": {
     "en_US": {
@@ -408,6 +408,31 @@
           }
         ]
       },
+      "OnEndOfDay": {
+        "nodeId": "OnEndOfDay",
+        "displayName": "On End Of Day",
+        "menuDisplayName": "OnEndOfDay",
+        "description": "Fires when an in-game day ends.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
+          }
+        ]
+      },
       "OnBlockBroken": {
         "nodeId": "OnBlockBroken",
         "displayName": "On Block Broken",
@@ -704,6 +729,76 @@
           }
         ]
       },
+      "OnItemUsed": {
+        "nodeId": "OnItemUsed",
+        "displayName": "On Item Used",
+        "menuDisplayName": "OnItemUsed",
+        "description": "Fires when a player uses an item.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "Item type → pass to the item type info node"
+          },
+          {
+            "name": "use_action",
+            "description": "How the item was used (Eat / Attack / Throw etc.)"
+          },
+          {
+            "name": "count",
+            "description": "Number of items used"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
+          }
+        ]
+      },
+      "OnItemDropped": {
+        "nodeId": "OnItemDropped",
+        "displayName": "On Item Dropped",
+        "menuDisplayName": "OnItemDropped",
+        "description": "Fires when a player drops an item.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "Item type → pass to the item type info node"
+          },
+          {
+            "name": "count",
+            "description": "Number of items dropped"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
+          }
+        ]
+      },
       "OnMobInteracted": {
         "nodeId": "OnMobInteracted",
         "displayName": "On Mob Interaction",
@@ -763,6 +858,84 @@
           {
             "name": "player",
             "description": "WorldPlayer object → connect to player info node"
+          }
+        ]
+      },
+      "OnMobKilled": {
+        "nodeId": "OnMobKilled",
+        "displayName": "On Mob Killed",
+        "menuDisplayName": "OnMobKilled",
+        "description": "Fires when a player kills a mob.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "victim",
+            "description": "WorldMob object (the mob that was killed)"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
+          },
+          {
+            "name": "weapon",
+            "description": "[nullable] Item stack used to kill. null if bare-handed"
+          },
+          {
+            "name": "kill_method",
+            "description": "Damage cause name (EntityAttack / Projectile etc.)"
+          },
+          {
+            "name": "is_monster",
+            "description": "Whether the victim was a hostile mob (true/false)"
+          },
+          {
+            "name": "armor",
+            "description": "Armor worn by the victim {head, torso, legs, feet, body}"
+          }
+        ]
+      },
+      "OnEntitySpawned": {
+        "nodeId": "OnEntitySpawned",
+        "displayName": "On Entity Spawned",
+        "menuDisplayName": "OnEntitySpawned",
+        "description": "Fires when an entity spawns.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "entity_type",
+            "description": "Entity type name (Chicken / Zombie etc.)"
+          },
+          {
+            "name": "spawn_type",
+            "description": "Spawn type number (2 = summon command)"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
           }
         ]
       },
@@ -4197,6 +4370,31 @@
           }
         ]
       },
+      "OnEndOfDay": {
+        "nodeId": "OnEndOfDay",
+        "displayName": "1日の終わり",
+        "menuDisplayName": "1日の終わり",
+        "description": "ゲーム内の1日が終わったときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+          }
+        ]
+      },
       "OnBlockBroken": {
         "nodeId": "OnBlockBroken",
         "displayName": "ブロック破壊時",
@@ -4493,6 +4691,76 @@
           }
         ]
       },
+      "OnItemUsed": {
+        "nodeId": "OnItemUsed",
+        "displayName": "ｱｲﾃﾑ使用時",
+        "menuDisplayName": "ｱｲﾃﾑ使用時",
+        "description": "プレイヤーがアイテムを使ったときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ｱｲﾃﾑ",
+            "description": "アイテム種別 → アイテム情報ノードへ"
+          },
+          {
+            "name": "使い方",
+            "description": "アイテムの使われ方（食べる・攻撃・投げるなど）"
+          },
+          {
+            "name": "個数",
+            "description": "使った個数"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+          }
+        ]
+      },
+      "OnItemDropped": {
+        "nodeId": "OnItemDropped",
+        "displayName": "ｱｲﾃﾑ投棄時",
+        "menuDisplayName": "ｱｲﾃﾑ投棄時",
+        "description": "プレイヤーがアイテムを捨てたときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ｱｲﾃﾑ",
+            "description": "アイテム種別 → アイテム情報ノードへ"
+          },
+          {
+            "name": "個数",
+            "description": "捨てた個数"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+          }
+        ]
+      },
       "OnMobInteracted": {
         "nodeId": "OnMobInteracted",
         "displayName": "モブ交流時",
@@ -4552,6 +4820,84 @@
           {
             "name": "ﾌﾟﾚｲﾔｰ",
             "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          }
+        ]
+      },
+      "OnMobKilled": {
+        "nodeId": "OnMobKilled",
+        "displayName": "モブ討伐時",
+        "menuDisplayName": "ﾓﾌﾞ討伐時",
+        "description": "プレイヤーがモブを倒したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "倒した相手",
+            "description": "倒したモブ（モブ情報ノードへ）"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+          },
+          {
+            "name": "武器",
+            "description": "[null可] とどめに使ったアイテム。素手ならnull"
+          },
+          {
+            "name": "倒し方",
+            "description": "death cause の名前（攻撃・飛び道具など）"
+          },
+          {
+            "name": "敵性",
+            "description": "倒した相手が敵対モブかどうか（true/false）"
+          },
+          {
+            "name": "防具",
+            "description": "相手が着けていた防具 {head, torso, legs, feet, body}"
+          }
+        ]
+      },
+      "OnEntitySpawned": {
+        "nodeId": "OnEntitySpawned",
+        "displayName": "出現時",
+        "menuDisplayName": "出現時",
+        "description": "エンティティが出現したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "種類",
+            "description": "出現したエンティティの種類名"
+          },
+          {
+            "name": "出現種別",
+            "description": "出現の種別番号（2 = summonコマンド）"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
           }
         ]
       },

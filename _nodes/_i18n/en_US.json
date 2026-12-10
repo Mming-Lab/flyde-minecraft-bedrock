@@ -2038,5 +2038,138 @@
         "description": "WorldPlayer object → pass to the player info node"
       }
     }
+  },
+  "OnMobKilled": {
+    "displayName": "On Mob Killed",
+    "menuDisplayName": "OnMobKilled",
+    "description": "Fires when a player kills a mob.",
+    "inputs": {
+      "world": {
+        "name": "world",
+        "description": "World output from the Minecraft Connect node"
+      }
+    },
+    "outputs": {
+      "victim": {
+        "name": "victim",
+        "description": "WorldMob object (the mob that was killed)"
+      },
+      "player": {
+        "name": "player",
+        "description": "WorldPlayer object → pass to the player info node"
+      },
+      "weapon": {
+        "name": "weapon",
+        "description": "[nullable] Item stack used to kill. null if bare-handed"
+      },
+      "kill_method": {
+        "name": "kill_method",
+        "description": "Damage cause name (EntityAttack / Projectile etc.)"
+      },
+      "is_monster": {
+        "name": "is_monster",
+        "description": "Whether the victim was a hostile mob (true/false)"
+      },
+      "armor": {
+        "name": "armor",
+        "description": "Armor worn by the victim {head, torso, legs, feet, body}"
+      }
+    }
+  },
+  "OnEntitySpawned": {
+    "displayName": "On Entity Spawned",
+    "menuDisplayName": "OnEntitySpawned",
+    "description": "Fires when an entity spawns.",
+    "inputs": {
+      "world": {
+        "name": "world",
+        "description": "World output from the Minecraft Connect node"
+      }
+    },
+    "outputs": {
+      "entity_type": {
+        "name": "entity_type",
+        "description": "Entity type name (Chicken / Zombie etc.)"
+      },
+      "spawn_type": {
+        "name": "spawn_type",
+        "description": "Spawn type number (2 = summon command)"
+      },
+      "player": {
+        "name": "player",
+        "description": "WorldPlayer object → pass to the player info node"
+      }
+    }
+  },
+  "OnItemUsed": {
+    "displayName": "On Item Used",
+    "menuDisplayName": "OnItemUsed",
+    "description": "Fires when a player uses an item.",
+    "inputs": {
+      "world": {
+        "name": "world",
+        "description": "World output from the Minecraft Connect node"
+      }
+    },
+    "outputs": {
+      "item": {
+        "name": "item",
+        "description": "Item type → pass to the item type info node"
+      },
+      "use_action": {
+        "name": "use_action",
+        "description": "How the item was used (Eat / Attack / Throw etc.)"
+      },
+      "count": {
+        "name": "count",
+        "description": "Number of items used"
+      },
+      "player": {
+        "name": "player",
+        "description": "WorldPlayer object → pass to the player info node"
+      }
+    }
+  },
+  "OnItemDropped": {
+    "displayName": "On Item Dropped",
+    "menuDisplayName": "OnItemDropped",
+    "description": "Fires when a player drops an item.",
+    "inputs": {
+      "world": {
+        "name": "world",
+        "description": "World output from the Minecraft Connect node"
+      }
+    },
+    "outputs": {
+      "item": {
+        "name": "item",
+        "description": "Item type → pass to the item type info node"
+      },
+      "count": {
+        "name": "count",
+        "description": "Number of items dropped"
+      },
+      "player": {
+        "name": "player",
+        "description": "WorldPlayer object → pass to the player info node"
+      }
+    }
+  },
+  "OnEndOfDay": {
+    "displayName": "On End Of Day",
+    "menuDisplayName": "OnEndOfDay",
+    "description": "Fires when an in-game day ends.",
+    "inputs": {
+      "world": {
+        "name": "world",
+        "description": "World output from the Minecraft Connect node"
+      }
+    },
+    "outputs": {
+      "player": {
+        "name": "player",
+        "description": "WorldPlayer object → pass to the player info node"
+      }
+    }
   }
 }

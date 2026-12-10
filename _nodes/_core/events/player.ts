@@ -1,6 +1,7 @@
 import {
   ServerEvent,
   type PlayerBouncedSignal,
+  type EndOfDaySignal,
   type PlayerChatSignal,
   type PlayerDiedSignal,
   type PlayerJoinSignal,
@@ -171,6 +172,18 @@ export const OnPlayerDied = defineEventNode<PlayerDiedSignal>({
     o.cause.next(toEnumString('DamageCause', ev.cause))
     o.in_raid.next(ev.inRaid)
     o.killer.next(ev.killer ?? null)
+    o.player.next(ev.rawPlayer)
+  },
+})
+
+export const OnEndOfDay = defineEventNode<EndOfDaySignal>({
+  id: 'OnEndOfDay',
+  description: 'ゲーム内の1日が終わったとき発火する',
+  event: ServerEvent.EndOfDay,
+  outputs: {
+    player: { description: 'WorldPlayer object → pass to player info node' },
+  },
+  emit: (ev, o) => {
     o.player.next(ev.rawPlayer)
   },
 })

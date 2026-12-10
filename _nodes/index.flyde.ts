@@ -42,6 +42,7 @@ export const OnPlayerMessage    = ln(evPlayer.OnPlayerMessage,    n.OnPlayerMess
 export const OnPlayerBounced    = ln(evPlayer.OnPlayerBounced,    n.OnPlayerBounced,    b.OnPlayerBounced)
 export const OnPlayerTransform  = ln(evPlayer.OnPlayerTransform,  n.OnPlayerTransform,  b.OnPlayerTransform)
 export const OnPlayerDied       = ln(evPlayer.OnPlayerDied,       n.OnPlayerDied,       b.OnPlayerDied)
+export const OnEndOfDay         = ln(evPlayer.OnEndOfDay,         n.OnEndOfDay,         b.OnEndOfDay)
 
 // Block events
 export const OnBlockBroken = ln(evBlock.OnBlockBroken, n.OnBlockBroken, b.OnBlockBroken)
@@ -54,10 +55,14 @@ export const OnItemCrafted    = ln(evItem.OnItemCrafted,    n.OnItemCrafted,    
 export const OnItemEquipped   = ln(evItem.OnItemEquipped,   n.OnItemEquipped,   b.OnItemEquipped)
 export const OnItemSmelted    = ln(evItem.OnItemSmelted,    n.OnItemSmelted,    b.OnItemSmelted)
 export const OnItemTraded     = ln(evItem.OnItemTraded,     n.OnItemTraded,     b.OnItemTraded)
+export const OnItemUsed       = ln(evItem.OnItemUsed,       n.OnItemUsed,       b.OnItemUsed)
+export const OnItemDropped    = ln(evItem.OnItemDropped,    n.OnItemDropped,    b.OnItemDropped)
 
 // Mob events
 export const OnMobInteracted  = ln(evMob.OnMobInteracted,  n.OnMobInteracted,  b.OnMobInteracted)
 export const OnTargetBlockHit = ln(evMob.OnTargetBlockHit, n.OnTargetBlockHit, b.OnTargetBlockHit)
+export const OnMobKilled      = ln(evMob.OnMobKilled,      n.OnMobKilled,      b.OnMobKilled)
+export const OnEntitySpawned  = ln(evMob.OnEntitySpawned,  n.OnEntitySpawned,  b.OnEntitySpawned)
 
 // Gameplay commands
 export const RunCommand       = ln(cmdGameplay.RunCommand,       n.RunCommand,       b.RunCommand)
