@@ -1,6 +1,8 @@
 import {
   BlockPlacementMethod,
   DamageCause,
+  EntityTypeId,
+  ItemUseMethod,
   ItemAcquisitionMethod,
   ItemInteractMethod,
   MobInteractionType,
@@ -88,6 +90,10 @@ export const EVENT_ENUMS: Record<string, { label: string; values: EnumValues }> 
   BlockBreakMethod: { label: 'Block Break',     values: BLOCK_BREAK_METHOD },
   BlockPlaceMethod: { label: 'Block Place',     values: reverse(BlockPlacementMethod) },
   DamageCause:      { label: 'Damage Cause',    values: reverse(DamageCause) },
+  // OnItemUsed 用。既存の ItemUseMethod（= ItemInteractMethod, Use/Place の2値）とは別物で
+  // こちらは 18 値（Eat / Attack / Throw ...）。名前が紛らわしいので kind 名を分けている。
+  ItemUseAction:    { label: 'Item Use Action',  values: reverse(ItemUseMethod) },
+  EntityType:       { label: 'Entity Type',      values: reverse(EntityTypeId) },
   biome:            { label: 'Biome',           values: BIOME_NAMES },
 }
 
@@ -106,6 +112,8 @@ const CATALOG_KINDS = [
 export const SELECTABLE_ENUM_KINDS = [
   'TravelMethod', 'TeleportCause', 'MobInteraction', 'ItemUseMethod',
   'ItemAcqMethod', 'EquipSlot', 'BlockBreakMethod', 'BlockPlaceMethod',
+  // socket-be 2.8.1 の新イベント用（末尾に足す。既存の並びを動かさない）
+  'DamageCause', 'ItemUseAction', 'EntityType',
 ] as const
 
 export const ENUM_KINDS: Array<{ value: string; label: string }> = [

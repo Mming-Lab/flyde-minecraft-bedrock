@@ -18,8 +18,13 @@ test('未知の値は英語キー名にフォールバックする', () => {
 })
 
 test('ロケールに無いkindは英語キー名にフォールバックする', () => {
-  // DamageCause は現状どの _maps にも無い。例外を投げず値をそのまま返すこと
-  assert.equal(cat.getEnumLabel('DamageCause', 'Fall'), 'Fall')
+  // どの _maps にも存在しない kind。例外を投げず値をそのまま返すこと
+  assert.equal(cat.getEnumLabel('NoSuchEnumKind', 'SomeValue'), 'SomeValue')
+})
+
+test('ベースにしか無い翻訳はベースから引ける', () => {
+  // EntityType は en_US（ベース）にだけラベルがあり ja_JP には無い
+  assert.equal(cat.getEnumLabel('EntityType', 'Chicken'), 'Chicken')
 })
 
 test('BLOCK_ALLの件数と形は変わらない', () => {

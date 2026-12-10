@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 require('../../scripts/lib/ts-require')
 const { EVENT_ENUMS, toEnumString, ENUM_KINDS } = require('./_enums')
 
-test('種別プルダウンは現行の11項目と完全一致する', () => {
+test('種別プルダウンは既存11項目の並びを保ち新kindを末尾に足す', () => {
   assert.deepEqual(ENUM_KINDS, [
     { value: 'block',            label: 'Block' },
     { value: 'item',             label: 'Item' },
@@ -16,6 +16,9 @@ test('種別プルダウンは現行の11項目と完全一致する', () => {
     { value: 'EquipSlot',        label: 'Equip Slot' },
     { value: 'BlockBreakMethod', label: 'Block Break' },
     { value: 'BlockPlaceMethod', label: 'Block Place' },
+    { value: 'DamageCause',      label: 'Damage Cause' },
+    { value: 'ItemUseAction',    label: 'Item Use Action' },
+    { value: 'EntityType',       label: 'Entity Type' },
   ])
 })
 
@@ -81,8 +84,8 @@ test('ライブラリ enum を持つ kind は全値が引ける', () => {
 
 test('EVENT_ENUMS は全 kind を持つ', () => {
   assert.deepEqual(Object.keys(EVENT_ENUMS).sort(), [
-    'BlockBreakMethod', 'BlockPlaceMethod', 'DamageCause', 'EquipSlot',
-    'ItemAcqMethod', 'ItemUseMethod', 'MobInteraction', 'TeleportCause',
+    'BlockBreakMethod', 'BlockPlaceMethod', 'DamageCause', 'EntityType', 'EquipSlot',
+    'ItemAcqMethod', 'ItemUseAction', 'ItemUseMethod', 'MobInteraction', 'TeleportCause',
     'TravelMethod', 'biome',
   ])
 })
@@ -91,4 +94,28 @@ test('enum-utils は後方互換の再exportを保つ', () => {
   const { toEnumString: legacy } = require('./enum-utils')
   assert.equal(legacy('MobInteraction', 8), 'Feeding')
   assert.equal(legacy('biome', 56), 'MangroveSwamp')
+})
+
+// ── 新イベント用の enum（socket-be 2.8.1）──────────────────────
+
+test('ItemUseAction は ItemUseMethod(18値) をライブラリから引く', () => {
+  // 既存の kind 'ItemUseMethod' は ItemInteractMethod(Use/Place の2値) で別物。
+  // OnItemUsed が使うのは 18 値のほう。
+  assert.equal(toEnumString('ItemUseAction', 1), 'Eat')
+  assert.equal(toEnumString('ItemUseAction', 2), 'Attack')
+  assert.equal(toEnumString('ItemUseAction', 16), 'OpenedVault')
+  assert.equal(toEnumString('ItemUseMethod', 1), 'Place', '既存の kind を壊していない')
+})
+
+test('EntityType は EntityTypeId をライブラリから引く', () => {
+  assert.equal(toEnumString('EntityType', 10), 'Chicken')
+  assert.equal(toEnumString('EntityType', 11), 'Cow')
+  assert.equal(toEnumString('EntityType', 1), 'NoKiller')
+})
+
+test('新 kind も選択肢に出る', () => {
+  const values = ENUM_KINDS.map(o => o.value)
+  assert.ok(values.includes('ItemUseAction'), 'ItemUseAction が選択肢に無い')
+  assert.ok(values.includes('DamageCause'), 'DamageCause が選択肢に無い')
+  assert.ok(values.includes('EntityType'), 'EntityType が選択肢に無い')
 })

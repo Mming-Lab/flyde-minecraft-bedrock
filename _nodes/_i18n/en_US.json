@@ -1278,6 +1278,18 @@
       "BlockPlaceMethod": {
         "name": "place_method",
         "description": "Block place method"
+      },
+      "DamageCause": {
+        "name": "DamageCause",
+        "description": "Damage cause"
+      },
+      "ItemUseAction": {
+        "name": "ItemUseAction",
+        "description": "Item use action"
+      },
+      "EntityType": {
+        "name": "EntityType",
+        "description": "Entity type"
       }
     },
     "outputs": {

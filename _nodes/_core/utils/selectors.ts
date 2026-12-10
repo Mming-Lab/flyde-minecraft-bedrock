@@ -14,6 +14,9 @@ const DEFAULTS: Record<string, string> = {
   EquipSlot:        'Head',
   BlockBreakMethod: 'Player',
   BlockPlaceMethod: 'Player',
+  DamageCause:      'Fall',
+  ItemUseAction:    'Eat',
+  EntityType:       'Chicken',
 }
 
 /** kind ごとの説明文。公開面なので変えないこと */
@@ -26,6 +29,9 @@ const DESCRIPTIONS: Record<string, string> = {
   EquipSlot:        'Equipment slot',
   BlockBreakMethod: 'Block break method',
   BlockPlaceMethod: 'Block place method',
+  DamageCause:      'Damage cause',
+  ItemUseAction:    'Item use action',
+  EntityType:       'Entity type',
 }
 
 /** イベント値の kind ごとに、条件付きの select 入力を作る */

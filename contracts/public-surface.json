@@ -1,35 +1,35 @@
 {
   "activeLocale": "ja_JP",
   "localeHashes": {
-    "bg_BG": "180cdc296a9a1df15c485a61b6cdb5f534b2a04a",
-    "cs_CZ": "7ff5d999cec824ea52602d0910e62a1ca78f3c38",
-    "da_DK": "5207a8dc56b7c5f1c895dd5f6e37967e615d3276",
-    "de_DE": "c8391cf2f3834431a4dc737437b051ad6f68558d",
-    "el_GR": "b5ca78cd9ad7811b2e4f6c027711a3ef242f0823",
-    "en_GB": "b620deef197fe654476a758938f6feadf90916fc",
-    "en_US": "fe775ba2d14b1b055e47f28ff3f67fe7754eb05a",
-    "es_ES": "19445e57d7cfd94e48eb20f6a4c7294387870ad1",
-    "es_MX": "19445e57d7cfd94e48eb20f6a4c7294387870ad1",
-    "fi_FI": "324380cf49dc9e3c268045bf89c4204c5390916c",
-    "fr_CA": "29b39726e35ff9d34b4b1c8b08004649f416beb1",
-    "fr_FR": "29b39726e35ff9d34b4b1c8b08004649f416beb1",
-    "hu_HU": "8bf16a97890ab5d661fb9ab55d2860fb897ec957",
-    "id_ID": "8e28c3f65882892386a88e30cac2463bf292a5c0",
-    "it_IT": "c384a3b4013fadbe1a2abaff57ebec532aa63f68",
-    "ja_JP": "711fa310fb60e3b7d86007ff02874f6361fedd0b",
-    "ko_KR": "cbc17afed9c5a38b7de4adb4503b0fa98714b2d3",
-    "nb_NO": "6a28958e2ed262aa0ffc29ffa34585aa706479b3",
-    "nl_NL": "bb9cc7f842923836a0f81c3c7f7735634d3e4e99",
-    "pl_PL": "af6f4250436ca2bbaa566ebf106ba9ccbe140091",
-    "pt_BR": "15090b01de8585283c149105398c5ceed7c530a5",
-    "pt_PT": "9405b81f2de10a4d138540e53b69b9c94b70b72d",
-    "ru_RU": "c9e65161ea01b288cb7b939f966a19f524193905",
-    "sk_SK": "47766b7c476c67ef949f105e2bc9b9591f161c03",
-    "sv_SE": "f09663496ca1b3da0c8cf1343223c68e7fab9056",
-    "tr_TR": "50ae37281d9234073cb3cb8000dec18d512c1a06",
-    "uk_UA": "55b6d36f401dfa1d8779e88e8ccb55fc2b446cc4",
-    "zh_CN": "c408e676c696741f2f8ee41418a2dee7eaa86c93",
-    "zh_TW": "d3d0c5efc971fd114124e6ff14a394d59eeaeab5"
+    "bg_BG": "1d20089032dbfe5595800627b4c242f5c6b209d4",
+    "cs_CZ": "f34d0ebc6c9f810b7645b4ff4c8e3f638e0d9ee9",
+    "da_DK": "41607dfda1137bbf46632ab318e3766b9f621d64",
+    "de_DE": "926608f05f405b4d9f59493de16b3cee5757590e",
+    "el_GR": "5430e0ef5831aa31468f3147e8ee14a10fc1c3ed",
+    "en_GB": "f47e76c90e42bc3a1165f475600d63b9ae5f86ad",
+    "en_US": "65be3a5c247c7d94a2ff1e71822e9531d365d53c",
+    "es_ES": "c33fb8e6985f04a10faca4ca9ab164b29bdf97d5",
+    "es_MX": "c33fb8e6985f04a10faca4ca9ab164b29bdf97d5",
+    "fi_FI": "ceb2ce9599bdc1935db130d83a3958afeb86ac67",
+    "fr_CA": "9bc4e9e34bef260d7c1a3a992d3bf260aa06b31b",
+    "fr_FR": "9bc4e9e34bef260d7c1a3a992d3bf260aa06b31b",
+    "hu_HU": "0c3f51972c5003eb41aa833c19e5884dccaaeb6f",
+    "id_ID": "b3686409f9745a1b2569562821bb8d501c8bf63e",
+    "it_IT": "67cf12676666ee5fa6faeda56431960eed1bee97",
+    "ja_JP": "62fd1b24f6687f2b31c71b8cdf1e8e49f9774599",
+    "ko_KR": "ed599cb73c1abb8fd0e47ea1e9f43363ec2f238f",
+    "nb_NO": "f9d54f115e7ebec9685d07cf5c14dec74276d37d",
+    "nl_NL": "2c580ecef2c81ce2d2dc75d653e5e6a06f4a2ba0",
+    "pl_PL": "1cf544071a4eda8620fc113c5f0142cfd1232693",
+    "pt_BR": "f6da1a6caae28d3c2fabe11e654d46d6ac965404",
+    "pt_PT": "44845e3f616e47f1f526f2c66d287e4eefbd1519",
+    "ru_RU": "13592d5dabea1842369b0d44dea6e87d63320304",
+    "sk_SK": "db7a1584395d1b1855032b9e49154ee0c19a290c",
+    "sv_SE": "5264c94c91eab5120a8c33a86808b2f4daea09a7",
+    "tr_TR": "bd9da24449cca14eddf6217f0d301e1610ec369b",
+    "uk_UA": "ff21b7d767d3a1d1f7e94dd9a1d05d968e6070e6",
+    "zh_CN": "64c62fb96b20082254de12237d999d4767554952",
+    "zh_TW": "8f9bdc35603e48dac6293479072cb6fc5f15c2b8"
   },
   "detail": {
     "en_US": {
@@ -1594,6 +1594,18 @@
               {
                 "value": "BlockPlaceMethod",
                 "label": "🏗️ Place Method"
+              },
+              {
+                "value": "DamageCause",
+                "label": "Damage Cause"
+              },
+              {
+                "value": "ItemUseAction",
+                "label": "Item Use Action"
+              },
+              {
+                "value": "EntityType",
+                "label": "Entity Type"
               }
             ]
           },
@@ -1948,6 +1960,254 @@
                 "label": "コマンド"
               }
             ]
+          },
+          {
+            "name": "DamageCause",
+            "description": "Damage cause",
+            "defaultValue": "Fall",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'DamageCause'",
+            "options": [
+              {
+                "value": "None",
+                "label": "なし"
+              },
+              {
+                "value": "Override",
+                "label": "上書き"
+              },
+              {
+                "value": "Contact",
+                "label": "接触"
+              },
+              {
+                "value": "EntityAttack",
+                "label": "攻撃"
+              },
+              {
+                "value": "Projectile",
+                "label": "飛び道具"
+              },
+              {
+                "value": "Suffocation",
+                "label": "窒息"
+              },
+              {
+                "value": "Fall",
+                "label": "落下"
+              },
+              {
+                "value": "Fire",
+                "label": "火"
+              },
+              {
+                "value": "FireTick",
+                "label": "炎上"
+              },
+              {
+                "value": "Lava",
+                "label": "溶岩"
+              },
+              {
+                "value": "Drowning",
+                "label": "溺水"
+              },
+              {
+                "value": "BlockExplosion",
+                "label": "爆発(ブロック)"
+              },
+              {
+                "value": "EntityExplosion",
+                "label": "爆発(エンティティ)"
+              },
+              {
+                "value": "Void",
+                "label": "奈落"
+              },
+              {
+                "value": "SelfDestruct",
+                "label": "SelfDestruct"
+              },
+              {
+                "value": "Magic",
+                "label": "魔法"
+              },
+              {
+                "value": "Wither",
+                "label": "ウィザー"
+              },
+              {
+                "value": "Starve",
+                "label": "空腹"
+              },
+              {
+                "value": "Anvil",
+                "label": "Anvil"
+              },
+              {
+                "value": "Thorns",
+                "label": "いばら"
+              },
+              {
+                "value": "FallingBlock",
+                "label": "FallingBlock"
+              },
+              {
+                "value": "Piston",
+                "label": "Piston"
+              },
+              {
+                "value": "FlyIntoWall",
+                "label": "壁に激突"
+              },
+              {
+                "value": "Magma",
+                "label": "Magma"
+              },
+              {
+                "value": "Fireworks",
+                "label": "Fireworks"
+              },
+              {
+                "value": "Lightning",
+                "label": "雷"
+              },
+              {
+                "value": "Charging",
+                "label": "Charging"
+              },
+              {
+                "value": "Temperature",
+                "label": "Temperature"
+              },
+              {
+                "value": "Freezing",
+                "label": "凍結"
+              },
+              {
+                "value": "Stalactite",
+                "label": "Stalactite"
+              },
+              {
+                "value": "Stalagmite",
+                "label": "Stalagmite"
+              },
+              {
+                "value": "RamAttack",
+                "label": "RamAttack"
+              },
+              {
+                "value": "SonicBoom",
+                "label": "SonicBoom"
+              },
+              {
+                "value": "Campfire",
+                "label": "Campfire"
+              },
+              {
+                "value": "SoulCampfire",
+                "label": "SoulCampfire"
+              },
+              {
+                "value": "MaceSmash",
+                "label": "MaceSmash"
+              }
+            ]
+          },
+          {
+            "name": "ItemUseAction",
+            "description": "Item use action",
+            "defaultValue": "Eat",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'ItemUseAction'",
+            "options": [
+              {
+                "value": "Unknown",
+                "label": "不明"
+              },
+              {
+                "value": "EquipArmor",
+                "label": "防具装備"
+              },
+              {
+                "value": "Eat",
+                "label": "食べる"
+              },
+              {
+                "value": "Attack",
+                "label": "攻撃"
+              },
+              {
+                "value": "Consume",
+                "label": "使う"
+              },
+              {
+                "value": "Throw",
+                "label": "投げる"
+              },
+              {
+                "value": "Shoot",
+                "label": "撃つ"
+              },
+              {
+                "value": "Place",
+                "label": "設置"
+              },
+              {
+                "value": "FillBottle",
+                "label": "ビンに入れる"
+              },
+              {
+                "value": "FillBucket",
+                "label": "バケツに入れる"
+              },
+              {
+                "value": "PourBucket",
+                "label": "バケツから出す"
+              },
+              {
+                "value": "UseTool",
+                "label": "道具を使う"
+              },
+              {
+                "value": "Interact",
+                "label": "操作"
+              },
+              {
+                "value": "Retrieved",
+                "label": "回収"
+              },
+              {
+                "value": "Dyed",
+                "label": "染色"
+              },
+              {
+                "value": "Traded",
+                "label": "取引"
+              },
+              {
+                "value": "BrushingCompleted",
+                "label": "ブラシ完了"
+              },
+              {
+                "value": "OpenedVault",
+                "label": "金庫を開ける"
+              }
+            ]
+          },
+          {
+            "name": "EntityType",
+            "description": "Entity type",
+            "defaultValue": "Chicken",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'EntityType'",
+            "options": {
+              "count": 141,
+              "hash": "991c059aef79d6f63515d6e9d9096a08a59535e8"
+            }
           }
         ],
         "outputs": [
@@ -2025,6 +2285,18 @@
               {
                 "value": "BlockPlaceMethod",
                 "label": "Block Place Method"
+              },
+              {
+                "value": "DamageCause",
+                "label": "Damage Cause"
+              },
+              {
+                "value": "ItemUseAction",
+                "label": "Item Use Action"
+              },
+              {
+                "value": "EntityType",
+                "label": "Entity Type"
               }
             ]
           }
@@ -5111,6 +5383,18 @@
               {
                 "value": "BlockPlaceMethod",
                 "label": "🏗️ 設置方法"
+              },
+              {
+                "value": "DamageCause",
+                "label": "Damage Cause"
+              },
+              {
+                "value": "ItemUseAction",
+                "label": "Item Use Action"
+              },
+              {
+                "value": "EntityType",
+                "label": "Entity Type"
               }
             ]
           },
@@ -5465,6 +5749,254 @@
                 "label": "コマンド"
               }
             ]
+          },
+          {
+            "name": "死因",
+            "description": "死亡の原因",
+            "defaultValue": "Fall",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'DamageCause'",
+            "options": [
+              {
+                "value": "None",
+                "label": "なし"
+              },
+              {
+                "value": "Override",
+                "label": "上書き"
+              },
+              {
+                "value": "Contact",
+                "label": "接触"
+              },
+              {
+                "value": "EntityAttack",
+                "label": "攻撃"
+              },
+              {
+                "value": "Projectile",
+                "label": "飛び道具"
+              },
+              {
+                "value": "Suffocation",
+                "label": "窒息"
+              },
+              {
+                "value": "Fall",
+                "label": "落下"
+              },
+              {
+                "value": "Fire",
+                "label": "火"
+              },
+              {
+                "value": "FireTick",
+                "label": "炎上"
+              },
+              {
+                "value": "Lava",
+                "label": "溶岩"
+              },
+              {
+                "value": "Drowning",
+                "label": "溺水"
+              },
+              {
+                "value": "BlockExplosion",
+                "label": "爆発(ブロック)"
+              },
+              {
+                "value": "EntityExplosion",
+                "label": "爆発(エンティティ)"
+              },
+              {
+                "value": "Void",
+                "label": "奈落"
+              },
+              {
+                "value": "SelfDestruct",
+                "label": "SelfDestruct"
+              },
+              {
+                "value": "Magic",
+                "label": "魔法"
+              },
+              {
+                "value": "Wither",
+                "label": "ウィザー"
+              },
+              {
+                "value": "Starve",
+                "label": "空腹"
+              },
+              {
+                "value": "Anvil",
+                "label": "Anvil"
+              },
+              {
+                "value": "Thorns",
+                "label": "いばら"
+              },
+              {
+                "value": "FallingBlock",
+                "label": "FallingBlock"
+              },
+              {
+                "value": "Piston",
+                "label": "Piston"
+              },
+              {
+                "value": "FlyIntoWall",
+                "label": "壁に激突"
+              },
+              {
+                "value": "Magma",
+                "label": "Magma"
+              },
+              {
+                "value": "Fireworks",
+                "label": "Fireworks"
+              },
+              {
+                "value": "Lightning",
+                "label": "雷"
+              },
+              {
+                "value": "Charging",
+                "label": "Charging"
+              },
+              {
+                "value": "Temperature",
+                "label": "Temperature"
+              },
+              {
+                "value": "Freezing",
+                "label": "凍結"
+              },
+              {
+                "value": "Stalactite",
+                "label": "Stalactite"
+              },
+              {
+                "value": "Stalagmite",
+                "label": "Stalagmite"
+              },
+              {
+                "value": "RamAttack",
+                "label": "RamAttack"
+              },
+              {
+                "value": "SonicBoom",
+                "label": "SonicBoom"
+              },
+              {
+                "value": "Campfire",
+                "label": "Campfire"
+              },
+              {
+                "value": "SoulCampfire",
+                "label": "SoulCampfire"
+              },
+              {
+                "value": "MaceSmash",
+                "label": "MaceSmash"
+              }
+            ]
+          },
+          {
+            "name": "使用方法",
+            "description": "アイテムの使い方",
+            "defaultValue": "Eat",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'ItemUseAction'",
+            "options": [
+              {
+                "value": "Unknown",
+                "label": "不明"
+              },
+              {
+                "value": "EquipArmor",
+                "label": "防具装備"
+              },
+              {
+                "value": "Eat",
+                "label": "食べる"
+              },
+              {
+                "value": "Attack",
+                "label": "攻撃"
+              },
+              {
+                "value": "Consume",
+                "label": "使う"
+              },
+              {
+                "value": "Throw",
+                "label": "投げる"
+              },
+              {
+                "value": "Shoot",
+                "label": "撃つ"
+              },
+              {
+                "value": "Place",
+                "label": "設置"
+              },
+              {
+                "value": "FillBottle",
+                "label": "ビンに入れる"
+              },
+              {
+                "value": "FillBucket",
+                "label": "バケツに入れる"
+              },
+              {
+                "value": "PourBucket",
+                "label": "バケツから出す"
+              },
+              {
+                "value": "UseTool",
+                "label": "道具を使う"
+              },
+              {
+                "value": "Interact",
+                "label": "操作"
+              },
+              {
+                "value": "Retrieved",
+                "label": "回収"
+              },
+              {
+                "value": "Dyed",
+                "label": "染色"
+              },
+              {
+                "value": "Traded",
+                "label": "取引"
+              },
+              {
+                "value": "BrushingCompleted",
+                "label": "ブラシ完了"
+              },
+              {
+                "value": "OpenedVault",
+                "label": "金庫を開ける"
+              }
+            ]
+          },
+          {
+            "name": "ｴﾝﾃｨﾃｨ",
+            "description": "エンティティの種類",
+            "defaultValue": "Chicken",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'EntityType'",
+            "options": {
+              "count": 141,
+              "hash": "991c059aef79d6f63515d6e9d9096a08a59535e8"
+            }
           }
         ],
         "outputs": [
@@ -5542,6 +6074,18 @@
               {
                 "value": "BlockPlaceMethod",
                 "label": "ブロック設置方法"
+              },
+              {
+                "value": "DamageCause",
+                "label": "Damage Cause"
+              },
+              {
+                "value": "ItemUseAction",
+                "label": "Item Use Action"
+              },
+              {
+                "value": "EntityType",
+                "label": "Entity Type"
               }
             ]
           }

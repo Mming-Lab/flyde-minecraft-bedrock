@@ -1278,6 +1278,18 @@
       "BlockPlaceMethod": {
         "name": "設置方法",
         "description": "ブロック設置方法"
+      },
+      "DamageCause": {
+        "name": "死因",
+        "description": "死亡の原因"
+      },
+      "ItemUseAction": {
+        "name": "使用方法",
+        "description": "アイテムの使い方"
+      },
+      "EntityType": {
+        "name": "ｴﾝﾃｨﾃｨ",
+        "description": "エンティティの種類"
       }
     },
     "outputs": {
