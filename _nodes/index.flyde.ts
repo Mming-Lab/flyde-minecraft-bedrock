@@ -88,6 +88,14 @@ export const GetPlayerAbilities   = ln(cmdPlayer.GetPlayerAbilities,   n.GetPlay
 export const GetPlayers           = ln(cmdPlayer.GetPlayers,           n.GetPlayers,           b.GetPlayers)
 export const GetLocalPlayer       = ln(cmdPlayer.GetLocalPlayer,       n.GetLocalPlayer,       b.GetLocalPlayer)
 export const GetPlayerExperience  = ln(cmdPlayer.GetPlayerExperience,  n.GetPlayerExperience,  b.GetPlayerExperience)
+export const SendMessage          = ln(cmdPlayer.SendMessage,          n.SendMessage,          b.SendMessage)
+export const ShowTitle            = ln(cmdPlayer.ShowTitle,            n.ShowTitle,            b.ShowTitle)
+export const ShowActionBar        = ln(cmdPlayer.ShowActionBar,        n.ShowActionBar,        b.ShowActionBar)
+export const ClearTitle           = ln(cmdPlayer.ClearTitle,           n.ClearTitle,           b.ClearTitle)
+export const GiveItem             = ln(cmdPlayer.GiveItem,             n.GiveItem,             b.GiveItem)
+export const SetGameMode          = ln(cmdPlayer.SetGameMode,          n.SetGameMode,          b.SetGameMode)
+export const AddPlayerLevel       = ln(cmdPlayer.AddPlayerLevel,       n.AddPlayerLevel,       b.AddPlayerLevel)
+export const PlayerMatches        = ln(cmdPlayer.PlayerMatches,        n.PlayerMatches,        b.PlayerMatches)
 
 // Info
 export const GetFromEntity              = ln(info.GetFromEntity,              n.GetFromEntity,              b.GetFromEntity)

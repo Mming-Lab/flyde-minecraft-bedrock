@@ -1,35 +1,35 @@
 {
   "activeLocale": "ja_JP",
   "localeHashes": {
-    "bg_BG": "0d8dbc65d9e26736da93c67ee1f48dfcdab5963c",
-    "cs_CZ": "267d0b02f29f9ea44ae8a9142553ecefacf07d53",
-    "da_DK": "b9f9ad3c065cd66b2f788016853f06e42cc84211",
-    "de_DE": "87bbe4e4246197dc5bf3beb23674eac55a814d28",
-    "el_GR": "6559cea6f69d2a2d6cefaba2cd319e73aec9dee6",
-    "en_GB": "dd4d12bf6a84b4990c92bcf264b953ab14345601",
-    "en_US": "8cabbeb50a1060910a15504fff10cc02edca20e0",
-    "es_ES": "faa6ec42eb44b0d61136ce23a07c1ddf6f27629c",
-    "es_MX": "faa6ec42eb44b0d61136ce23a07c1ddf6f27629c",
-    "fi_FI": "6ac9f5be42e10df9e6134b6be1fdad926e845d7a",
-    "fr_CA": "d1c4a8f7ff12f8ee75294908c4c2d4e87fd3e26b",
-    "fr_FR": "d1c4a8f7ff12f8ee75294908c4c2d4e87fd3e26b",
-    "hu_HU": "aceaae6abfbad9a9a94800b4eb16e392f4546b08",
-    "id_ID": "73b8adf54c2fca428d427df6f79b99aa69f8c35a",
-    "it_IT": "dfb7605992da2b590aeaaee7f5a2f168d3f55d11",
-    "ja_JP": "75fca0d96eee5748dce55bfc16b56dd15618aa83",
-    "ko_KR": "bf9c316ef8df92fed62a0d2356c7902d22df3e8a",
-    "nb_NO": "47b1b24d0476b59ac8daede905e24b9cc54ad2c9",
-    "nl_NL": "fd60d10ace1c05707956dd7b2d1e0a202efeacad",
-    "pl_PL": "f8eedf9e43538321916f897f4b2259cac3e6ca68",
-    "pt_BR": "742b23b36f0e7ed56f4ae9f92a05563da88b7315",
-    "pt_PT": "1efe16e03da1b1238e6917118d45b41f790ecbb7",
-    "ru_RU": "824f2d4ae358abce95cd4b3fe9603490c82e92fc",
-    "sk_SK": "8c745f42e24d272862a23f910e48aa859a772b32",
-    "sv_SE": "25266fe5567f6deda65f37970f3d2192da0309e1",
-    "tr_TR": "4a7cb0bb9de66ef0be0af1b9b0a49ed888abf888",
-    "uk_UA": "e551c69fe0bfd9c39bafe9950985ebb6f4a986ab",
-    "zh_CN": "00ec8967610bb06947665a43b722201d161274ed",
-    "zh_TW": "fdf66fe841f70bd8e6476c2f887339fdd5ee6844"
+    "bg_BG": "f937eb917af949783ac6bbeece994e863f3f60ff",
+    "cs_CZ": "38fbd9074f12d15a3a192dc02068df5b9d205ef0",
+    "da_DK": "e977f66692342ad6261aa32642fb7052859ec842",
+    "de_DE": "778e53dcad9c2f0ed21ec8a617d2faf6ce5716f8",
+    "el_GR": "925c95563f5b2848441452af33d519af6c54ac3d",
+    "en_GB": "2440bb30b8cf25d04486d715fb67179f224f4f13",
+    "en_US": "126ef1d7246d500ea87b23e5192876dfce29da59",
+    "es_ES": "816ffc1beaac815bbd34ab5b1eb9b3b8fa83324a",
+    "es_MX": "816ffc1beaac815bbd34ab5b1eb9b3b8fa83324a",
+    "fi_FI": "7ab4a7c11e53c6937fcaf0f34d8e4c348650ddb7",
+    "fr_CA": "cdc79389c834aa0b7d7026c73d7d6ccf00900bc0",
+    "fr_FR": "cdc79389c834aa0b7d7026c73d7d6ccf00900bc0",
+    "hu_HU": "8656155b14a3c504b4b6303e068a1f70b5521154",
+    "id_ID": "b7ac49f48b5e8847bb052527ef4b89262ef437b1",
+    "it_IT": "d30210b9ec333c3e9f32039f7af8d2e8df3507b2",
+    "ja_JP": "22089cf11c42fdfab272f20cd9f024c68db53002",
+    "ko_KR": "107eda5a34a5624d79c1aeb70f2f98c2a2c7baf0",
+    "nb_NO": "1673e2064baca72df4ae22dfbb7e7ce210d69aa7",
+    "nl_NL": "1ca3fb1a94e90809d61c7247cd3cd893ff157919",
+    "pl_PL": "7753e12201d862dcac84220ad204a35b9a8cbe5b",
+    "pt_BR": "522a4b37b03a2cee0b4ec62c28170e4c0b580226",
+    "pt_PT": "c2ba5edbda042ff38d338dfd847d894dab44c61a",
+    "ru_RU": "c416e4d56620c44da3966a1a6c9b0b39d02b62a5",
+    "sk_SK": "bd665d04253578fe74e6ecedc2c1e543a7482162",
+    "sv_SE": "1f0856556d65e953fbd29cb770ccf057b1c30a7b",
+    "tr_TR": "9a08d8b31aa0a21f175b0ce9f5ee9e01c0a96dee",
+    "uk_UA": "0475774f938d59148a730b5f7a2b1919bc47cdf9",
+    "zh_CN": "c619c65e771d89ff89b623d33a3c403011727524",
+    "zh_TW": "f6c6e31ea96f08cd2d6bf8c21e4d6a43b03f29f4"
   },
   "detail": {
     "en_US": {
@@ -1662,6 +1662,349 @@
           {
             "name": "progress",
             "description": "Progress into the current level (0.0–1.0)"
+          }
+        ]
+      },
+      "SendMessage": {
+        "nodeId": "SendMessage",
+        "displayName": "Send Message",
+        "menuDisplayName": "SendMessage",
+        "description": "Show a message in chat.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "message",
+            "description": "Message to show in chat",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "target",
+            "description": "Player name or selector (empty = everyone)",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "ShowTitle": {
+        "nodeId": "ShowTitle",
+        "displayName": "Show Title",
+        "menuDisplayName": "ShowTitle",
+        "description": "Show big text in the center of the screen.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "title",
+            "description": "Big text shown in the center of the screen",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "subtitle",
+            "description": "Smaller text under the title (optional)",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "fade_in",
+            "description": "Fade-in time in ticks",
+            "defaultValue": 10,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "stay",
+            "description": "How long the title stays, in ticks",
+            "defaultValue": 70,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "fade_out",
+            "description": "Fade-out time in ticks",
+            "defaultValue": 20,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "ShowActionBar": {
+        "nodeId": "ShowActionBar",
+        "displayName": "Show Action Bar",
+        "menuDisplayName": "ShowActionBar",
+        "description": "Show text above the hotbar.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "text",
+            "description": "Text shown above the hotbar",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "ClearTitle": {
+        "nodeId": "ClearTitle",
+        "displayName": "Clear Title",
+        "menuDisplayName": "ClearTitle",
+        "description": "Remove the title from the screen.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "GiveItem": {
+        "nodeId": "GiveItem",
+        "displayName": "Give Item",
+        "menuDisplayName": "GiveItem",
+        "description": "Give an item to the player.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "item_id",
+            "description": "Item ID to give (e.g. minecraft:diamond)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "amount",
+            "description": "How many to give",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "data",
+            "description": "Aux / data value",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "SetGameMode": {
+        "nodeId": "SetGameMode",
+        "displayName": "Set Game Mode",
+        "menuDisplayName": "SetGameMode",
+        "description": "Switch the player game mode.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "mode",
+            "description": "Game mode to switch to",
+            "defaultValue": "Survival",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "Survival",
+                "label": "Survival"
+              },
+              {
+                "value": "Creative",
+                "label": "Creative"
+              },
+              {
+                "value": "Adventure",
+                "label": "Adventure"
+              },
+              {
+                "value": "Spectator",
+                "label": "Spectator"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "AddPlayerLevel": {
+        "nodeId": "AddPlayerLevel",
+        "displayName": "Add Player Level",
+        "menuDisplayName": "AddLevel",
+        "description": "Add XP levels to the player.",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "level",
+            "description": "Levels to add (negative to remove)",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when finished"
+          }
+        ]
+      },
+      "PlayerMatches": {
+        "nodeId": "PlayerMatches",
+        "displayName": "Player Matches",
+        "menuDisplayName": "PlayerMatches",
+        "description": "Test the player against selector conditions.",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "selector",
+            "description": "Selector conditions as JSON (e.g. {\"gameMode\":\"Creative\"})",
+            "defaultValue": "{}",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "true if the player matches the conditions"
           }
         ]
       },
@@ -5849,6 +6192,349 @@
           {
             "name": "進捗",
             "description": "現在レベル内の進捗（0.0〜1.0）"
+          }
+        ]
+      },
+      "SendMessage": {
+        "nodeId": "SendMessage",
+        "displayName": "ﾒｯｾｰｼﾞ送信",
+        "menuDisplayName": "ﾒｯｾｰｼﾞ送信",
+        "description": "チャットにメッセージを表示する",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾒｯｾｰｼﾞ",
+            "description": "チャットに出す文章",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "相手",
+            "description": "プレイヤー名かセレクタ（空なら全員）",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "ShowTitle": {
+        "nodeId": "ShowTitle",
+        "displayName": "ﾀｲﾄﾙ表示",
+        "menuDisplayName": "ﾀｲﾄﾙ表示",
+        "description": "画面中央に大きな文字を表示する",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾀｲﾄﾙ",
+            "description": "画面中央に大きく出す文字",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "サブ",
+            "description": "タイトルの下に小さく出す文字（省略可）",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "出る時間",
+            "description": "フェードインの長さ（tick）",
+            "defaultValue": 10,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "表示時間",
+            "description": "表示し続ける長さ（tick）",
+            "defaultValue": 70,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "消える時間",
+            "description": "フェードアウトの長さ（tick）",
+            "defaultValue": 20,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "ShowActionBar": {
+        "nodeId": "ShowActionBar",
+        "displayName": "ﾎｯﾄﾊﾞｰ表示",
+        "menuDisplayName": "ﾎｯﾄﾊﾞｰ表示",
+        "description": "ホットバーの上に文字を表示する",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "文字",
+            "description": "ホットバーの上に出す文字",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "ClearTitle": {
+        "nodeId": "ClearTitle",
+        "displayName": "ﾀｲﾄﾙ消去",
+        "menuDisplayName": "ﾀｲﾄﾙ消去",
+        "description": "画面のタイトル表示を消す",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "GiveItem": {
+        "nodeId": "GiveItem",
+        "displayName": "ｱｲﾃﾑ付与",
+        "menuDisplayName": "ｱｲﾃﾑ付与",
+        "description": "プレイヤーにアイテムを渡す",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ｱｲﾃﾑID",
+            "description": "渡すアイテムのID（例: minecraft:diamond）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "個数",
+            "description": "渡す個数",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾃﾞｰﾀ値",
+            "description": "aux / data 値",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "SetGameMode": {
+        "nodeId": "SetGameMode",
+        "displayName": "ﾓｰﾄﾞ変更",
+        "menuDisplayName": "ﾓｰﾄﾞ変更",
+        "description": "プレイヤーのゲームモードを変える",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾓｰﾄﾞ",
+            "description": "切り替えるゲームモード",
+            "defaultValue": "Survival",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "Survival",
+                "label": "サバイバル"
+              },
+              {
+                "value": "Creative",
+                "label": "クリエイティブ"
+              },
+              {
+                "value": "Adventure",
+                "label": "アドベンチャー"
+              },
+              {
+                "value": "Spectator",
+                "label": "スペクテイター"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "AddPlayerLevel": {
+        "nodeId": "AddPlayerLevel",
+        "displayName": "ﾚﾍﾞﾙ加算",
+        "menuDisplayName": "ﾚﾍﾞﾙ加算",
+        "description": "プレイヤーの経験値レベルを増やす",
+        "icon": "play",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾚﾍﾞﾙ",
+            "description": "増やす量（マイナスで減らす）",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "終わったら true を流す"
+          }
+        ]
+      },
+      "PlayerMatches": {
+        "nodeId": "PlayerMatches",
+        "displayName": "ﾌﾟﾚｲﾔｰ判定",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ判定",
+        "description": "プレイヤーが条件に合うか判定する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "条件",
+            "description": "セレクタ条件をJSONで（例: {\"gameMode\":\"Creative\"}）",
+            "defaultValue": "{}",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "条件に合えば true"
           }
         ]
       },

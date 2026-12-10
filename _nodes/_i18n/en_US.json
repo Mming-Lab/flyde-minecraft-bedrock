@@ -2313,5 +2313,203 @@
         "description": "Progress into the current level (0.0–1.0)"
       }
     }
+  },
+  "SendMessage": {
+    "displayName": "Send Message",
+    "menuDisplayName": "SendMessage",
+    "description": "Show a message in chat.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "message": {
+        "name": "message",
+        "description": "Message to show in chat"
+      },
+      "target": {
+        "name": "target",
+        "description": "Player name or selector (empty = everyone)"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "ShowTitle": {
+    "displayName": "Show Title",
+    "menuDisplayName": "ShowTitle",
+    "description": "Show big text in the center of the screen.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "title": {
+        "name": "title",
+        "description": "Big text shown in the center of the screen"
+      },
+      "subtitle": {
+        "name": "subtitle",
+        "description": "Smaller text under the title (optional)"
+      },
+      "fade_in": {
+        "name": "fade_in",
+        "description": "Fade-in time in ticks"
+      },
+      "stay": {
+        "name": "stay",
+        "description": "How long the title stays, in ticks"
+      },
+      "fade_out": {
+        "name": "fade_out",
+        "description": "Fade-out time in ticks"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "ShowActionBar": {
+    "displayName": "Show Action Bar",
+    "menuDisplayName": "ShowActionBar",
+    "description": "Show text above the hotbar.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "text": {
+        "name": "text",
+        "description": "Text shown above the hotbar"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "ClearTitle": {
+    "displayName": "Clear Title",
+    "menuDisplayName": "ClearTitle",
+    "description": "Remove the title from the screen.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "GiveItem": {
+    "displayName": "Give Item",
+    "menuDisplayName": "GiveItem",
+    "description": "Give an item to the player.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "item_id": {
+        "name": "item_id",
+        "description": "Item ID to give (e.g. minecraft:diamond)"
+      },
+      "amount": {
+        "name": "amount",
+        "description": "How many to give"
+      },
+      "data": {
+        "name": "data",
+        "description": "Aux / data value"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "SetGameMode": {
+    "displayName": "Set Game Mode",
+    "menuDisplayName": "SetGameMode",
+    "description": "Switch the player game mode.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "mode": {
+        "name": "mode",
+        "description": "Game mode to switch to",
+        "options": {
+          "Survival": "Survival",
+          "Creative": "Creative",
+          "Adventure": "Adventure",
+          "Spectator": "Spectator"
+        }
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "AddPlayerLevel": {
+    "displayName": "Add Player Level",
+    "menuDisplayName": "AddLevel",
+    "description": "Add XP levels to the player.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "level": {
+        "name": "level",
+        "description": "Levels to add (negative to remove)"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when finished"
+      }
+    }
+  },
+  "PlayerMatches": {
+    "displayName": "Player Matches",
+    "menuDisplayName": "PlayerMatches",
+    "description": "Test the player against selector conditions.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "selector": {
+        "name": "selector",
+        "description": "Selector conditions as JSON (e.g. {\"gameMode\":\"Creative\"})"
+      }
+    },
+    "outputs": {
+      "result": {
+        "name": "result",
+        "description": "true if the player matches the conditions"
+      }
+    }
   }
 }

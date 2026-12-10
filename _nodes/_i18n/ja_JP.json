@@ -2313,5 +2313,203 @@
         "description": "現在レベル内の進捗（0.0〜1.0）"
       }
     }
+  },
+  "SendMessage": {
+    "displayName": "ﾒｯｾｰｼﾞ送信",
+    "menuDisplayName": "ﾒｯｾｰｼﾞ送信",
+    "description": "チャットにメッセージを表示する",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "message": {
+        "name": "ﾒｯｾｰｼﾞ",
+        "description": "チャットに出す文章"
+      },
+      "target": {
+        "name": "相手",
+        "description": "プレイヤー名かセレクタ（空なら全員）"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "ShowTitle": {
+    "displayName": "ﾀｲﾄﾙ表示",
+    "menuDisplayName": "ﾀｲﾄﾙ表示",
+    "description": "画面中央に大きな文字を表示する",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "title": {
+        "name": "ﾀｲﾄﾙ",
+        "description": "画面中央に大きく出す文字"
+      },
+      "subtitle": {
+        "name": "サブ",
+        "description": "タイトルの下に小さく出す文字（省略可）"
+      },
+      "fade_in": {
+        "name": "出る時間",
+        "description": "フェードインの長さ（tick）"
+      },
+      "stay": {
+        "name": "表示時間",
+        "description": "表示し続ける長さ（tick）"
+      },
+      "fade_out": {
+        "name": "消える時間",
+        "description": "フェードアウトの長さ（tick）"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "ShowActionBar": {
+    "displayName": "ﾎｯﾄﾊﾞｰ表示",
+    "menuDisplayName": "ﾎｯﾄﾊﾞｰ表示",
+    "description": "ホットバーの上に文字を表示する",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "text": {
+        "name": "文字",
+        "description": "ホットバーの上に出す文字"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "ClearTitle": {
+    "displayName": "ﾀｲﾄﾙ消去",
+    "menuDisplayName": "ﾀｲﾄﾙ消去",
+    "description": "画面のタイトル表示を消す",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "GiveItem": {
+    "displayName": "ｱｲﾃﾑ付与",
+    "menuDisplayName": "ｱｲﾃﾑ付与",
+    "description": "プレイヤーにアイテムを渡す",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "item_id": {
+        "name": "ｱｲﾃﾑID",
+        "description": "渡すアイテムのID（例: minecraft:diamond）"
+      },
+      "amount": {
+        "name": "個数",
+        "description": "渡す個数"
+      },
+      "data": {
+        "name": "ﾃﾞｰﾀ値",
+        "description": "aux / data 値"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "SetGameMode": {
+    "displayName": "ﾓｰﾄﾞ変更",
+    "menuDisplayName": "ﾓｰﾄﾞ変更",
+    "description": "プレイヤーのゲームモードを変える",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "mode": {
+        "name": "ﾓｰﾄﾞ",
+        "description": "切り替えるゲームモード",
+        "options": {
+          "Survival": "サバイバル",
+          "Creative": "クリエイティブ",
+          "Adventure": "アドベンチャー",
+          "Spectator": "スペクテイター"
+        }
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "AddPlayerLevel": {
+    "displayName": "ﾚﾍﾞﾙ加算",
+    "menuDisplayName": "ﾚﾍﾞﾙ加算",
+    "description": "プレイヤーの経験値レベルを増やす",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "level": {
+        "name": "ﾚﾍﾞﾙ",
+        "description": "増やす量（マイナスで減らす）"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "終わったら true を流す"
+      }
+    }
+  },
+  "PlayerMatches": {
+    "displayName": "ﾌﾟﾚｲﾔｰ判定",
+    "menuDisplayName": "ﾌﾟﾚｲﾔｰ判定",
+    "description": "プレイヤーが条件に合うか判定する",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "selector": {
+        "name": "条件",
+        "description": "セレクタ条件をJSONで（例: {\"gameMode\":\"Creative\"}）"
+      }
+    },
+    "outputs": {
+      "result": {
+        "name": "結果",
+        "description": "条件に合えば true"
+      }
+    }
   }
 }
