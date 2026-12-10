@@ -1997,5 +1997,34 @@
         "description": "テスト不合格時に実際値を emit"
       }
     }
+  },
+  "OnPlayerDied": {
+    "displayName": "プレイヤー死亡時",
+    "menuDisplayName": "ﾌﾟﾚｲﾔｰ死亡時",
+    "description": "プレイヤーが死亡したときに発火する",
+    "inputs": {
+      "world": {
+        "name": "ワールド",
+        "description": "Minecraft接続ノードのワールド出力"
+      }
+    },
+    "outputs": {
+      "cause": {
+        "name": "死因",
+        "description": "死亡の原因（落下・溶岩・攻撃など）"
+      },
+      "in_raid": {
+        "name": "襲撃中",
+        "description": "襲撃イベント中の死亡かどうか（true/false）"
+      },
+      "killer": {
+        "name": "倒した相手",
+        "description": "[null可] 倒した相手。エンティティ以外が原因ならnull"
+      },
+      "player": {
+        "name": "ﾌﾟﾚｲﾔｰ",
+        "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
+      }
+    }
   }
 }

@@ -16,7 +16,7 @@
     "hu_HU": "079c6e59bf725f13410e654b9b2a7ed59cc796dc",
     "id_ID": "e5a77213d9c57fd7c2209790e8444969e67ed834",
     "it_IT": "14c971d749096b43b060d4bafdabb564c707024c",
-    "ja_JP": "62e57e0d5866c90f046f17001f753eea7bc9de27",
+    "ja_JP": "1323b57d9a34f80f433a1753e68e15f61da98c66",
     "ko_KR": "a40e08586bf60bcabb39dfc9a9bfa5891cf91a85",
     "nb_NO": "d8c8f3139e12e9ee25948f6a594304e2ef69694c",
     "nl_NL": "f7114ca936099d177c6c9e0ec507b7a53c0d70e0",
@@ -3890,15 +3890,15 @@
       },
       "OnPlayerDied": {
         "nodeId": "OnPlayerDied",
-        "displayName": "On Player Died",
-        "menuDisplayName": "OnPlayerDied",
-        "description": "Fires when a player dies.",
+        "displayName": "プレイヤー死亡時",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ死亡時",
+        "description": "プレイヤーが死亡したときに発火する",
         "icon": "bolt",
         "color": "#25567D",
         "inputs": [
           {
-            "name": "world",
-            "description": "World output from the Minecraft Connect node",
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
             "defaultValue": null,
             "mode": null,
             "editorType": null,
@@ -3908,20 +3908,20 @@
         ],
         "outputs": [
           {
-            "name": "cause",
-            "description": "Damage cause name (Fall / Lava / EntityAttack etc.)"
+            "name": "死因",
+            "description": "死亡の原因（落下・溶岩・攻撃など）"
           },
           {
-            "name": "in_raid",
-            "description": "Whether the player died during a raid (true/false)"
+            "name": "襲撃中",
+            "description": "襲撃イベント中の死亡かどうか（true/false）"
           },
           {
-            "name": "killer",
-            "description": "[nullable] Killer object. null if not killed by an entity"
+            "name": "倒した相手",
+            "description": "[null可] 倒した相手。エンティティ以外が原因ならnull"
           },
           {
-            "name": "player",
-            "description": "WorldPlayer object → pass to the player info node"
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
           }
         ]
       },
