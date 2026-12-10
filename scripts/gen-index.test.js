@@ -48,3 +48,12 @@ test('全ノードがちょうど1回exportされる', () => {
     assert.equal(hits.length, 1, `${entry.exportName} のexportが ${hits.length} 回`)
   }
 })
+
+test('ディスク上のindex.flyde.tsが生成結果と完全に一致する', () => {
+  // 生成物なので手編集は無効。_core を触ったら npm run gen:index が必要。
+  assert.equal(
+    fs.readFileSync(INDEX, 'utf8'),
+    renderIndex(),
+    'index.flyde.ts が生成結果と違います。`npm run gen:index` を実行してください。'
+  )
+})

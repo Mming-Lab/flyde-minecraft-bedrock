@@ -50,6 +50,17 @@ function invertMap(map: Record<string, string>): Record<string, string> {
  * 未翻訳のロケールでは英語表記にフォールバックして表示される。
  */
 function mergeI18n(locale?: NodeI18n, base?: NodeI18n): NodeI18n | undefined {
+  if (!locale && !base) return undefined
+
+  // inputs / outputs は手書きの JSON から来るので欠けていることがある。
+  // ここで必ず埋めておく。欠けたまま先へ流すと Object.entries(undefined) で
+  // 例外になり、index.flyde.ts 全体の読み込みが落ちて全ノードがメニューから消える。
+  const normalize = (entry?: NodeI18n): NodeI18n | undefined =>
+    entry && { ...entry, inputs: entry.inputs ?? {}, outputs: entry.outputs ?? {} }
+
+  locale = normalize(locale)
+  base = normalize(base)
+
   if (!locale) return base
   if (!base) return locale
 

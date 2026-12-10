@@ -92,3 +92,33 @@ test('select optionsのラベルもロケール→ベースの順に解決され
   const opts = localizeNode(withSelect, jaSel, baseSel).inputs['演算'].editorTypeData.options
   assert.deepEqual(opts, [{ value: 'add', label: '足す' }, { value: 'sub', label: 'Subtract' }])
 })
+
+// ── 不完全な i18n エントリへの耐性 ───────────────────────────────
+// エントリが壊れていても「そのノードが英語で出る」で済ませる。
+// 例外を投げると index.flyde.ts 全体の読み込みが落ち、全ノードが
+// Flyde のメニューから消える（教室で最悪の壊れ方）。
+
+test('inputs/outputsキーを持たないエントリでも落ちない', () => {
+  const broken = { displayName: 'デモ', menuDisplayName: 'デモ' }
+  for (const [label, loc, bse] of [
+    ['localeのみ壊れている', broken, base],
+    ['baseのみ壊れている', ja, broken],
+    ['両方壊れている', broken, broken],
+    ['localeが壊れbaseなし', broken, undefined],
+    ['baseが壊れlocaleなし', undefined, broken],
+  ]) {
+    const n = localizeNode(core, loc, bse)
+    assert.ok(n.inputs, `${label}: inputs が無い`)
+    assert.ok(n.outputs, `${label}: outputs が無い`)
+    // _core のポートは必ず残る（名前が英語に落ちることはあっても消えない）
+    assert.equal(Object.keys(n.inputs).length, 2, `${label}: 入力ポートが落ちた`)
+    assert.equal(Object.keys(n.outputs).length, 1, `${label}: 出力ポートが落ちた`)
+  }
+})
+
+test('outputsだけ欠けたエントリでも出力ポートは残る', () => {
+  const noOutputs = { displayName: 'デモ', menuDisplayName: 'デモ', inputs: { trigger: { name: 'トリガー' } } }
+  const n = localizeNode(core, noOutputs, undefined)
+  assert.deepEqual(Object.keys(n.inputs), ['トリガー', 'amount'])
+  assert.deepEqual(Object.keys(n.outputs), ['done'])
+})

@@ -104,9 +104,7 @@ function buildLocalizedNodes(locale) {
 module.exports = {
   REPO_ROOT,
   LOCALES,
-  BASE_LOCALE,
   CORE_MODULES,
-  I18N_KEY_OVERRIDES,
   listCoreNodes,
   loadI18n,
   buildLocalizedNodes,

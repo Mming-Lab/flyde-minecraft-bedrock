@@ -1,7 +1,7 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 require('../../scripts/lib/ts-require')
-const cat = require('./_catalog.ts')
+const cat = require('./_catalog')
 
 test('既知のenumはローカライズされたラベルを返す', () => {
   const opts = cat.enumOpts('TravelMethod')

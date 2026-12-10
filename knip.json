@@ -1,7 +1,12 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
-    "_nodes/index.flyde.ts"
+    "_nodes/index.flyde.ts",
+    "**/*.test.js",
+    "scripts/*.js"
   ],
-  "project": ["_nodes/**/*.ts", "scripts/**/*.{ts,js}"]
+  "project": [
+    "_nodes/**/*.{ts,js}",
+    "scripts/**/*.{ts,js}"
+  ]
 }
