@@ -1,3 +1,5 @@
+import { DamageCause } from 'socket-be'
+
 const TRAVEL_METHOD: Record<number, string> = {
   0: 'Walk', 1: 'SwimWater', 2: 'Fall',   3: 'Climb',    4: 'SwimLava',
   5: 'Fly',  6: 'Riding',   7: 'Sneak',   8: 'Sprint',   9: 'Bounce',
@@ -132,6 +134,16 @@ const BIOME_NAMES: Record<number, string> = {
   180: 'BasaltDeltas',
 }
 
+// DamageCause は socket-be 2.8 以降に enum として用意されている。
+// 値が30個以上あり手書きすると取りこぼすので、ライブラリの enum から逆引きを作る。
+// （他の kind も同様に置き換えられるが、公開面に差分が出ないことを確認してから
+//   Phase 2 でまとめて行う）
+const DAMAGE_CAUSE: Record<number, string> = Object.fromEntries(
+  Object.entries(DamageCause)
+    .filter(([, value]) => typeof value === 'number')
+    .map(([name, value]) => [value as number, name])
+)
+
 /** kind 名は英語キーに統一（TravelMethod, TeleportCause, ...） */
 export function toEnumString(kind: string, value: number): string {
   switch (kind) {
@@ -144,6 +156,7 @@ export function toEnumString(kind: string, value: number): string {
     case 'BlockBreakMethod': return DESTRUCTION_METHOD[value] ?? String(value)
     case 'BlockPlaceMethod': return PLACEMENT_METHOD[value]  ?? String(value)
     case 'biome':            return BIOME_NAMES[value]       ?? String(value)
+    case 'DamageCause':      return DAMAGE_CAUSE[value]      ?? String(value)
     default:                 return String(value)
   }
 }

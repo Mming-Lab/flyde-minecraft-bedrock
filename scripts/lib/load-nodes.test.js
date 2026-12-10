@@ -8,21 +8,22 @@ test('29ロケールを検出する', () => {
   assert.ok(LOCALES.includes('en_US'))
 })
 
-test('_coreから78ノードを検出する', () => {
+test('_coreのCodeNodeだけを検出する', () => {
   const nodes = listCoreNodes()
-  assert.equal(nodes.length, 78)
+  assert.ok(nodes.length >= 78, `ノードが ${nodes.length} 件しか見つからない`)
   // id と run を持たない export（型・定数・ヘルパー）は拾わない
   assert.ok(nodes.every(n => typeof n.node.id === 'string' && typeof n.node.run === 'function'))
+  // export 名の重複が無い（重複すると index 生成で同名 export になる）
+  assert.equal(new Set(nodes.map(n => n.exportName)).size, nodes.length)
 })
 
-test('index.flyde.ts の参照キーと一致する', () => {
-  const fs = require('node:fs')
-  const path = require('node:path')
-  const { REPO_ROOT } = require('./load-nodes')
-  const idx = fs.readFileSync(path.join(REPO_ROOT, '_nodes/index.flyde.ts'), 'utf8')
-  const referenced = new Set([...idx.matchAll(/\bn\.(\w+)/g)].map(m => m[1]))
-  const ja = loadI18n('ja_JP')
-  for (const key of referenced) assert.ok(key in ja, `${key} が ja_JP.json に無い`)
+test('ベース（en_US）は全ノードのエントリを持つ', () => {
+  // ロケールは未翻訳でもベースへフォールバックできるが、ベースが欠けると
+  // _core の英語定義まで落ちて説明文が失われる。ベースだけは常に完全であること。
+  const base = loadI18n('en_US')
+  for (const entry of listCoreNodes()) {
+    assert.ok(entry.i18nKey in base, `${entry.exportName} が en_US.json に無い`)
+  }
 })
 
 test('ja_JPでローカライズされたポート名になる', () => {

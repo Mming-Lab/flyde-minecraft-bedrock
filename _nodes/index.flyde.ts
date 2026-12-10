@@ -41,6 +41,7 @@ export const OnPlayerTitle      = ln(evPlayer.OnPlayerTitle,      n.OnPlayerTitl
 export const OnPlayerMessage    = ln(evPlayer.OnPlayerMessage,    n.OnPlayerMessage,    b.OnPlayerMessage)
 export const OnPlayerBounced    = ln(evPlayer.OnPlayerBounced,    n.OnPlayerBounced,    b.OnPlayerBounced)
 export const OnPlayerTransform  = ln(evPlayer.OnPlayerTransform,  n.OnPlayerTransform,  b.OnPlayerTransform)
+export const OnPlayerDied       = ln(evPlayer.OnPlayerDied,       n.OnPlayerDied,       b.OnPlayerDied)
 
 // Block events
 export const OnBlockBroken = ln(evBlock.OnBlockBroken, n.OnBlockBroken, b.OnBlockBroken)

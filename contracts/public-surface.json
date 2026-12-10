@@ -1,35 +1,35 @@
 {
   "activeLocale": "ja_JP",
   "localeHashes": {
-    "bg_BG": "e6f5c62d7e361c9bea225aa306ef70c38bb9e85f",
-    "cs_CZ": "5075a0e95b7f9a388173797f3948b002966f9be1",
-    "da_DK": "2b91e43a103817e4bd59c86b8fe15c1e3666201d",
-    "de_DE": "db4440e246be5fca635b23f4e57ae4e606b158b4",
-    "el_GR": "42bd22e91d9ee7741b2fbadcab2bdbe2d0133896",
-    "en_GB": "b1e2ea211bc35ad1f702173beb5be8cfd17ac1a1",
-    "en_US": "ff6fca70d9b0f0fbea88765a09d912a5ae01e99c",
-    "es_ES": "32d051996967295f7bb3b1e507873a204b4cb64f",
-    "es_MX": "32d051996967295f7bb3b1e507873a204b4cb64f",
-    "fi_FI": "a8943f5aa19e230600daa774ca1a7f89f609ef05",
-    "fr_CA": "a53530659b7a0b02ec65371473f80da1073de12d",
-    "fr_FR": "a53530659b7a0b02ec65371473f80da1073de12d",
-    "hu_HU": "aa767a8082b60b16e21a8eafd09fa2e2215e4f48",
-    "id_ID": "18ef28095b3331b4cd5b0d224e66eaa6e00ca45f",
-    "it_IT": "b6b2cd607042b90c84b3d46b8297b8827fc0c67e",
-    "ja_JP": "3d7c39d45178ed0100347846dc8ea058b3f26bec",
-    "ko_KR": "f2acdfc7017fcfc28feaa32d5d3e88de002f85d0",
-    "nb_NO": "faa100aad5453197ad033a218164d6c80ae6d1cb",
-    "nl_NL": "c8edb961c724e47f7fc39548ef76ef3c41d11b77",
-    "pl_PL": "7c67221c4e77be0733fcb1831ccf9cfc7a3109b9",
-    "pt_BR": "340fcc02210df8e3ce7f5207af1d7b19987985bc",
-    "pt_PT": "f0aee5f931032ef6c0a58e1bca4d416b4e26edea",
-    "ru_RU": "c502840e830af47e6f9a6b24ff17ae20d32a249c",
-    "sk_SK": "fd802d8c266e539229f604b8443d91589cc50842",
-    "sv_SE": "7a27c457ee6368ba4cafd0715ea8cd6a0b772e30",
-    "tr_TR": "e3922ce7d866abb900b4c3dd6824bb5b6905da3e",
-    "uk_UA": "d1c1e9449fd248b2ae4a4d68ce033fc4513c4644",
-    "zh_CN": "7aa79aaa862387d8fc6b1b1630b4dc0b9d5563f4",
-    "zh_TW": "6f064ffd404a1334e27dbcf7f55728f6197aa7bc"
+    "bg_BG": "8c7b6282fc9b1e4c07bacd751fba61d36276f054",
+    "cs_CZ": "6102f32dd4a2e93f1035d41911810d7a970e9b5d",
+    "da_DK": "f37f2400735e727ad6673bb00cdaa322436386c9",
+    "de_DE": "394a7a593a639c5f0ca88bf0be01722e95053ed3",
+    "el_GR": "1cb8638325f5ecde6104528033c186e15b755ba5",
+    "en_GB": "00173da32b83d40f81b2e65305444ddea1a0795c",
+    "en_US": "7bc5c8e9f85a44af351945209744f5904c18e9d1",
+    "es_ES": "8ed9129133ef5d76f8810b76aa638da3c9fa2759",
+    "es_MX": "8ed9129133ef5d76f8810b76aa638da3c9fa2759",
+    "fi_FI": "f811f376d3402614052562afcfca1b5a97ce43fd",
+    "fr_CA": "ad28cb80649dad6c5deccb5bd21c7d804ab8a533",
+    "fr_FR": "ad28cb80649dad6c5deccb5bd21c7d804ab8a533",
+    "hu_HU": "079c6e59bf725f13410e654b9b2a7ed59cc796dc",
+    "id_ID": "e5a77213d9c57fd7c2209790e8444969e67ed834",
+    "it_IT": "14c971d749096b43b060d4bafdabb564c707024c",
+    "ja_JP": "62e57e0d5866c90f046f17001f753eea7bc9de27",
+    "ko_KR": "a40e08586bf60bcabb39dfc9a9bfa5891cf91a85",
+    "nb_NO": "d8c8f3139e12e9ee25948f6a594304e2ef69694c",
+    "nl_NL": "f7114ca936099d177c6c9e0ec507b7a53c0d70e0",
+    "pl_PL": "45febabf2b550d6311c6e48cffc0c6c56b1c035f",
+    "pt_BR": "e5bec0e4d98184e76c98063ff0e0f8261674c22d",
+    "pt_PT": "d95e211a32aa2fdd747cd211fd5e351a369efd12",
+    "ru_RU": "fc2f938e583f37565dd46fc997339ab63b19901e",
+    "sk_SK": "589fdebd0ce14c9f7c573eb8f77f662bb7c90bd7",
+    "sv_SE": "7f2b7dc41ce109614b54d04dab12a50524543bdd",
+    "tr_TR": "92b3a0d607d6b6878202c3aa7caa51dcfeda93e7",
+    "uk_UA": "b776830fedbf8344c2f400a6ee5a6f0c9be3a195",
+    "zh_CN": "b81aab92d53649db99c1f4ca4ca4668380273804",
+    "zh_TW": "aed1ffdd31558b65522b64347daa95b99e5815fc"
   },
   "detail": {
     "en_US": {
@@ -368,6 +368,43 @@
           {
             "name": "player",
             "description": "WorldPlayer object → connect to player info node"
+          }
+        ]
+      },
+      "OnPlayerDied": {
+        "nodeId": "OnPlayerDied",
+        "displayName": "On Player Died",
+        "menuDisplayName": "OnPlayerDied",
+        "description": "Fires when a player dies.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "cause",
+            "description": "Damage cause name (Fall / Lava / EntityAttack etc.)"
+          },
+          {
+            "name": "in_raid",
+            "description": "Whether the player died during a raid (true/false)"
+          },
+          {
+            "name": "killer",
+            "description": "[nullable] Killer object. null if not killed by an entity"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
           }
         ]
       },
@@ -3848,6 +3885,43 @@
           {
             "name": "ﾌﾟﾚｲﾔｰ",
             "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          }
+        ]
+      },
+      "OnPlayerDied": {
+        "nodeId": "OnPlayerDied",
+        "displayName": "On Player Died",
+        "menuDisplayName": "OnPlayerDied",
+        "description": "Fires when a player dies.",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from the Minecraft Connect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "cause",
+            "description": "Damage cause name (Fall / Lava / EntityAttack etc.)"
+          },
+          {
+            "name": "in_raid",
+            "description": "Whether the player died during a raid (true/false)"
+          },
+          {
+            "name": "killer",
+            "description": "[nullable] Killer object. null if not killed by an entity"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → pass to the player info node"
           }
         ]
       },

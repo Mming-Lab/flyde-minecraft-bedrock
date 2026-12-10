@@ -10,6 +10,7 @@ import {
   type PlayerTitleSignal,
   type PlayerTransformSignal,
   type PlayerTravelledSignal,
+  type PlayerDiedSignal,
 } from 'socket-be'
 import { setCurrentContext } from '../../context-manager'
 import { getCurrentWorld } from '../../ws-server'
@@ -271,5 +272,36 @@ export const OnPlayerTransform: CodeNode = {
     }
     w.server.on(ServerEvent.PlayerTransform, handler)
     adv.onCleanup(() => w.server.remove(ServerEvent.PlayerTransform, handler))
+  },
+}
+
+export const OnPlayerDied: CodeNode = {
+  id: 'OnPlayerDied',
+  displayName: 'OnPlayerDied',
+  menuDisplayName: 'OnPlayerDied',
+  description: 'プレイヤーが死亡したとき発火する',
+  icon: 'bolt',
+  defaultStyle: STYLE,
+  completionOutputs: [],
+  inputs: {
+    world: { description: 'World output from MinecraftConnect node' },
+  },
+  outputs: {
+    cause:   { description: 'Damage cause name (Fall / Lava / EntityAttack etc.)' },
+    in_raid: { description: 'Whether the player died during a raid (true/false)' },
+    killer:  { description: '[nullable] Killer object. null if not killed by an entity' },
+    player:  { description: 'WorldPlayer object → pass to player info node' },
+  },
+  run: ({ world }, { cause, in_raid, killer, player }, adv) => {
+    const w = getCurrentWorld()!
+    const handler = (ev: PlayerDiedSignal) => {
+      setCurrentContext(w, ev.player)
+      cause.next(toEnumString('DamageCause', ev.cause))
+      in_raid.next(ev.inRaid)
+      killer.next(ev.killer ?? null)
+      player.next(ev.rawPlayer)
+    }
+    w.server.on(ServerEvent.PlayerDied, handler)
+    adv.onCleanup(() => w.server.remove(ServerEvent.PlayerDied, handler))
   },
 }

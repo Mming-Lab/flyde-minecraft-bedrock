@@ -1997,5 +1997,34 @@
         "description": "Emits actual when test fails"
       }
     }
+  },
+  "OnPlayerDied": {
+    "displayName": "On Player Died",
+    "menuDisplayName": "OnPlayerDied",
+    "description": "Fires when a player dies.",
+    "inputs": {
+      "world": {
+        "name": "world",
+        "description": "World output from the Minecraft Connect node"
+      }
+    },
+    "outputs": {
+      "cause": {
+        "name": "cause",
+        "description": "Damage cause name (Fall / Lava / EntityAttack etc.)"
+      },
+      "in_raid": {
+        "name": "in_raid",
+        "description": "Whether the player died during a raid (true/false)"
+      },
+      "killer": {
+        "name": "killer",
+        "description": "[nullable] Killer object. null if not killed by an entity"
+      },
+      "player": {
+        "name": "player",
+        "description": "WorldPlayer object → pass to the player info node"
+      }
+    }
   }
 }

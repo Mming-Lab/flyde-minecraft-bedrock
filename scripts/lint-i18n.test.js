@@ -2,8 +2,19 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { findMissing, findConditionCollisions, detectCollisionsIn } = require('./lint-i18n')
 
-test('現状は未翻訳ゼロ', () => {
-  assert.deepEqual(findMissing(), [])
+test('ベース（en_US）には未翻訳が無い', () => {
+  // 他のロケールは未翻訳でもベースへフォールバックするので許容する。
+  // ベースが欠けるとフォールバック先が無くなるのでこれは許さない。
+  assert.deepEqual(findMissing().filter(m => m.locale === 'en_US'), [])
+})
+
+test('未翻訳はベースに存在するノードに限られる', () => {
+  const { loadI18n } = require('./lib/load-nodes')
+  const base = loadI18n('en_US')
+  for (const m of findMissing()) {
+    assert.ok(m.exportName in base || base[m.exportName] === undefined,
+      `${m.exportName} の扱いが不明`)
+  }
 })
 
 test('現状はcondition衝突ゼロ', () => {

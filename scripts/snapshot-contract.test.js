@@ -1,11 +1,15 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { buildSurface, buildGolden, DETAIL_LOCALES } = require('./snapshot-contract')
+const { listCoreNodes } = require('./lib/load-nodes')
 
-test('29ロケール×78ノードを含む', () => {
+test('29ロケール×全ノードを含む', () => {
   const s = buildSurface()
   assert.equal(Object.keys(s).length, 29)
-  assert.equal(Object.keys(s.ja_JP).length, 78)
+  const nodeCount = listCoreNodes().length
+  for (const locale of Object.keys(s)) {
+    assert.equal(Object.keys(s[locale]).length, nodeCount, `${locale} のノード数が合わない`)
+  }
 })
 
 test('ポート順序を配列で保持する', () => {
@@ -43,7 +47,7 @@ test('goldenは参照2ロケールの詳細を持つ', () => {
   const g = buildGolden(buildSurface())
   assert.deepEqual(DETAIL_LOCALES, ['en_US', 'ja_JP'])
   assert.deepEqual(Object.keys(g.detail), ['en_US', 'ja_JP'])
-  assert.equal(Object.keys(g.detail.ja_JP).length, 78)
+  assert.equal(Object.keys(g.detail.ja_JP).length, listCoreNodes().length)
 })
 
 test('どのロケールの変更もハッシュで検知できる', () => {

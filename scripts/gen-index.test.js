@@ -7,9 +7,9 @@ const { REPO_ROOT, listCoreNodes } = require('./lib/load-nodes')
 
 const INDEX = path.join(REPO_ROOT, '_nodes/index.flyde.ts')
 
-test('78ノードぶんのexport行を生成する', () => {
+test('全ノードぶんのexport行を生成する', () => {
   const out = renderIndex()
-  assert.equal([...out.matchAll(/^export const /gm)].length, 78)
+  assert.equal([...out.matchAll(/^export const /gm)].length, listCoreNodes().length)
 })
 
 test('現在のロケール指定を保持する', () => {
