@@ -80,3 +80,15 @@ test('goldenは1MB未満に収まる', () => {
   const bytes = JSON.stringify(buildGolden(buildSurface()), null, 2).length
   assert.ok(bytes < 1024 * 1024, `golden が ${(bytes / 1048576).toFixed(2)}MB で大きすぎる`)
 })
+
+test('goldenは採取時のアクティブロケールを記録する', () => {
+  const { currentLocale } = require('./gen-index')
+  const g = buildGolden(buildSurface())
+  assert.equal(g.activeLocale, currentLocale())
+})
+
+test('アクティブロケール違いは専用メッセージで報告される', () => {
+  const { explainMismatch } = require('./snapshot-contract')
+  assert.match(explainMismatch('en_US', 'ja_JP'), /npm run lang -- en_US/)
+  assert.equal(explainMismatch('ja_JP', 'ja_JP'), null)
+})

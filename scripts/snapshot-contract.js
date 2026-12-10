@@ -19,6 +19,7 @@ const crypto = require('node:crypto')
 const fs = require('node:fs')
 const path = require('node:path')
 const { REPO_ROOT, LOCALES, buildLocalizedNodes } = require('./lib/load-nodes')
+const { currentLocale } = require('./gen-index')
 
 const GOLDEN_PATH = path.join(REPO_ROOT, 'contracts', 'public-surface.json')
 
@@ -122,7 +123,14 @@ function foldLargeOptions(node) {
   }
 }
 
-/** buildSurface() の結果を golden の形に縮約する */
+/**
+ * buildSurface() の結果を golden の形に縮約する。
+ *
+ * activeLocale も記録する。_catalog.ts はアクティブなロケールの _maps を静的 import
+ * しているため、Selector / LocaleName の選択肢は「どの言語に切り替えているか」で
+ * 全ロケールぶん変わる。golden はアクティブロケールごとの採取物であり、
+ * 別の言語に切り替えた状態で比較すると全ロケールのハッシュが動く。
+ */
 function buildGolden(surface) {
   const localeHashes = {}
   for (const locale of LOCALES) localeHashes[locale] = sha1(surface[locale])
@@ -134,7 +142,18 @@ function buildGolden(surface) {
       Object.entries(surface[locale]).map(([name, node]) => [name, foldLargeOptions(node)])
     )
   }
-  return { localeHashes, detail }
+  return { activeLocale: currentLocale(), localeHashes, detail }
+}
+
+/** アクティブロケールが golden 採取時と違う場合の説明文。一致していれば null */
+function explainMismatch(goldenLocale, actualLocale) {
+  if (goldenLocale === actualLocale) return null
+  return [
+    `アクティブロケールが golden 採取時と違います（golden: ${goldenLocale} / 現在: ${actualLocale}）。`,
+    '_catalog.ts はアクティブなロケールの _maps を読むため、Selector などの選択肢が',
+    '全ロケールぶん変わります。これは回帰ではありません。',
+    `比較するには \`npm run lang -- ${goldenLocale}\` で戻してください。`,
+  ].join('\n  ')
 }
 
 // ── 差分検出 ────────────────────────────────────────────────────
@@ -205,6 +224,14 @@ function main() {
   }
 
   const expected = JSON.parse(fs.readFileSync(GOLDEN_PATH, 'utf8'))
+
+  // ロケールを切り替えた状態での比較は、回帰ではなく採取条件の違いなので先に伝える
+  const mismatch = explainMismatch(expected.activeLocale, golden.activeLocale)
+  if (mismatch) {
+    console.error(`✗ ${mismatch}`)
+    return 1
+  }
+
   const diffs = collectDiffs(expected, golden)
 
   if (diffs.length === 0) {
@@ -229,4 +256,11 @@ function main() {
 
 if (require.main === module) process.exit(main())
 
-module.exports = { buildSurface, buildGolden, collectDiffs, DETAIL_LOCALES, MAX_INLINE_OPTIONS }
+module.exports = {
+  buildSurface,
+  buildGolden,
+  collectDiffs,
+  explainMismatch,
+  DETAIL_LOCALES,
+  MAX_INLINE_OPTIONS,
+}
