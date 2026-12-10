@@ -1,170 +1,103 @@
-import type { CodeNode } from '@flyde/core'
-import { getCurrentContext } from '../../context-manager.ts'
+import { defineQueryNode } from '../_define.ts'
 
-const STYLE = { color: '#0078D7' }
+const COLOR = '#0078D7'
 
-export const GetPlayerLocation: CodeNode = {
+export const GetPlayerLocation = defineQueryNode({
   id: 'GetPlayerLocation',
-  displayName: 'GetPlayerLocation',
-  menuDisplayName: 'GetPlayerLocation',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: {
     position:  { description: 'Player position {x,y,z}' },
     direction: { description: 'Look direction vector {x,y,z}' },
   },
-  run: async (_, { position, direction }) => {
-    const { player } = getCurrentContext()
+  run: async ({ player }, _in, out) => {
     const result = await player.query()
-    position.next(result.position)
-    direction.next(result.yRot)
+    out.position.next(result.position)
+    out.direction.next(result.yRot)
   },
-}
+})
 
-export const GetPlayerOrientation: CodeNode = {
+export const GetPlayerOrientation = defineQueryNode({
   id: 'GetPlayerOrientation',
-  displayName: 'GetPlayerOrientation',
-  menuDisplayName: 'GetPlayerOrientation',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
-  outputs: {
-    angle: { description: 'Player yaw angle (degrees)' },
-  },
-  run: async (_, { angle }) => {
-    const { player } = getCurrentContext()
+  color: COLOR,
+  outputs: { angle: { description: 'Player yaw angle (degrees)' } },
+  run: async ({ player }, _in, out) => {
     const result = await player.query()
-    angle.next(result.yRot)
+    out.angle.next(result.yRot)
   },
-}
+})
 
-export const GetPlayerTags: CodeNode = {
+export const GetPlayerTags = defineQueryNode({
   id: 'GetPlayerTags',
-  displayName: 'GetPlayerTags',
-  menuDisplayName: 'GetPlayerTags',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { tags: { description: 'Array of tag strings attached to the player' } },
-  run: async (_, { tags }) => {
-    const { world, player } = getCurrentContext()
+  run: async ({ world, player }, _in, out) => {
     // socket-be の getTags() はタグが0個のとき match() が null を返し TypeError になるため直接実装する
     const res = await world.runCommand(`tag "${player.name}" list`)
     const matches = res.statusMessage.match(/§a.*?§r/g) ?? []
-    tags.next(matches.map((s: string) => s.replace(/§a|§r/g, '')))
+    out.tags.next(matches.map((s: string) => s.replace(/§a|§r/g, '')))
   },
-}
+})
 
-export const PlayerHasTag: CodeNode = {
+export const PlayerHasTag = defineQueryNode({
   id: 'PlayerHasTag',
-  displayName: 'PlayerHasTag',
-  menuDisplayName: 'PlayerHasTag',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-    tag:     { description: 'Tag name to check' },
-  },
+  color: COLOR,
+  inputs: { tag: { description: 'Tag name to check' } },
   outputs: { result: { description: 'true if the player has the tag' } },
-  run: async ({ tag }, { result }) => {
-    const { player } = getCurrentContext()
+  run: async ({ player }, inputs, out) => {
     try {
-      result.next(await player.hasTag(String(tag)))
+      out.result.next(await player.hasTag(String(inputs.tag)))
     } catch (e) {
       // socket-be の getTags() はタグ0件のとき match() が null を返し TypeError になる
-      if (e instanceof TypeError) result.next(false)
+      if (e instanceof TypeError) out.result.next(false)
       else throw e
     }
   },
-}
+})
 
-export const GetPlayerLevel: CodeNode = {
+export const GetPlayerLevel = defineQueryNode({
   id: 'GetPlayerLevel',
-  displayName: 'GetPlayerLevel',
-  menuDisplayName: 'GetPlayerLevel',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { level: { description: 'Player XP level' } },
-  run: async (_, { level }) => {
-    const { player } = getCurrentContext()
-    level.next(await player.getLevel())
+  run: async ({ player }, _in, out) => {
+    out.level.next(await player.getLevel())
   },
-}
+})
 
-export const GetGameMode: CodeNode = {
+export const GetGameMode = defineQueryNode({
   id: 'GetGameMode',
-  displayName: 'GetGameMode',
-  menuDisplayName: 'GetGameMode',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { game_mode: { description: 'Game mode name (Survival / Creative / Adventure / Spectator)' } },
-  run: async (_, { game_mode }) => {
-    const { player } = getCurrentContext()
-    game_mode.next(await player.getGameMode())
+  run: async ({ player }, _in, out) => {
+    out.game_mode.next(await player.getGameMode())
   },
-}
+})
 
-export const GetPlayerAbilities: CodeNode = {
+export const GetPlayerAbilities = defineQueryNode({
   id: 'GetPlayerAbilities',
-  displayName: 'GetPlayerAbilities',
-  menuDisplayName: 'GetPlayerAbilities',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { abilities: { description: 'Player abilities object' } },
-  run: async (_, { abilities }) => {
-    const { player } = getCurrentContext()
-    abilities.next(await player.getAbilities())
+  run: async ({ player }, _in, out) => {
+    out.abilities.next(await player.getAbilities())
   },
-}
+})
 
-export const GetPlayers: CodeNode = {
+export const GetPlayers = defineQueryNode({
   id: 'GetPlayers',
-  displayName: 'GetPlayers',
-  menuDisplayName: 'GetPlayers',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { players: { description: 'Array of player name strings' } },
-  run: async (_, { players }) => {
-    const { world } = getCurrentContext()
+  run: async ({ world }, _in, out) => {
     const list = await world.getPlayers()
-    players.next(list.map((p: any) => p.rawName ?? p.name))
+    out.players.next(list.map((p: any) => p.rawName ?? p.name))
   },
-}
+})
 
-export const GetLocalPlayer: CodeNode = {
+export const GetLocalPlayer = defineQueryNode({
   id: 'GetLocalPlayer',
-  displayName: 'GetLocalPlayer',
-  menuDisplayName: 'GetLocalPlayer',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { player: { description: 'WorldPlayer snapshot of the local player' } },
-  run: async (_, { player }) => {
-    const { world } = getCurrentContext()
+  run: async ({ world }, _in, out) => {
     const localPlayer = await world.getLocalPlayer()
     const snapshot = await localPlayer.query()
-    player.next({ ...snapshot, name: localPlayer.rawName })
+    out.player.next({ ...snapshot, name: localPlayer.rawName })
   },
-}
-
+})

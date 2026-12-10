@@ -1,36 +1,25 @@
-import type { CodeNode } from '@flyde/core'
-import { getCurrentContext } from '../../context-manager.ts'
+import { defineCommandNode, defineQueryNode } from '../_define.ts'
 
-const STYLE = { color: '#8F6D40' }
+const COLOR = '#8F6D40'
 
-export const RunCommand: CodeNode = {
+export const RunCommand = defineCommandNode({
   id: 'RunCommand',
-  displayName: 'RunCommand',
-  menuDisplayName: 'RunCommand',
-  icon: 'play',
-  defaultStyle: STYLE,
+  color: COLOR,
   inputs: {
-    trigger:  { description: 'Trigger (optional)', defaultValue: true },
-    command:  { description: 'Minecraft command to run (without /)' },
+    trigger: { description: 'Trigger (optional)', defaultValue: true },
+    command: { description: 'Minecraft command to run (without /)' },
   },
-  outputs: {
-    done: { description: 'Emits true when command completes' },
+  outputs: { done: { description: 'Emits true when command completes' } },
+  run: async ({ world }, inputs, out) => {
+    await world.runCommand(inputs.command as string)
+    out.done.next(true)
   },
-  run: async ({ command }, { done }) => {
-    const { world } = getCurrentContext()
-    await world.runCommand(command)
-    done.next(true)
-  },
-}
+})
 
-export const GetGameTime: CodeNode = {
+export const GetGameTime = defineQueryNode({
   id: 'GetGameTime',
-  displayName: 'GetGameTime',
-  menuDisplayName: 'GetGameTime',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
+  color: COLOR,
   inputs: {
-    trigger: { description: 'Trigger (optional)' },
     type: {
       description: 'Time type to retrieve',
       defaultValue: 'time',
@@ -45,101 +34,73 @@ export const GetGameTime: CodeNode = {
     },
   },
   outputs: { value: { description: 'Current game time in ticks' } },
-  run: async ({ type }, { value }) => {
-    const { world } = getCurrentContext()
-    const k = String(type)
-    if      (k === 'time') value.next(await world.getTimeOfDay())
-    else if (k === 'day')  value.next(await world.getDay())
-    else if (k === 'tick') value.next(await world.getCurrentTick())
+  run: async ({ world }, inputs, out) => {
+    const k = String(inputs.type)
+    if      (k === 'time') out.value.next(await world.getTimeOfDay())
+    else if (k === 'day')  out.value.next(await world.getDay())
+    else if (k === 'tick') out.value.next(await world.getCurrentTick())
   },
-}
+})
 
-export const IsDaytime: CodeNode = {
+export const IsDaytime = defineQueryNode({
   id: 'IsDaytime',
-  displayName: 'IsDaytime',
-  menuDisplayName: 'IsDaytime',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
+  color: COLOR,
+  outputs: { is_day: { description: 'true if daytime, false if night' } },
+  run: async ({ world }, _in, out) => {
+    out.is_day.next((await world.getTimeOfDay()) < 12000)
   },
-  outputs: {
-    is_day: { description: 'true if daytime, false if night' },
-  },
-  run: async (_, { is_day }) => {
-    const { world } = getCurrentContext()
-    const t = await world.getTimeOfDay()
-    is_day.next(t < 12000)
-  },
-}
+})
 
-export const GetWeather: CodeNode = {
+export const GetWeather = defineQueryNode({
   id: 'GetWeather',
-  displayName: 'GetWeather',
-  menuDisplayName: 'GetWeather',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
-  },
+  color: COLOR,
   outputs: { weather: { description: 'Current weather name (Clear / Rain / Thunder)' } },
-  run: async (_, { weather }) => {
-    const { world } = getCurrentContext()
-    weather.next(await world.getWeather())
+  run: async ({ world }, _in, out) => {
+    out.weather.next(await world.getWeather())
   },
-}
+})
 
-export const FillBlocks: CodeNode = {
+export const FillBlocks = defineCommandNode({
   id: 'FillBlocks',
-  displayName: 'FillBlocks',
-  menuDisplayName: 'FillBlocks',
-  icon: 'play',
-  defaultStyle: STYLE,
+  color: COLOR,
   inputs: {
-    trigger:  { description: 'Trigger (optional)' },
     from:     { description: 'Start position {x, y, z}' },
     to:       { description: 'End position {x, y, z}' },
     block_id: { description: 'Block ID (e.g. minecraft:stone)' },
   },
-  outputs: { done: { description: 'Emits true when fill completes' }, count: { description: 'Number of blocks filled' } },
-  run: async ({ from, to, block_id }, { done, count }) => {
-    const { world } = getCurrentContext()
+  outputs: {
+    done:  { description: 'Emits true when fill completes' },
+    count: { description: 'Number of blocks filled' },
+  },
+  run: async ({ world }, inputs, out) => {
     const n = await world.fillBlocks(
-      from as { x: number; y: number; z: number },
-      to   as { x: number; y: number; z: number },
-      String(block_id)
+      inputs.from as { x: number; y: number; z: number },
+      inputs.to   as { x: number; y: number; z: number },
+      String(inputs.block_id),
     )
-    count.next(n)
-    done.next(true)
+    out.count.next(n)
+    out.done.next(true)
   },
-}
+})
 
-export const GetTopSolidBlock: CodeNode = {
+export const GetTopSolidBlock = defineQueryNode({
   id: 'GetTopSolidBlock',
-  displayName: 'GetTopSolidBlock',
-  menuDisplayName: 'GetTopSolidBlock',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
-  inputs: {
-    trigger: { description: 'Trigger (optional)' },
+  color: COLOR,
+  outputs: {
+    position:   { description: 'Position {x,y,z} of the top solid block' },
+    block_name: { description: 'Minecraft ID of the top solid block' },
   },
-  outputs: { position: { description: 'Position {x,y,z} of the top solid block' }, block_name: { description: 'Minecraft ID of the top solid block' } },
-  run: async (_, { position, block_name }) => {
-    const { world } = getCurrentContext()
+  run: async ({ world }, _in, out) => {
     const result = await world.getTopSolidBlock()
-    position.next(result.location)
-    block_name.next(result.blockName)
+    out.position.next(result.location)
+    out.block_name.next(result.blockName)
   },
-}
+})
 
-export const WorldQuery: CodeNode = {
+export const WorldQuery = defineQueryNode({
   id: 'WorldQuery',
-  displayName: 'WorldQuery',
-  menuDisplayName: 'WorldQuery',
-  icon: 'magnifying-glass',
-  defaultStyle: STYLE,
+  color: COLOR,
   inputs: {
-    trigger: { description: 'Trigger (optional)' },
     type: {
       description: 'Type to query',
       defaultValue: 'mob',
@@ -154,9 +115,7 @@ export const WorldQuery: CodeNode = {
     },
   },
   outputs: { list: { description: 'Array of matching entity / block / item data' } },
-  run: async ({ type }, { list }) => {
-    const { world } = getCurrentContext()
-    list.next(await (world.queryData as any)(type))
+  run: async ({ world }, inputs, out) => {
+    out.list.next(await (world.queryData as any)(inputs.type))
   },
-}
-
+})

@@ -140,3 +140,60 @@ export function defineAgentNode(spec: AgentNodeSpec): CodeNode {
     },
   }
 }
+
+// ── コマンド / クエリ系 ──────────────────────────────────────────
+
+export interface CommandNodeSpec {
+  /** node id。displayName / menuDisplayName も同じ値になる */
+  id: string
+  /** 文字列でも関数でもよい（{{port}} テンプレートは関数のまま通す） */
+  description?: string | ((config: any) => string)
+  /** 既定は コマンド系 'play' / クエリ系 'magnifying-glass' */
+  icon?: string
+  color: string
+  /** trigger の後ろに並ぶ追加入力。宣言順がポート順になる */
+  inputs?: Record<string, any>
+  outputs?: Record<string, PortSpec>
+  /** ctx は getCurrentContext() の結果（world と player） */
+  run: (
+    ctx: ReturnType<typeof getCurrentContext>,
+    inputs: Record<string, unknown>,
+    outputs: Record<string, { next: (v: unknown) => void }>,
+  ) => Promise<void>
+}
+
+function defineContextNode(spec: CommandNodeSpec, defaultIcon: string, defaultOutputs?: Record<string, PortSpec>): CodeNode {
+  const { id, description, icon = defaultIcon, color, inputs = {}, outputs, run } = spec
+  const resolvedOutputs = outputs ?? defaultOutputs
+  if (!resolvedOutputs) {
+    throw new Error(`${id}: outputs を指定してください`)
+  }
+
+  return {
+    id,
+    displayName: id,
+    menuDisplayName: id,
+    ...(description !== undefined ? { description } : {}),
+    icon,
+    defaultStyle: { color },
+    inputs: { trigger: TRIGGER_INPUT, ...inputs },
+    outputs: resolvedOutputs,
+    run: async (nodeInputs, nodeOutputs) => {
+      await run(
+        getCurrentContext(),
+        nodeInputs as Record<string, unknown>,
+        nodeOutputs as Record<string, { next: (v: unknown) => void }>,
+      )
+    },
+  }
+}
+
+/** 何かを実行するノード。既定の出力は { done: {} } */
+export function defineCommandNode(spec: CommandNodeSpec): CodeNode {
+  return defineContextNode(spec, 'play', { done: {} })
+}
+
+/** 値を取得するノード。出力は必ず自前で宣言する */
+export function defineQueryNode(spec: CommandNodeSpec): CodeNode {
+  return defineContextNode(spec, 'magnifying-glass')
+}
