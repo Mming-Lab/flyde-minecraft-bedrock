@@ -4,6 +4,7 @@
   "private": true,
   "description": "Flyde nodes for Minecraft Bedrock / Education Edition via WebSocket",
   "scripts": {
+    "test": "node --test _nodes/ scripts/",
     "typecheck": "tsc --noEmit",
     "lang": "node scripts/set-lang.js",
     "lint:dead-code": "knip"
