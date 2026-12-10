@@ -1,0 +1,6995 @@
+{
+  "localeHashes": {
+    "bg_BG": "e6f5c62d7e361c9bea225aa306ef70c38bb9e85f",
+    "cs_CZ": "5075a0e95b7f9a388173797f3948b002966f9be1",
+    "da_DK": "2b91e43a103817e4bd59c86b8fe15c1e3666201d",
+    "de_DE": "db4440e246be5fca635b23f4e57ae4e606b158b4",
+    "el_GR": "42bd22e91d9ee7741b2fbadcab2bdbe2d0133896",
+    "en_GB": "b1e2ea211bc35ad1f702173beb5be8cfd17ac1a1",
+    "en_US": "ff6fca70d9b0f0fbea88765a09d912a5ae01e99c",
+    "es_ES": "32d051996967295f7bb3b1e507873a204b4cb64f",
+    "es_MX": "32d051996967295f7bb3b1e507873a204b4cb64f",
+    "fi_FI": "a8943f5aa19e230600daa774ca1a7f89f609ef05",
+    "fr_CA": "a53530659b7a0b02ec65371473f80da1073de12d",
+    "fr_FR": "a53530659b7a0b02ec65371473f80da1073de12d",
+    "hu_HU": "aa767a8082b60b16e21a8eafd09fa2e2215e4f48",
+    "id_ID": "18ef28095b3331b4cd5b0d224e66eaa6e00ca45f",
+    "it_IT": "b6b2cd607042b90c84b3d46b8297b8827fc0c67e",
+    "ja_JP": "3d7c39d45178ed0100347846dc8ea058b3f26bec",
+    "ko_KR": "f2acdfc7017fcfc28feaa32d5d3e88de002f85d0",
+    "nb_NO": "faa100aad5453197ad033a218164d6c80ae6d1cb",
+    "nl_NL": "c8edb961c724e47f7fc39548ef76ef3c41d11b77",
+    "pl_PL": "7c67221c4e77be0733fcb1831ccf9cfc7a3109b9",
+    "pt_BR": "340fcc02210df8e3ce7f5207af1d7b19987985bc",
+    "pt_PT": "f0aee5f931032ef6c0a58e1bca4d416b4e26edea",
+    "ru_RU": "c502840e830af47e6f9a6b24ff17ae20d32a249c",
+    "sk_SK": "fd802d8c266e539229f604b8443d91589cc50842",
+    "sv_SE": "7a27c457ee6368ba4cafd0715ea8cd6a0b772e30",
+    "tr_TR": "e3922ce7d866abb900b4c3dd6824bb5b6905da3e",
+    "uk_UA": "d1c1e9449fd248b2ae4a4d68ce033fc4513c4644",
+    "zh_CN": "7aa79aaa862387d8fc6b1b1630b4dc0b9d5563f4",
+    "zh_TW": "6f064ffd404a1334e27dbcf7f55728f6197aa7bc"
+  },
+  "detail": {
+    "en_US": {
+      "MinecraftConnect": {
+        "nodeId": "MinecraftConnect",
+        "displayName": "Minecraft Connect",
+        "menuDisplayName": "MC Connect",
+        "description": "Start a WebSocket server and connect to Minecraft Education Edition",
+        "icon": "plug",
+        "color": "#5C5C5C",
+        "inputs": [
+          {
+            "name": "port",
+            "description": "WebSocket port number (default: 8080)",
+            "defaultValue": null,
+            "mode": "optional",
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "world",
+            "description": "World object (used internally; no need to connect to command nodes)"
+          },
+          {
+            "name": "error",
+            "description": "Connection error info"
+          }
+        ]
+      },
+      "MinecraftDisconnect": {
+        "nodeId": "MinecraftDisconnect",
+        "displayName": "Minecraft Disconnect",
+        "menuDisplayName": "MC Disconnect",
+        "description": "Disconnect from Minecraft and shut down the WebSocket server",
+        "icon": "plug",
+        "color": "#5C5C5C",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (e.g. chat 'stop')",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": []
+      },
+      "OnPlayerChat": {
+        "nodeId": "OnPlayerChat",
+        "displayName": "On Player Chat",
+        "menuDisplayName": "Chat",
+        "description": "Fires when a player sends a chat message",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sender",
+            "description": "Name of the player who sent the chat"
+          },
+          {
+            "name": "message",
+            "description": "Chat message content"
+          }
+        ]
+      },
+      "OnPlayerJoin": {
+        "nodeId": "OnPlayerJoin",
+        "displayName": "On Player Join",
+        "menuDisplayName": "Join",
+        "description": "Fires when a player joins the world",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "player_name",
+            "description": "Name of the player who joined"
+          }
+        ]
+      },
+      "OnPlayerLeave": {
+        "nodeId": "OnPlayerLeave",
+        "displayName": "On Player Leave",
+        "menuDisplayName": "Leave",
+        "description": "Fires when a player leaves the world",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "player_name",
+            "description": "Name of the player who left"
+          }
+        ]
+      },
+      "OnPlayerTravelled": {
+        "nodeId": "OnPlayerTravelled",
+        "displayName": "On Player Travelled",
+        "menuDisplayName": "Travelled",
+        "description": "Fires each time a player moves",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "distance",
+            "description": "Distance travelled (meters)"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "underwater",
+            "description": "Whether travelling underwater (true/false)"
+          },
+          {
+            "name": "biome",
+            "description": "Current biome name"
+          },
+          {
+            "name": "travel_method",
+            "description": "Travel method name"
+          }
+        ]
+      },
+      "OnPlayerTeleported": {
+        "nodeId": "OnPlayerTeleported",
+        "displayName": "On Player Teleported",
+        "menuDisplayName": "Teleported",
+        "description": "Fires when a player teleports",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "teleport_cause",
+            "description": "Teleportation cause name"
+          },
+          {
+            "name": "distance",
+            "description": "Teleportation distance (meters)"
+          }
+        ]
+      },
+      "OnPlayerTitle": {
+        "nodeId": "OnPlayerTitle",
+        "displayName": "On Player Title",
+        "menuDisplayName": "Title",
+        "description": "Fires when a player receives a title",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sender",
+            "description": "Name of the player who sent the title"
+          },
+          {
+            "name": "message",
+            "description": "Title message content"
+          },
+          {
+            "name": "recipient",
+            "description": "Name of the player who received the title"
+          }
+        ]
+      },
+      "OnPlayerMessage": {
+        "nodeId": "OnPlayerMessage",
+        "displayName": "On Player Message",
+        "menuDisplayName": "Message",
+        "description": "Fires when a player sends any type of message",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "sender",
+            "description": "Name of the player who sent the message"
+          },
+          {
+            "name": "message",
+            "description": "Message content"
+          },
+          {
+            "name": "type",
+            "description": "Message type (chat / tell etc.)"
+          },
+          {
+            "name": "recipient",
+            "description": "[nullable] Recipient name. null for non-tell messages"
+          }
+        ]
+      },
+      "OnPlayerBounced": {
+        "nodeId": "OnPlayerBounced",
+        "displayName": "On Player Bounced",
+        "menuDisplayName": "Bounced",
+        "description": "Fires when a player bounces on a slime block or similar",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "height",
+            "description": "Bounce height (blocks)"
+          },
+          {
+            "name": "block",
+            "description": "BlockType object (block bounced on) → connect to block info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          }
+        ]
+      },
+      "OnPlayerTransform": {
+        "nodeId": "OnPlayerTransform",
+        "displayName": "On Player Transform",
+        "menuDisplayName": "PlayerTransform",
+        "description": "Fires when a player's position or rotation changes (high frequency)",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "position",
+            "description": "Player position {x, y, z}"
+          },
+          {
+            "name": "direction",
+            "description": "Player facing direction (Y-axis rotation)"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          }
+        ]
+      },
+      "OnBlockBroken": {
+        "nodeId": "OnBlockBroken",
+        "displayName": "On Block Broken",
+        "menuDisplayName": "Block Break",
+        "description": "Fires when a block is broken",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "block",
+            "description": "BlockType object → connect to block info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "destroy_method",
+            "description": "Destruction method name"
+          },
+          {
+            "name": "item",
+            "description": "[nullable] Held item before breaking. null if bare-handed"
+          }
+        ]
+      },
+      "OnBlockPlaced": {
+        "nodeId": "OnBlockPlaced",
+        "displayName": "On Block Placed",
+        "menuDisplayName": "Block Place",
+        "description": "Fires when a block is placed",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "block",
+            "description": "BlockType object → connect to block info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "underwater",
+            "description": "Whether placed underwater (true/false)"
+          },
+          {
+            "name": "place_method",
+            "description": "Placement method name"
+          },
+          {
+            "name": "item",
+            "description": "Held item before placing → connect to item info node"
+          }
+        ]
+      },
+      "OnItemInteracted": {
+        "nodeId": "OnItemInteracted",
+        "displayName": "On Item Used",
+        "menuDisplayName": "Item Used",
+        "description": "Fires when a player uses an item",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "[nullable] Held item. null if no item"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "use_method",
+            "description": "Item use method name"
+          }
+        ]
+      },
+      "OnItemAcquired": {
+        "nodeId": "OnItemAcquired",
+        "displayName": "On Item Acquired",
+        "menuDisplayName": "Item Acq",
+        "description": "Fires when a player acquires an item",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "count",
+            "description": "Number of items acquired"
+          },
+          {
+            "name": "item",
+            "description": "Item type → connect to item type info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "acq_method",
+            "description": "Item acquisition method name"
+          }
+        ]
+      },
+      "OnItemCrafted": {
+        "nodeId": "OnItemCrafted",
+        "displayName": "On Item Crafted",
+        "menuDisplayName": "Crafted",
+        "description": "Fires when a player crafts an item",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "Item stack (crafted item) → connect to item stack info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "used_table",
+            "description": "Whether crafting table was used (true/false)"
+          }
+        ]
+      },
+      "OnItemEquipped": {
+        "nodeId": "OnItemEquipped",
+        "displayName": "On Item Equipped",
+        "menuDisplayName": "Equipped",
+        "description": "Fires when a player equips an item",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "Item stack → connect to item stack info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "equip_slot",
+            "description": "Equipment slot name"
+          }
+        ]
+      },
+      "OnItemSmelted": {
+        "nodeId": "OnItemSmelted",
+        "displayName": "On Item Smelted",
+        "menuDisplayName": "Smelted",
+        "description": "Fires when a player smelts an item",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "Item type (smelted item) → connect to item type info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "fuel",
+            "description": "Item type (fuel item) → connect to item type info node"
+          }
+        ]
+      },
+      "OnItemTraded": {
+        "nodeId": "OnItemTraded",
+        "displayName": "On Item Traded",
+        "menuDisplayName": "Traded",
+        "description": "Fires when a player completes a villager trade",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item",
+            "description": "Item stack (received item) → connect to item stack info node"
+          },
+          {
+            "name": "villager",
+            "description": "WorldVillager object → connect to villager info node"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "payment_a",
+            "description": "Item type (payment item A) → connect to item type info node"
+          },
+          {
+            "name": "payment_b",
+            "description": "[nullable] Item type (payment item B). null if unused"
+          },
+          {
+            "name": "player_xp",
+            "description": "Emeralds the player holds after trade"
+          },
+          {
+            "name": "villager_xp",
+            "description": "Emeralds the villager holds after trade"
+          }
+        ]
+      },
+      "OnMobInteracted": {
+        "nodeId": "OnMobInteracted",
+        "displayName": "On Mob Interaction",
+        "menuDisplayName": "Mob Interact",
+        "description": "Fires when a player interacts with a mob",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "mob",
+            "description": "WorldMob object (interacted mob)"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          },
+          {
+            "name": "interaction_type",
+            "description": "Mob interaction type name"
+          }
+        ]
+      },
+      "OnTargetBlockHit": {
+        "nodeId": "OnTargetBlockHit",
+        "displayName": "On Target Hit",
+        "menuDisplayName": "Target Hit",
+        "description": "Fires when a target block is hit",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "world",
+            "description": "World output from MinecraftConnect node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "strength",
+            "description": "Redstone signal strength (0–15)"
+          },
+          {
+            "name": "player",
+            "description": "WorldPlayer object → connect to player info node"
+          }
+        ]
+      },
+      "RunCommand": {
+        "nodeId": "RunCommand",
+        "displayName": "Run Command",
+        "menuDisplayName": "Run Cmd",
+        "description": "Run any Minecraft command (without the leading /)",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": true,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "command",
+            "description": "Minecraft command to run (without leading /)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when done"
+          }
+        ]
+      },
+      "GetGameTime": {
+        "nodeId": "GetGameTime",
+        "displayName": "Get Game Time",
+        "menuDisplayName": "Game Time",
+        "description": "Get game time (Time (0–24000))",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "type",
+            "description": "Time type to query",
+            "defaultValue": "time",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "time",
+                "label": "Time (0–24000)"
+              },
+              {
+                "value": "day",
+                "label": "Day count"
+              },
+              {
+                "value": "tick",
+                "label": "Tick count"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "description": "Queried time value"
+          }
+        ]
+      },
+      "IsDaytime": {
+        "nodeId": "IsDaytime",
+        "displayName": "Is Daytime",
+        "menuDisplayName": "Daytime?",
+        "description": "Check whether it is currently daytime (time < 12000)",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "is_day",
+            "description": "true if daytime, false if nighttime"
+          }
+        ]
+      },
+      "GetWeather": {
+        "nodeId": "GetWeather",
+        "displayName": "Get Weather",
+        "menuDisplayName": "Weather",
+        "description": "Get the current weather",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "weather",
+            "description": "Weather name (\"Clear\" / \"Rain\" / \"Thunder\")"
+          }
+        ]
+      },
+      "FillBlocks": {
+        "nodeId": "FillBlocks",
+        "displayName": "Fill Blocks",
+        "menuDisplayName": "Fill",
+        "description": "Fill a region between two positions with a specified block",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "from",
+            "description": "Start corner {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "to",
+            "description": "End corner {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "block_id",
+            "description": "Block ID (e.g. minecraft:stone)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when fill is complete"
+          },
+          {
+            "name": "count",
+            "description": "Number of blocks filled"
+          }
+        ]
+      },
+      "GetTopSolidBlock": {
+        "nodeId": "GetTopSolidBlock",
+        "displayName": "Get Ground Height",
+        "menuDisplayName": "Ground",
+        "description": "Get the position and type of the topmost solid block",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "position",
+            "description": "Ground position {x, y, z}"
+          },
+          {
+            "name": "block_name",
+            "description": "Name of the topmost solid block"
+          }
+        ]
+      },
+      "WorldQuery": {
+        "nodeId": "WorldQuery",
+        "displayName": "World Query",
+        "menuDisplayName": "World Query",
+        "description": "Query Entity list in the world",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "type",
+            "description": "Category to query",
+            "defaultValue": "mob",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "mob",
+                "label": "Entity"
+              },
+              {
+                "value": "block",
+                "label": "Block"
+              },
+              {
+                "value": "item",
+                "label": "Item"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "list",
+            "description": "Query result list"
+          }
+        ]
+      },
+      "GetPlayerLocation": {
+        "nodeId": "GetPlayerLocation",
+        "displayName": "Get Player Location",
+        "menuDisplayName": "Player Pos",
+        "description": "Get the player's current position and facing direction",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "position",
+            "description": "Player position {x, y, z}"
+          },
+          {
+            "name": "direction",
+            "description": "Player facing direction (Y-axis rotation)"
+          }
+        ]
+      },
+      "GetPlayerOrientation": {
+        "nodeId": "GetPlayerOrientation",
+        "displayName": "Get Player Orientation",
+        "menuDisplayName": "Player Dir",
+        "description": "Get the player's camera angle (pitch and yaw)",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "angle",
+            "description": "Player facing angle {x, y} (degrees)"
+          }
+        ]
+      },
+      "GetPlayerTags": {
+        "nodeId": "GetPlayerTags",
+        "displayName": "Get Player Tags",
+        "menuDisplayName": "Player Tags",
+        "description": "Get all tags attached to the player",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "tags",
+            "description": "Array of tag name strings"
+          }
+        ]
+      },
+      "PlayerHasTag": {
+        "nodeId": "PlayerHasTag",
+        "displayName": "Player Has Tag",
+        "menuDisplayName": "Has Tag?",
+        "description": "Check whether the player has a specified tag",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "tag",
+            "description": "Tag name to check",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "true if the player has the tag"
+          }
+        ]
+      },
+      "GetPlayerLevel": {
+        "nodeId": "GetPlayerLevel",
+        "displayName": "Get Player Level",
+        "menuDisplayName": "Player Lvl",
+        "description": "Get the player's current experience level",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "level",
+            "description": "Player level (number)"
+          }
+        ]
+      },
+      "GetGameMode": {
+        "nodeId": "GetGameMode",
+        "displayName": "Get Game Mode",
+        "menuDisplayName": "Game Mode",
+        "description": "Get the player's current game mode",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "game_mode",
+            "description": "Game mode name (e.g. \"Survival\")"
+          }
+        ]
+      },
+      "GetPlayerAbilities": {
+        "nodeId": "GetPlayerAbilities",
+        "displayName": "Get Player Abilities",
+        "menuDisplayName": "Abilities",
+        "description": "Get the player's current ability settings",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "abilities",
+            "description": "Player abilities object"
+          }
+        ]
+      },
+      "GetPlayers": {
+        "nodeId": "GetPlayers",
+        "displayName": "Get Players",
+        "menuDisplayName": "Players",
+        "description": "Get a list of all players in the world",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "players",
+            "description": "Array of player objects"
+          }
+        ]
+      },
+      "GetLocalPlayer": {
+        "nodeId": "GetLocalPlayer",
+        "displayName": "Get Local Player",
+        "menuDisplayName": "Local Player",
+        "description": "Get the local (self) player object",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "player",
+            "description": "Local player object"
+          }
+        ]
+      },
+      "GetFromEntity": {
+        "nodeId": "GetFromEntity",
+        "displayName": "Get From Entity",
+        "menuDisplayName": "Entity Info",
+        "description": "Extract position, direction, dimension, and other fields from an entity object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "entity",
+            "description": "Player or villager object (player / villager output)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "position",
+            "description": "Entity position (position)"
+          },
+          {
+            "name": "direction",
+            "description": "Y-axis rotation (yRot)"
+          },
+          {
+            "name": "dimension",
+            "description": "Dimension number (dimension)"
+          },
+          {
+            "name": "type",
+            "description": "Type string (type)"
+          },
+          {
+            "name": "variant",
+            "description": "Variant number (variant)"
+          },
+          {
+            "name": "ID",
+            "description": "Entity ID number (id)"
+          }
+        ]
+      },
+      "GetFromPlayerSnapshot": {
+        "nodeId": "GetFromPlayerSnapshot",
+        "displayName": "Get From Player",
+        "menuDisplayName": "Player Info",
+        "description": "Extract name, color, and entity info from a player snapshot object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "player",
+            "description": "Player object from event node player output",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "name",
+            "description": "Player name (name)"
+          },
+          {
+            "name": "color",
+            "description": "Map marker color (color)"
+          },
+          {
+            "name": "entity",
+            "description": "Connect to entity info node"
+          }
+        ]
+      },
+      "GetFromItemType": {
+        "nodeId": "GetFromItemType",
+        "displayName": "Get From Item Type",
+        "menuDisplayName": "Item Type Info",
+        "description": "Extract item ID and data value from an item type object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "item",
+            "description": "Item type (item output from acquire / smelt events)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item_id",
+            "description": "Item ID string (id)"
+          },
+          {
+            "name": "data",
+            "description": "Data value (data)"
+          }
+        ]
+      },
+      "GetFromItemStack": {
+        "nodeId": "GetFromItemStack",
+        "displayName": "Get From Item Stack",
+        "menuDisplayName": "Item Stack Info",
+        "description": "Extract item ID, count, max count, and data value from an item stack object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "item",
+            "description": "Item stack (item output from use / equip / craft / trade events)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "item_id",
+            "description": "Item ID string (typeId)"
+          },
+          {
+            "name": "count",
+            "description": "Stack size (amount)"
+          },
+          {
+            "name": "max_count",
+            "description": "Max stack size (maxAmount)"
+          },
+          {
+            "name": "data",
+            "description": "Data value (data)"
+          }
+        ]
+      },
+      "GetFromBlockType": {
+        "nodeId": "GetFromBlockType",
+        "displayName": "Get From Block Type",
+        "menuDisplayName": "Block Info",
+        "description": "Extract block ID and data value from a block type object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "block",
+            "description": "Block type object (block / bounce event block output)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "block_id",
+            "description": "Block ID string (id)"
+          },
+          {
+            "name": "data",
+            "description": "Data value (data)"
+          }
+        ]
+      },
+      "GetFromScoreboardObjective": {
+        "nodeId": "GetFromScoreboardObjective",
+        "displayName": "Get From SB Objective",
+        "menuDisplayName": "SB Obj Info",
+        "description": "Extract the ID and display name from a scoreboard objective object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "objective",
+            "description": "Objective from add / get objective node",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "objective_id",
+            "description": "Objective ID string (id)"
+          },
+          {
+            "name": "display_name",
+            "description": "Display name (displayName)"
+          }
+        ]
+      },
+      "GetFromMob": {
+        "nodeId": "GetFromMob",
+        "displayName": "Get From Mob",
+        "menuDisplayName": "Mob Info",
+        "description": "Extract type, color, and variant numbers from a mob object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "mob",
+            "description": "Mob object (mob output from mob interaction event)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "type",
+            "description": "Mob type number (type)"
+          },
+          {
+            "name": "color",
+            "description": "Color number (color)"
+          },
+          {
+            "name": "variant",
+            "description": "Variant number (variant)"
+          }
+        ]
+      },
+      "GetFromVillager": {
+        "nodeId": "GetFromVillager",
+        "displayName": "Get From Villager",
+        "menuDisplayName": "Villager Info",
+        "description": "Extract name, rank, and entity info from a villager object",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "villager",
+            "description": "Villager object (villager output from trade event)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "name",
+            "description": "Villager name (trader.name)"
+          },
+          {
+            "name": "rank",
+            "description": "Trade rank (trader.tier)"
+          },
+          {
+            "name": "entity",
+            "description": "Connect to entity info node"
+          }
+        ]
+      },
+      "Selector": {
+        "nodeId": "Selector",
+        "displayName": "Selector",
+        "menuDisplayName": "Selector",
+        "description": "Select from 🧱 Block list",
+        "icon": "hand-pointer",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "type",
+            "description": "Category to select",
+            "defaultValue": "block",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "block",
+                "label": "🧱 Block"
+              },
+              {
+                "value": "item",
+                "label": "🎒 Item"
+              },
+              {
+                "value": "mob",
+                "label": "🐾 Mob"
+              },
+              {
+                "value": "TravelMethod",
+                "label": "🚶 Travel Method"
+              },
+              {
+                "value": "TeleportCause",
+                "label": "✨ Teleport Cause"
+              },
+              {
+                "value": "MobInteraction",
+                "label": "🐄 Mob Interaction"
+              },
+              {
+                "value": "ItemUseMethod",
+                "label": "🤚 Item Use Method"
+              },
+              {
+                "value": "ItemAcqMethod",
+                "label": "📦 Item Acq Method"
+              },
+              {
+                "value": "EquipSlot",
+                "label": "🪖 Equip Slot"
+              },
+              {
+                "value": "BlockBreakMethod",
+                "label": "⛏️ Break Method"
+              },
+              {
+                "value": "BlockPlaceMethod",
+                "label": "🏗️ Place Method"
+              }
+            ]
+          },
+          {
+            "name": "block",
+            "description": "Block ID",
+            "defaultValue": "minecraft:stone",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'block'",
+            "options": {
+              "count": 666,
+              "hash": "beb0d808d735482cc96db33724586e1607c6596d"
+            }
+          },
+          {
+            "name": "item",
+            "description": "Item ID",
+            "defaultValue": "minecraft:apple",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'item'",
+            "options": {
+              "count": 332,
+              "hash": "0c6eb15e189b4c51ca0c4f37201e95c87131e98b"
+            }
+          },
+          {
+            "name": "mob",
+            "description": "Mob (entity) ID",
+            "defaultValue": "minecraft:cow",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'mob'",
+            "options": {
+              "count": 80,
+              "hash": "9736278a931c0c3b4dc957e64bef47ddff539022"
+            }
+          },
+          {
+            "name": "travel",
+            "description": "Travel method",
+            "defaultValue": "Walk",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'TravelMethod'",
+            "options": [
+              {
+                "value": "Walk",
+                "label": "歩く"
+              },
+              {
+                "value": "SwimWater",
+                "label": "水泳"
+              },
+              {
+                "value": "Fall",
+                "label": "落下"
+              },
+              {
+                "value": "Climb",
+                "label": "登る"
+              },
+              {
+                "value": "SwimLava",
+                "label": "溶岩泳ぎ"
+              },
+              {
+                "value": "Fly",
+                "label": "飛ぶ"
+              },
+              {
+                "value": "Riding",
+                "label": "乗り物"
+              },
+              {
+                "value": "Sneak",
+                "label": "しゃがむ"
+              },
+              {
+                "value": "Sprint",
+                "label": "走る"
+              },
+              {
+                "value": "Bounce",
+                "label": "バウンス"
+              },
+              {
+                "value": "FrostWalk",
+                "label": "氷上歩行"
+              },
+              {
+                "value": "Teleport",
+                "label": "テレポート"
+              }
+            ]
+          },
+          {
+            "name": "tp_cause",
+            "description": "Teleport cause",
+            "defaultValue": "Command",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'TeleportCause'",
+            "options": [
+              {
+                "value": "Projectile",
+                "label": "飛び道具"
+              },
+              {
+                "value": "ChorusFruit",
+                "label": "コーラスフルーツ"
+              },
+              {
+                "value": "Command",
+                "label": "コマンド"
+              },
+              {
+                "value": "Behavior",
+                "label": "ビヘイビア"
+              }
+            ]
+          },
+          {
+            "name": "mob_interact",
+            "description": "Mob interaction type",
+            "defaultValue": "Feeding",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'MobInteraction'",
+            "options": [
+              {
+                "value": "Breeding",
+                "label": "繁殖"
+              },
+              {
+                "value": "Taming",
+                "label": "手なずけ"
+              },
+              {
+                "value": "Curing",
+                "label": "治療"
+              },
+              {
+                "value": "Crafted",
+                "label": "クラフト"
+              },
+              {
+                "value": "Shearing",
+                "label": "ハサミ"
+              },
+              {
+                "value": "Milking",
+                "label": "ミルク"
+              },
+              {
+                "value": "Trading",
+                "label": "取引"
+              },
+              {
+                "value": "Feeding",
+                "label": "えさやり"
+              },
+              {
+                "value": "Igniting",
+                "label": "着火"
+              },
+              {
+                "value": "Coloring",
+                "label": "染色"
+              },
+              {
+                "value": "Naming",
+                "label": "命名"
+              },
+              {
+                "value": "Leashing",
+                "label": "リード"
+              },
+              {
+                "value": "Unleashing",
+                "label": "リード外す"
+              },
+              {
+                "value": "PetSleep",
+                "label": "ペット就寝"
+              },
+              {
+                "value": "Trusting",
+                "label": "信頼"
+              },
+              {
+                "value": "Commanding",
+                "label": "命令"
+              }
+            ]
+          },
+          {
+            "name": "item_use",
+            "description": "Item use method",
+            "defaultValue": "Use",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'ItemUseMethod'",
+            "options": [
+              {
+                "value": "Use",
+                "label": "使用"
+              },
+              {
+                "value": "Place",
+                "label": "設置"
+              }
+            ]
+          },
+          {
+            "name": "item_acq",
+            "description": "Item acquisition method",
+            "defaultValue": "Pickedup",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'ItemAcqMethod'",
+            "options": [
+              {
+                "value": "Pickedup",
+                "label": "拾った"
+              },
+              {
+                "value": "Crafted",
+                "label": "クラフト"
+              },
+              {
+                "value": "TakenFromChest",
+                "label": "チェストから取得"
+              },
+              {
+                "value": "TakenFromEnderChest",
+                "label": "エンダーチェストから取得"
+              },
+              {
+                "value": "Bought",
+                "label": "購入"
+              },
+              {
+                "value": "Anvil",
+                "label": "金床"
+              },
+              {
+                "value": "Smelted",
+                "label": "精錬"
+              },
+              {
+                "value": "Brewed",
+                "label": "醸造"
+              },
+              {
+                "value": "Filled",
+                "label": "バケツで汲んだ"
+              },
+              {
+                "value": "Trading",
+                "label": "取引"
+              },
+              {
+                "value": "Fishing",
+                "label": "釣り"
+              },
+              {
+                "value": "Container",
+                "label": "コンテナ"
+              },
+              {
+                "value": "Feeding",
+                "label": "えさやり"
+              }
+            ]
+          },
+          {
+            "name": "equip_slot",
+            "description": "Equipment slot",
+            "defaultValue": "Head",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'EquipSlot'",
+            "options": [
+              {
+                "value": "Offhand",
+                "label": "オフハンド"
+              },
+              {
+                "value": "Head",
+                "label": "頭"
+              },
+              {
+                "value": "Chest",
+                "label": "胴体"
+              },
+              {
+                "value": "Legs",
+                "label": "脚"
+              },
+              {
+                "value": "Feet",
+                "label": "足"
+              }
+            ]
+          },
+          {
+            "name": "break_method",
+            "description": "Block break method",
+            "defaultValue": "Player",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'BlockBreakMethod'",
+            "options": [
+              {
+                "value": "Player",
+                "label": "プレイヤー"
+              },
+              {
+                "value": "Explosion",
+                "label": "爆発"
+              },
+              {
+                "value": "Mob",
+                "label": "モブ"
+              },
+              {
+                "value": "Piston",
+                "label": "ピストン"
+              },
+              {
+                "value": "Other",
+                "label": "その他"
+              }
+            ]
+          },
+          {
+            "name": "place_method",
+            "description": "Block place method",
+            "defaultValue": "Player",
+            "mode": null,
+            "editorType": "select",
+            "condition": "type === 'BlockPlaceMethod'",
+            "options": [
+              {
+                "value": "Player",
+                "label": "プレイヤー"
+              },
+              {
+                "value": "Other",
+                "label": "その他"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "description": "Selected ID or enum value"
+          }
+        ]
+      },
+      "LocaleName": {
+        "nodeId": "ToJa",
+        "displayName": "Locale Name",
+        "menuDisplayName": "Locale Name",
+        "description": "Convert Block ID to locale name",
+        "icon": "language",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "value",
+            "description": "Minecraft ID (e.g. \"minecraft:stone\") or event value (e.g. \"Walk\")",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "type",
+            "description": "Category to convert",
+            "defaultValue": "block",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "block",
+                "label": "Block ID"
+              },
+              {
+                "value": "item",
+                "label": "Item ID"
+              },
+              {
+                "value": "mob",
+                "label": "Mob ID"
+              },
+              {
+                "value": "TravelMethod",
+                "label": "Travel Method"
+              },
+              {
+                "value": "TeleportCause",
+                "label": "Teleport Cause"
+              },
+              {
+                "value": "MobInteraction",
+                "label": "Mob Interaction"
+              },
+              {
+                "value": "ItemUseMethod",
+                "label": "Item Use Method"
+              },
+              {
+                "value": "ItemAcqMethod",
+                "label": "Item Acq Method"
+              },
+              {
+                "value": "EquipSlot",
+                "label": "Equip Slot"
+              },
+              {
+                "value": "BlockBreakMethod",
+                "label": "Block Break Method"
+              },
+              {
+                "value": "BlockPlaceMethod",
+                "label": "Block Place Method"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "name",
+            "description": "Localized name (returns input value if not found)"
+          }
+        ]
+      },
+      "Vector3Op": {
+        "nodeId": "Vector3Op",
+        "displayName": "Vector3 Op",
+        "menuDisplayName": "Vec3 Op",
+        "description": "Perform ➕ Add on a 3D position",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "op",
+            "description": "Operation type",
+            "defaultValue": "add",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "assemble",
+                "label": "🔧 Assemble"
+              },
+              {
+                "value": "add",
+                "label": "➕ Add"
+              },
+              {
+                "value": "subtract",
+                "label": "➖ Subtract"
+              },
+              {
+                "value": "scale",
+                "label": "✖️ Scale"
+              },
+              {
+                "value": "floor",
+                "label": "⬇️ Floor"
+              },
+              {
+                "value": "ceil",
+                "label": "⬆️ Ceil"
+              },
+              {
+                "value": "fill_y",
+                "label": "📐 Fill Y"
+              }
+            ]
+          },
+          {
+            "name": "x",
+            "description": "X coordinate",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'assemble'",
+            "options": null
+          },
+          {
+            "name": "y",
+            "description": "Y coordinate",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'assemble'",
+            "options": null
+          },
+          {
+            "name": "z",
+            "description": "Z coordinate",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'assemble'",
+            "options": null
+          },
+          {
+            "name": "pos_a",
+            "description": "Base position {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'add' || op === 'subtract'",
+            "options": null
+          },
+          {
+            "name": "pos_b",
+            "description": "Other position {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'add' || op === 'subtract'",
+            "options": null
+          },
+          {
+            "name": "position",
+            "description": "Position {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'scale' || op === 'floor' || op === 'ceil'",
+            "options": null
+          },
+          {
+            "name": "scale",
+            "description": "Scalar multiplier (e.g. 2 for double)",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'scale'",
+            "options": null
+          },
+          {
+            "name": "pos_xz",
+            "description": "2D position {x,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'fill_y'",
+            "options": null
+          },
+          {
+            "name": "Y",
+            "description": "Y coordinate value",
+            "defaultValue": 64,
+            "mode": null,
+            "editorType": null,
+            "condition": "op === 'fill_y'",
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Resulting position {x,y,z}"
+          }
+        ]
+      },
+      "Vector3Distance": {
+        "nodeId": "Vector3Distance",
+        "displayName": "Vector3 Distance",
+        "menuDisplayName": "Distance",
+        "description": "Calculate the Euclidean distance between two 3D positions",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "pos_a",
+            "description": "Start position {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "pos_b",
+            "description": "End position {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "distance",
+            "description": "Distance between the two points (meters)"
+          }
+        ]
+      },
+      "Vector3ToString": {
+        "nodeId": "Vector3ToString",
+        "displayName": "Vector3 to String",
+        "menuDisplayName": "Vec3→String",
+        "description": "Convert a position object to an \"x y z\" formatted string",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "position",
+            "description": "Position to convert {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "text",
+            "description": "String in \"x y z\" format"
+          }
+        ]
+      },
+      "Vector3Split": {
+        "nodeId": "Vector3Split",
+        "displayName": "Vector3 Split",
+        "menuDisplayName": "Vec3 Split",
+        "description": "Split a position object into separate x, y, and z values",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "position",
+            "description": "Position to split {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "x",
+            "description": "X coordinate"
+          },
+          {
+            "name": "y",
+            "description": "Y coordinate"
+          },
+          {
+            "name": "z",
+            "description": "Z coordinate"
+          }
+        ]
+      },
+      "ClampNumber": {
+        "nodeId": "ClampNumber",
+        "displayName": "Clamp Number",
+        "menuDisplayName": "Clamp",
+        "description": "Clamp a number between a minimum and maximum value",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "value",
+            "description": "Number to clamp",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "min",
+            "description": "Lower bound",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "max",
+            "description": "Upper bound",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Clamped value"
+          }
+        ]
+      },
+      "AABBCreate": {
+        "nodeId": "AABBCreate",
+        "displayName": "Create Area",
+        "menuDisplayName": "AABB Create",
+        "description": "Create an axis-aligned bounding box (AABB) from two corner positions",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "corner_a",
+            "description": "Area corner 1 {x,y,z} (order does not matter)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "corner_b",
+            "description": "Area corner 2 {x,y,z} (order does not matter)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "area",
+            "description": "AABB area object {min, max}"
+          }
+        ]
+      },
+      "AABBIsInside": {
+        "nodeId": "AABBIsInside",
+        "displayName": "Is In Area",
+        "menuDisplayName": "AABB Inside",
+        "description": "Check whether a position is inside an AABB area",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "area",
+            "description": "AABB area {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "position",
+            "description": "Position to test {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "true if position is inside the area"
+          }
+        ]
+      },
+      "Vector3Lerp": {
+        "nodeId": "Vector3Lerp",
+        "displayName": "Vector3 Lerp",
+        "menuDisplayName": "Vec3Lerp",
+        "description": "Linearly interpolate between two positions (t=0 is start, t=1 is end)",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "pos_a",
+            "description": "Start position {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "pos_b",
+            "description": "End position {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "t",
+            "description": "Interpolation factor (0.0–1.0)",
+            "defaultValue": 0.5,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Interpolated position {x, y, z}"
+          }
+        ]
+      },
+      "Vector3Normalize": {
+        "nodeId": "Vector3Normalize",
+        "displayName": "Vector3 Normalize",
+        "menuDisplayName": "Vec3Norm",
+        "description": "Normalize a vector to unit length (length = 1)",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "position",
+            "description": "Vector to normalize {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Unit vector with length 1 {x, y, z}"
+          }
+        ]
+      },
+      "Vector3Dot": {
+        "nodeId": "Vector3Dot",
+        "displayName": "Vector3 Dot",
+        "menuDisplayName": "Vec3Dot",
+        "description": "Calculate the dot product of two vectors",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "pos_a",
+            "description": "Vector A {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "pos_b",
+            "description": "Vector B {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "description": "Dot product (scalar)"
+          }
+        ]
+      },
+      "AABBTranslate": {
+        "nodeId": "AABBTranslate",
+        "displayName": "AABB Translate",
+        "menuDisplayName": "AABBTranslate",
+        "description": "Translate an AABB area by a given vector",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "area",
+            "description": "Area to translate {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "delta",
+            "description": "Translation vector {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "area",
+            "description": "Translated area object"
+          }
+        ]
+      },
+      "AABBIntersects": {
+        "nodeId": "AABBIntersects",
+        "displayName": "AABB Intersects",
+        "menuDisplayName": "AABBIntersects",
+        "description": "Check whether two AABB areas overlap",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "area_a",
+            "description": "Area A {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "area_b",
+            "description": "Area B {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "true if the two areas overlap"
+          }
+        ]
+      },
+      "Assert": {
+        "nodeId": "Assert",
+        "displayName": "Assert",
+        "menuDisplayName": "Assert",
+        "description": "Compare actual vs expected and log PASS/FAIL. Always emits done for chaining.",
+        "icon": "list-check",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "actual",
+            "description": "Value to test",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "expected",
+            "description": "Expected value",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "op",
+            "description": "Comparison operator",
+            "defaultValue": "eq",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "eq",
+                "label": "Equal (===)"
+              },
+              {
+                "value": "neq",
+                "label": "Not equal (!==)"
+              },
+              {
+                "value": "deep",
+                "label": "Deep equal (JSON)"
+              },
+              {
+                "value": "lt",
+                "label": "Less than (<)"
+              },
+              {
+                "value": "gt",
+                "label": "Greater than (>)"
+              },
+              {
+                "value": "lte",
+                "label": "Less or equal (≤)"
+              },
+              {
+                "value": "gte",
+                "label": "Greater or equal (≥)"
+              },
+              {
+                "value": "approx",
+                "label": "Approx (±tolerance)"
+              }
+            ]
+          },
+          {
+            "name": "testId",
+            "description": "Test case ID (e.g. TC-111)",
+            "defaultValue": "?",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "tolerance",
+            "description": "Tolerance for approx comparison",
+            "defaultValue": 0.001,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Always emits true (for chaining)"
+          },
+          {
+            "name": "passed",
+            "description": "Emits true when test passes"
+          },
+          {
+            "name": "failed",
+            "description": "Emits actual when test fails"
+          }
+        ]
+      },
+      "GetAgentLocation": {
+        "nodeId": "GetAgentLocation",
+        "displayName": "Get Agent Location",
+        "menuDisplayName": "Agent Pos",
+        "description": "Get the agent's current position",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "position",
+            "description": "Agent position {x, y, z}"
+          }
+        ]
+      },
+      "AgentMove": {
+        "nodeId": "AgentMove",
+        "displayName": "Agent Move",
+        "menuDisplayName": "AgentMove",
+        "description": "Move the agent Forward",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "direction",
+            "description": "Direction to move",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "Forward"
+              },
+              {
+                "value": "back",
+                "label": "Back"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "up",
+                "label": "Up"
+              },
+              {
+                "value": "down",
+                "label": "Down"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when moved"
+          }
+        ]
+      },
+      "AgentTurn": {
+        "nodeId": "AgentTurn",
+        "displayName": "Agent Turn",
+        "menuDisplayName": "AgentTurn",
+        "description": "Turn the agent Left",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "direction",
+            "description": "Direction to turn",
+            "defaultValue": "left",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when turned"
+          }
+        ]
+      },
+      "AgentTeleport": {
+        "nodeId": "AgentTeleport",
+        "displayName": "Agent Teleport",
+        "menuDisplayName": "AgentTP",
+        "description": "Teleport the agent to a position (omit to use player's current location)",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "position",
+            "description": "Destination position {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when teleported"
+          }
+        ]
+      },
+      "AgentAction": {
+        "nodeId": "AgentAction",
+        "displayName": "Agent Action",
+        "menuDisplayName": "AgentAction",
+        "description": "Agent performs Attack (direction: Forward)",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "action",
+            "description": "Action to perform",
+            "defaultValue": "attack",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "attack",
+                "label": "Attack"
+              },
+              {
+                "value": "destroyBlock",
+                "label": "Destroy"
+              },
+              {
+                "value": "till",
+                "label": "Till"
+              },
+              {
+                "value": "dropAllItems",
+                "label": "Drop All"
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "description": "Direction to act",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "Forward"
+              },
+              {
+                "value": "back",
+                "label": "Back"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "up",
+                "label": "Up"
+              },
+              {
+                "value": "down",
+                "label": "Down"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when done"
+          }
+        ]
+      },
+      "AgentPlaceBlock": {
+        "nodeId": "AgentPlaceBlock",
+        "displayName": "Agent Place Block",
+        "menuDisplayName": "AgentPlace",
+        "description": "Place block from slot 1 toward Forward",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "direction",
+            "description": "Direction to place",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "Forward"
+              },
+              {
+                "value": "back",
+                "label": "Back"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "up",
+                "label": "Up"
+              },
+              {
+                "value": "down",
+                "label": "Down"
+              }
+            ]
+          },
+          {
+            "name": "slot",
+            "description": "Inventory slot number (1–27)",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when placed"
+          }
+        ]
+      },
+      "AgentDropItem": {
+        "nodeId": "AgentDropItem",
+        "displayName": "Agent Drop Item",
+        "menuDisplayName": "AgentDrop",
+        "description": "Drop item from slot 1 toward Forward",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "direction",
+            "description": "Direction to drop",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "Forward"
+              },
+              {
+                "value": "back",
+                "label": "Back"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "up",
+                "label": "Up"
+              },
+              {
+                "value": "down",
+                "label": "Down"
+              }
+            ]
+          },
+          {
+            "name": "slot",
+            "description": "Inventory slot number (1–27)",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "amount",
+            "description": "Number of items to drop",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when dropped"
+          }
+        ]
+      },
+      "AgentMoveItem": {
+        "nodeId": "AgentMoveItem",
+        "displayName": "Agent Move Item",
+        "menuDisplayName": "AgentMoveItem",
+        "description": "Move items between slots in the agent's inventory",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "from_slot",
+            "description": "Source slot number (1–27)",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "to_slot",
+            "description": "Destination slot number (1–27)",
+            "defaultValue": 2,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "amount",
+            "description": "Number of items to move",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when moved"
+          }
+        ]
+      },
+      "AgentSetItem": {
+        "nodeId": "AgentSetItem",
+        "displayName": "Agent Set Item",
+        "menuDisplayName": "AgentSetItem",
+        "description": "Set an item in the specified agent inventory slot",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "slot",
+            "description": "Slot number to set (1–27)",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "item_id",
+            "description": "Item ID (e.g. minecraft:apple)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "amount",
+            "description": "Number of items to set",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "data",
+            "description": "Data value (usually 0)",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when set"
+          }
+        ]
+      },
+      "AgentCollect": {
+        "nodeId": "AgentCollect",
+        "displayName": "Agent Collect",
+        "menuDisplayName": "AgentCollect",
+        "description": "Collect a specified item type from around the agent",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "item_id",
+            "description": "Item ID to collect",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Fires true when collected"
+          }
+        ]
+      },
+      "AgentDetect": {
+        "nodeId": "AgentDetect",
+        "displayName": "Agent Detect",
+        "menuDisplayName": "AG Detect",
+        "description": "Detect Block Forward",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "type",
+            "description": "What to detect",
+            "defaultValue": "block",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "block",
+                "label": "Block"
+              },
+              {
+                "value": "redstone",
+                "label": "Redstone"
+              }
+            ]
+          },
+          {
+            "name": "direction",
+            "description": "Direction to detect",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "Forward"
+              },
+              {
+                "value": "back",
+                "label": "Back"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              },
+              {
+                "value": "up",
+                "label": "Up"
+              },
+              {
+                "value": "down",
+                "label": "Down"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "detected",
+            "description": "true if something is detected"
+          }
+        ]
+      },
+      "GetScoreboardObjectives": {
+        "nodeId": "GetScoreboardObjectives",
+        "displayName": "Get SB Objectives",
+        "menuDisplayName": "SB Objectives",
+        "description": "Get the list of all scoreboard objectives",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "objectives",
+            "description": "Array of scoreboard objective objects"
+          }
+        ]
+      },
+      "GetScoreboardObjective": {
+        "nodeId": "GetScoreboardObjective",
+        "displayName": "Get SB Objective",
+        "menuDisplayName": "SB Objective",
+        "description": "Get a scoreboard objective by its ID",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "objective_id",
+            "description": "Scoreboard objective ID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "objective",
+            "description": "Scoreboard objective → connect to SB objective info node"
+          }
+        ]
+      },
+      "AddScoreboardObjective": {
+        "nodeId": "AddScoreboardObjective",
+        "displayName": "Add SB Objective",
+        "menuDisplayName": "SB Add Obj",
+        "description": "Add a new objective to the scoreboard",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "objective_id",
+            "description": "Scoreboard objective ID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "display_name",
+            "description": "Display name (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "objective",
+            "description": "Added objective → connect to SB objective info node"
+          }
+        ]
+      },
+      "RemoveScoreboardObjective": {
+        "nodeId": "RemoveScoreboardObjective",
+        "displayName": "Remove SB Objective",
+        "menuDisplayName": "SB Remove Obj",
+        "description": "Remove a scoreboard objective by its ID",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "objective_id",
+            "description": "Scoreboard objective ID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "result",
+            "description": "Removal result"
+          }
+        ]
+      },
+      "GetScores": {
+        "nodeId": "GetScores",
+        "displayName": "Get All Scores",
+        "menuDisplayName": "All Scores",
+        "description": "Get all scores for a player",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "player_name",
+            "description": "Player name",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "scores",
+            "description": "Array of all scores"
+          }
+        ]
+      },
+      "GetScore": {
+        "nodeId": "GetScore",
+        "displayName": "Get Score",
+        "menuDisplayName": "Get Score",
+        "description": "Get a player's score for a specific objective",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "player_name",
+            "description": "Player name",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "objective_id",
+            "description": "Scoreboard objective ID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "score",
+            "description": "Score value (number)"
+          }
+        ]
+      },
+      "ScoreOperation": {
+        "nodeId": "ScoreOperation",
+        "displayName": "Score Operation",
+        "menuDisplayName": "Score Op",
+        "description": "Perform Add on a player score",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "operation",
+            "description": "Operation type",
+            "defaultValue": "add",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "add",
+                "label": "Add"
+              },
+              {
+                "value": "remove",
+                "label": "Remove"
+              },
+              {
+                "value": "set",
+                "label": "Set"
+              }
+            ]
+          },
+          {
+            "name": "player_name",
+            "description": "Player name",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "objective_id",
+            "description": "Scoreboard objective ID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "value",
+            "description": "Value to operate with",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "new_score",
+            "description": "New score value after operation"
+          }
+        ]
+      }
+    },
+    "ja_JP": {
+      "MinecraftConnect": {
+        "nodeId": "MinecraftConnect",
+        "displayName": "Minecraft接続",
+        "menuDisplayName": "Minecraft接続",
+        "description": "WebSocketでMinecraftに接続し、ワールドオブジェクトを起動する",
+        "icon": "plug",
+        "color": "#5C5C5C",
+        "inputs": [
+          {
+            "name": "ポート",
+            "description": "WebSocketポート番号（デフォルト: 8080）",
+            "defaultValue": null,
+            "mode": "optional",
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ワールド",
+            "description": "World オブジェクト（内部で使用。コマンドノードへの接続不要）"
+          },
+          {
+            "name": "エラー",
+            "description": "接続エラー情報"
+          }
+        ]
+      },
+      "MinecraftDisconnect": {
+        "nodeId": "MinecraftDisconnect",
+        "displayName": "Minecraft切断",
+        "menuDisplayName": "Minecraft切断",
+        "description": "Minecraftとの接続を切断する",
+        "icon": "plug",
+        "color": "#5C5C5C",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（例: チャットで「stop」と入力）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": []
+      },
+      "OnPlayerChat": {
+        "nodeId": "OnPlayerChat",
+        "displayName": "チャット受信時",
+        "menuDisplayName": "ﾁｬｯﾄ受信時",
+        "description": "プレイヤーがチャットを送信したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "送信者名",
+            "description": "送信したプレイヤーの名前（文字列）"
+          },
+          {
+            "name": "メッセージ",
+            "description": "チャットメッセージの内容（文字列）"
+          }
+        ]
+      },
+      "OnPlayerJoin": {
+        "nodeId": "OnPlayerJoin",
+        "displayName": "プレイヤー参加時",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ参加時",
+        "description": "プレイヤーがワールドに参加したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾌﾟﾚｲﾔｰ名",
+            "description": "参加したプレイヤーの名前（文字列）"
+          }
+        ]
+      },
+      "OnPlayerLeave": {
+        "nodeId": "OnPlayerLeave",
+        "displayName": "プレイヤー退出時",
+        "menuDisplayName": "ﾌﾟﾚｲﾔ退出時",
+        "description": "プレイヤーがワールドを退出したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾌﾟﾚｲﾔｰ名",
+            "description": "退出したプレイヤーの名前（文字列）"
+          }
+        ]
+      },
+      "OnPlayerTravelled": {
+        "nodeId": "OnPlayerTravelled",
+        "displayName": "プレイヤー移動時",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ移動時",
+        "description": "プレイヤーが移動するたびに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "移動距離",
+            "description": "今回の移動距離（メートル）"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "水中",
+            "description": "水中を移動中か（true/false）"
+          },
+          {
+            "name": "バイオーム",
+            "description": "現在いるバイオーム名"
+          },
+          {
+            "name": "移動方法",
+            "description": "移動方法名"
+          }
+        ]
+      },
+      "OnPlayerTeleported": {
+        "nodeId": "OnPlayerTeleported",
+        "displayName": "テレポート時",
+        "menuDisplayName": "ﾃﾚﾎﾟｰﾄ時",
+        "description": "プレイヤーがテレポートしたときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "テレポート原因",
+            "description": "テレポート原因名"
+          },
+          {
+            "name": "移動距離",
+            "description": "テレポートした距離（メートル）"
+          }
+        ]
+      },
+      "OnPlayerTitle": {
+        "nodeId": "OnPlayerTitle",
+        "displayName": "タイトル受信時",
+        "menuDisplayName": "ﾀｲﾄﾙ受信時",
+        "description": "プレイヤーがタイトルを受け取ったときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "送信者名",
+            "description": "送信したプレイヤーの名前（文字列）"
+          },
+          {
+            "name": "メッセージ",
+            "description": "タイトルのメッセージ内容（文字列）"
+          },
+          {
+            "name": "受信者名",
+            "description": "受信したプレイヤーの名前（文字列）"
+          }
+        ]
+      },
+      "OnPlayerMessage": {
+        "nodeId": "OnPlayerMessage",
+        "displayName": "メッセージ受信時",
+        "menuDisplayName": "ﾒｯｾｰｼﾞ受信時",
+        "description": "プレイヤーがメッセージを送信したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "送信者名",
+            "description": "送信したプレイヤーの名前（文字列）"
+          },
+          {
+            "name": "メッセージ",
+            "description": "メッセージの内容（文字列）"
+          },
+          {
+            "name": "種別",
+            "description": "メッセージの種別（chat / tell 等）"
+          },
+          {
+            "name": "受信者名",
+            "description": "【null許容】受信者の名前。tell 以外では null"
+          }
+        ]
+      },
+      "OnPlayerBounced": {
+        "nodeId": "OnPlayerBounced",
+        "displayName": "バウンド時",
+        "menuDisplayName": "ﾊﾞｳﾝﾄﾞ時",
+        "description": "プレイヤーがスライムブロック等でバウンスしたときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "高さ",
+            "description": "バウンスの高さ（ブロック数）"
+          },
+          {
+            "name": "ﾌﾞﾛｯｸ",
+            "description": "BlockType オブジェクト（バウンスしたブロック）→ ブロック情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          }
+        ]
+      },
+      "OnPlayerTransform": {
+        "nodeId": "OnPlayerTransform",
+        "displayName": "プレイヤー位置変化時",
+        "menuDisplayName": "位置変化時",
+        "description": "プレイヤーの位置・向きが変化したときに発火する（高頻度）",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "座標",
+            "description": "プレイヤーの座標 {x, y, z}"
+          },
+          {
+            "name": "向き",
+            "description": "プレイヤーの向き（Y軸回転）"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          }
+        ]
+      },
+      "OnBlockBroken": {
+        "nodeId": "OnBlockBroken",
+        "displayName": "ブロック破壊時",
+        "menuDisplayName": "ﾌﾞﾛｯｸ破壊時",
+        "description": "ブロックが破壊されたときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾌﾞﾛｯｸ",
+            "description": "BlockType オブジェクト → ブロック情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "破壊方法",
+            "description": "破壊方法名"
+          },
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "【null許容】所持アイテム（破壊前）。素手のとき null"
+          }
+        ]
+      },
+      "OnBlockPlaced": {
+        "nodeId": "OnBlockPlaced",
+        "displayName": "ブロック設置時",
+        "menuDisplayName": "ﾌﾞﾛｯｸ設置時",
+        "description": "ブロックが設置されたときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾌﾞﾛｯｸ",
+            "description": "BlockType オブジェクト → ブロック情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "水中",
+            "description": "水中に設置したか（true/false）"
+          },
+          {
+            "name": "設置方法",
+            "description": "設置方法名"
+          },
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "所持アイテム（設置前）→ 所持アイテム情報取得ノードへ"
+          }
+        ]
+      },
+      "OnItemInteracted": {
+        "nodeId": "OnItemInteracted",
+        "displayName": "アイテム使用時",
+        "menuDisplayName": "ｱｲﾃﾑ使用時",
+        "description": "プレイヤーがアイテムを使用したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "【null許容】所持アイテム。なし → null"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "使用方法",
+            "description": "アイテム使用方法名"
+          }
+        ]
+      },
+      "OnItemAcquired": {
+        "nodeId": "OnItemAcquired",
+        "displayName": "アイテム取得時",
+        "menuDisplayName": "ｱｲﾃﾑ取得時",
+        "description": "プレイヤーがアイテムを取得したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "個数",
+            "description": "取得したアイテムの個数"
+          },
+          {
+            "name": "ｱｲﾃﾑ",
+            "description": "アイテム種別 → アイテム種別情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "取得方法",
+            "description": "アイテム取得方法名"
+          }
+        ]
+      },
+      "OnItemCrafted": {
+        "nodeId": "OnItemCrafted",
+        "displayName": "クラフト時",
+        "menuDisplayName": "ｸﾗﾌﾄ時",
+        "description": "プレイヤーがアイテムをクラフトしたときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "所持アイテム（クラフトしたアイテム）→ 所持アイテム情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "ｸﾗﾌﾄ台使用",
+            "description": "クラフトテーブルを使用したか（true/false）"
+          }
+        ]
+      },
+      "OnItemEquipped": {
+        "nodeId": "OnItemEquipped",
+        "displayName": "アイテム装備時",
+        "menuDisplayName": "ｱｲﾃﾑ装備時",
+        "description": "プレイヤーがアイテムを装備したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "所持アイテム → 所持アイテム情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "装備スロット",
+            "description": "装備スロット名"
+          }
+        ]
+      },
+      "OnItemSmelted": {
+        "nodeId": "OnItemSmelted",
+        "displayName": "精錬時",
+        "menuDisplayName": "精錬時",
+        "description": "プレイヤーがアイテムを精錬したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ｱｲﾃﾑ",
+            "description": "アイテム種別（精錬されたアイテム）→ アイテム種別情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "燃料",
+            "description": "アイテム種別（燃料アイテム）→ アイテム種別情報取得ノードへ"
+          }
+        ]
+      },
+      "OnItemTraded": {
+        "nodeId": "OnItemTraded",
+        "displayName": "取引時",
+        "menuDisplayName": "取引時",
+        "description": "プレイヤーが村人とアイテムを取引したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "所持アイテム（受け取ったアイテム）→ 所持アイテム情報取得ノードへ"
+          },
+          {
+            "name": "村人",
+            "description": "WorldVillager オブジェクト → 村人情報取得ノードへ"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "支払A",
+            "description": "アイテム種別（支払いアイテムA）→ アイテム種別情報取得ノードへ"
+          },
+          {
+            "name": "支払B",
+            "description": "【null許容】アイテム種別（支払いアイテムB）。不要な取引では null"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰEM数",
+            "description": "プレイヤーが取引後に持っているエメラルド数"
+          },
+          {
+            "name": "村人EM数",
+            "description": "村人が取引後に持っているエメラルド数"
+          }
+        ]
+      },
+      "OnMobInteracted": {
+        "nodeId": "OnMobInteracted",
+        "displayName": "モブ交流時",
+        "menuDisplayName": "ﾓﾌﾞ交流時",
+        "description": "プレイヤーがモブと交流したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾓﾌﾞ",
+            "description": "WorldMob オブジェクト（交流したモブ）"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          },
+          {
+            "name": "交流種別",
+            "description": "モブ交流種別名"
+          }
+        ]
+      },
+      "OnTargetBlockHit": {
+        "nodeId": "OnTargetBlockHit",
+        "displayName": "的命中時",
+        "menuDisplayName": "的命中時",
+        "description": "的ブロックに命中したときに発火する",
+        "icon": "bolt",
+        "color": "#25567D",
+        "inputs": [
+          {
+            "name": "ワールド",
+            "description": "Minecraft接続ノードのワールド出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "強さ",
+            "description": "レッドストーン信号の強さ（0〜15）"
+          },
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "WorldPlayer オブジェクト → プレイヤー情報取得ノードへ"
+          }
+        ]
+      },
+      "RunCommand": {
+        "nodeId": "RunCommand",
+        "displayName": "コマンド実行",
+        "menuDisplayName": "ｺﾏﾝﾄﾞ実行",
+        "description": "任意のMinecraftコマンドを実行する（/ なし）",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": true,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "コマンド",
+            "description": "実行するコマンド（/ は不要）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "実行完了（true）"
+          }
+        ]
+      },
+      "GetGameTime": {
+        "nodeId": "GetGameTime",
+        "displayName": "ゲーム内時刻取得",
+        "menuDisplayName": "ゲーム時刻",
+        "description": "ゲーム時刻（時刻 (0〜24000)）を取得する",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "種別",
+            "description": "取得する時刻の種別",
+            "defaultValue": "time",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "time",
+                "label": "時刻 (0〜24000)"
+              },
+              {
+                "value": "day",
+                "label": "日数"
+              },
+              {
+                "value": "tick",
+                "label": "ティック数"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "値",
+            "description": "取得した時刻の値"
+          }
+        ]
+      },
+      "IsDaytime": {
+        "nodeId": "IsDaytime",
+        "displayName": "昼夜判定",
+        "menuDisplayName": "昼夜判定",
+        "description": "現在が昼か夜かを判定する（時刻 < 12000 で昼）",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "昼",
+            "description": "昼なら true、夜なら false"
+          }
+        ]
+      },
+      "GetWeather": {
+        "nodeId": "GetWeather",
+        "displayName": "天気を取得",
+        "menuDisplayName": "天気取得",
+        "description": "現在の天気を取得する",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "天気",
+            "description": "天気名（\"Clear\" / \"Rain\" / \"Thunder\"）"
+          }
+        ]
+      },
+      "FillBlocks": {
+        "nodeId": "FillBlocks",
+        "displayName": "エリアを塗りつぶす",
+        "menuDisplayName": "ｴﾘｱ塗りつぶし",
+        "description": "2点間の範囲を指定ブロックで塗りつぶす",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "始点",
+            "description": "始点 {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "終点",
+            "description": "終点 {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ブロックID",
+            "description": "ブロックID（例: minecraft:stone）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "塗りつぶし完了（true）"
+          },
+          {
+            "name": "個数",
+            "description": "塗りつぶしたブロック数"
+          }
+        ]
+      },
+      "GetTopSolidBlock": {
+        "nodeId": "GetTopSolidBlock",
+        "displayName": "地面の高さを取得",
+        "menuDisplayName": "地面高さ",
+        "description": "ワールド原点の地面ブロックの座標と種類を取得する",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "座標",
+            "description": "地面の座標 {x, y, z}"
+          },
+          {
+            "name": "ブロック名",
+            "description": "地面ブロックの名前"
+          }
+        ]
+      },
+      "WorldQuery": {
+        "nodeId": "WorldQuery",
+        "displayName": "ワールドクエリ",
+        "menuDisplayName": "ﾜｰﾙﾄﾞｸｴﾘ",
+        "description": "ワールドのエンティティ一覧を取得する",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "種別",
+            "description": "取得する種別",
+            "defaultValue": "mob",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "mob",
+                "label": "エンティティ"
+              },
+              {
+                "value": "block",
+                "label": "ブロック"
+              },
+              {
+                "value": "item",
+                "label": "アイテム"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "一覧",
+            "description": "クエリ結果の一覧"
+          }
+        ]
+      },
+      "GetPlayerLocation": {
+        "nodeId": "GetPlayerLocation",
+        "displayName": "プレイヤー座標取得",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ座標",
+        "description": "プレイヤーの現在座標と向きを取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "座標",
+            "description": "プレイヤーの座標 {x, y, z}"
+          },
+          {
+            "name": "向き",
+            "description": "プレイヤーの向き（Y軸回転）"
+          }
+        ]
+      },
+      "GetPlayerOrientation": {
+        "nodeId": "GetPlayerOrientation",
+        "displayName": "プレイヤー向き取得",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ向き",
+        "description": "プレイヤーのカメラ角度（縦・横）を取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "角度",
+            "description": "プレイヤーの向き {x, y}（度数）"
+          }
+        ]
+      },
+      "GetPlayerTags": {
+        "nodeId": "GetPlayerTags",
+        "displayName": "プレイヤータグ一覧取得",
+        "menuDisplayName": "PLタグ一覧",
+        "description": "プレイヤーに付いている全タグの一覧を取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "タグ一覧",
+            "description": "タグ名の配列"
+          }
+        ]
+      },
+      "PlayerHasTag": {
+        "nodeId": "PlayerHasTag",
+        "displayName": "プレイヤータグ判定",
+        "menuDisplayName": "PLタグ判定",
+        "description": "プレイヤーが指定タグを持っているか判定する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "タグ",
+            "description": "判定するタグ名",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "タグを持っていれば true"
+          }
+        ]
+      },
+      "GetPlayerLevel": {
+        "nodeId": "GetPlayerLevel",
+        "displayName": "プレイヤーレベル取得",
+        "menuDisplayName": "PLレベル",
+        "description": "プレイヤーの現在レベルを取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "レベル",
+            "description": "プレイヤーのレベル（数値）"
+          }
+        ]
+      },
+      "GetGameMode": {
+        "nodeId": "GetGameMode",
+        "displayName": "ゲームモード取得",
+        "menuDisplayName": "ゲームモード",
+        "description": "プレイヤーのゲームモードを取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ゲームモード",
+            "description": "ゲームモード名（\"Survival\" 等）"
+          }
+        ]
+      },
+      "GetPlayerAbilities": {
+        "nodeId": "GetPlayerAbilities",
+        "displayName": "プレイヤーアビリティ取得",
+        "menuDisplayName": "PLアビリティ",
+        "description": "プレイヤーのアビリティ情報を取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "アビリティ",
+            "description": "アビリティのオブジェクト"
+          }
+        ]
+      },
+      "GetPlayers": {
+        "nodeId": "GetPlayers",
+        "displayName": "プレイヤー一覧取得",
+        "menuDisplayName": "PL一覧",
+        "description": "ワールド内の全プレイヤーの一覧を取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "プレイヤー一覧",
+            "description": "プレイヤーオブジェクトの配列"
+          }
+        ]
+      },
+      "GetLocalPlayer": {
+        "nodeId": "GetLocalPlayer",
+        "displayName": "ローカルプレイヤー取得",
+        "menuDisplayName": "ローカルPL",
+        "description": "ローカルプレイヤー（自分自身）を取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "プレイヤー",
+            "description": "ローカルプレイヤーオブジェクト"
+          }
+        ]
+      },
+      "GetFromEntity": {
+        "nodeId": "GetFromEntity",
+        "displayName": "エンティティ情報取得",
+        "menuDisplayName": "ｴﾝﾃｨﾃｨ情報",
+        "description": "エンティティオブジェクトから座標・向き・ディメンションなどを取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "ｴﾝﾃｨﾃｨ",
+            "description": "プレイヤーまたは村人オブジェクト（ﾌﾟﾚｲﾔｰ・村人 出力）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "座標",
+            "description": "エンティティの座標（position）"
+          },
+          {
+            "name": "向き",
+            "description": "Y軸の回転角（yRot）"
+          },
+          {
+            "name": "ﾃﾞｨﾒﾝｼｮﾝ",
+            "description": "ディメンション番号（dimension）"
+          },
+          {
+            "name": "種別",
+            "description": "種別文字列（type）"
+          },
+          {
+            "name": "バリアント",
+            "description": "バリアント番号（variant）"
+          },
+          {
+            "name": "ID",
+            "description": "エンティティID番号（id）"
+          }
+        ]
+      },
+      "GetFromPlayerSnapshot": {
+        "nodeId": "GetFromPlayerSnapshot",
+        "displayName": "プレイヤー情報取得",
+        "menuDisplayName": "ﾌﾟﾚｲﾔｰ情報",
+        "description": "プレイヤーオブジェクトから名前・カラー・エンティティ情報を取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "ﾌﾟﾚｲﾔｰ",
+            "description": "イベントノードの ﾌﾟﾚｲﾔｰ 出力（プレイヤーオブジェクト）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "名前",
+            "description": "プレイヤー名（name）"
+          },
+          {
+            "name": "カラー",
+            "description": "マップマーカー色（color）"
+          },
+          {
+            "name": "ｴﾝﾃｨﾃｨ",
+            "description": "エンティティ情報取得ノードに接続"
+          }
+        ]
+      },
+      "GetFromItemType": {
+        "nodeId": "GetFromItemType",
+        "displayName": "アイテム種別情報取得",
+        "menuDisplayName": "ｱｲﾃﾑ種別情報",
+        "description": "アイテム種別オブジェクトからIDとデータ値を取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "ｱｲﾃﾑ",
+            "description": "アイテム種別（アイテム取得・精錬イベントの ｱｲﾃﾑ 出力）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "アイテムID",
+            "description": "アイテムID文字列（id）"
+          },
+          {
+            "name": "データ値",
+            "description": "データ値（data）"
+          }
+        ]
+      },
+      "GetFromItemStack": {
+        "nodeId": "GetFromItemStack",
+        "displayName": "所持アイテム情報取得",
+        "menuDisplayName": "所持ｱｲﾃﾑ情報",
+        "description": "所持アイテムオブジェクトからID・個数・最大個数・データ値を取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "所持ｱｲﾃﾑ",
+            "description": "所持アイテム（使用・装備・クラフト・取引イベントの 所持ｱｲﾃﾑ 出力）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "アイテムID",
+            "description": "アイテムID文字列（typeId）"
+          },
+          {
+            "name": "個数",
+            "description": "個数（amount）"
+          },
+          {
+            "name": "最大個数",
+            "description": "最大スタック数（maxAmount）"
+          },
+          {
+            "name": "データ値",
+            "description": "データ値（data）"
+          }
+        ]
+      },
+      "GetFromBlockType": {
+        "nodeId": "GetFromBlockType",
+        "displayName": "ブロック情報取得",
+        "menuDisplayName": "ﾌﾞﾛｯｸ情報",
+        "description": "ブロック種別オブジェクトからIDとデータ値を取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "ﾌﾞﾛｯｸ",
+            "description": "ブロック種別オブジェクト（ブロック・バウンスイベントの ﾌﾞﾛｯｸ 出力）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ブロックID",
+            "description": "ブロックID文字列（id）"
+          },
+          {
+            "name": "データ値",
+            "description": "データ値（data）"
+          }
+        ]
+      },
+      "GetFromScoreboardObjective": {
+        "nodeId": "GetFromScoreboardObjective",
+        "displayName": "スコアボード目標情報取得",
+        "menuDisplayName": "SB目標情報",
+        "description": "スコアボード目標オブジェクトからIDと表示名を取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "目標",
+            "description": "スコアボード目標追加・取得ノードの 目標 出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "目標ID",
+            "description": "目標ID文字列（id）"
+          },
+          {
+            "name": "表示名",
+            "description": "表示名（displayName）"
+          }
+        ]
+      },
+      "GetFromMob": {
+        "nodeId": "GetFromMob",
+        "displayName": "モブ情報取得",
+        "menuDisplayName": "ﾓﾌﾞ情報",
+        "description": "モブオブジェクトから種別・カラー・バリアントを取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "ﾓﾌﾞ",
+            "description": "モブと交流イベントの ﾓﾌﾞ 出力",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "種別",
+            "description": "モブ種別番号（type）"
+          },
+          {
+            "name": "カラー",
+            "description": "カラー番号（color）"
+          },
+          {
+            "name": "バリアント",
+            "description": "バリアント番号（variant）"
+          }
+        ]
+      },
+      "GetFromVillager": {
+        "nodeId": "GetFromVillager",
+        "displayName": "村人情報取得",
+        "menuDisplayName": "村人情報",
+        "description": "村人オブジェクトから名前・ランク・エンティティ情報を取得する",
+        "icon": "shuffle",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "村人",
+            "description": "村人オブジェクト（アイテム取引イベントの 村人 出力）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "名前",
+            "description": "村人名（trader.name）"
+          },
+          {
+            "name": "ランク",
+            "description": "取引ランク（trader.tier）"
+          },
+          {
+            "name": "ｴﾝﾃｨﾃｨ",
+            "description": "エンティティ情報取得ノードに接続"
+          }
+        ]
+      },
+      "Selector": {
+        "nodeId": "Selector",
+        "displayName": "選択",
+        "menuDisplayName": "選択",
+        "description": "🧱 ブロック をドロップダウンから選択する",
+        "icon": "hand-pointer",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "種別",
+            "description": "選択する値の種別",
+            "defaultValue": "block",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "block",
+                "label": "🧱 ブロック"
+              },
+              {
+                "value": "item",
+                "label": "🎒 アイテム"
+              },
+              {
+                "value": "mob",
+                "label": "🐾 モブ"
+              },
+              {
+                "value": "TravelMethod",
+                "label": "🚶 移動方法"
+              },
+              {
+                "value": "TeleportCause",
+                "label": "✨ テレポート原因"
+              },
+              {
+                "value": "MobInteraction",
+                "label": "🐄 モブ交流"
+              },
+              {
+                "value": "ItemUseMethod",
+                "label": "🤚 アイテム使用"
+              },
+              {
+                "value": "ItemAcqMethod",
+                "label": "📦 アイテム取得"
+              },
+              {
+                "value": "EquipSlot",
+                "label": "🪖 装備スロット"
+              },
+              {
+                "value": "BlockBreakMethod",
+                "label": "⛏️ 破壊方法"
+              },
+              {
+                "value": "BlockPlaceMethod",
+                "label": "🏗️ 設置方法"
+              }
+            ]
+          },
+          {
+            "name": "ブロック",
+            "description": "ブロックID",
+            "defaultValue": "minecraft:stone",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'block'",
+            "options": {
+              "count": 666,
+              "hash": "beb0d808d735482cc96db33724586e1607c6596d"
+            }
+          },
+          {
+            "name": "アイテム",
+            "description": "アイテムID",
+            "defaultValue": "minecraft:apple",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'item'",
+            "options": {
+              "count": 332,
+              "hash": "0c6eb15e189b4c51ca0c4f37201e95c87131e98b"
+            }
+          },
+          {
+            "name": "モブ",
+            "description": "モブ（エンティティ）ID",
+            "defaultValue": "minecraft:cow",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'mob'",
+            "options": {
+              "count": 80,
+              "hash": "9736278a931c0c3b4dc957e64bef47ddff539022"
+            }
+          },
+          {
+            "name": "移動方法",
+            "description": "移動方法",
+            "defaultValue": "Walk",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'TravelMethod'",
+            "options": [
+              {
+                "value": "Walk",
+                "label": "歩く"
+              },
+              {
+                "value": "SwimWater",
+                "label": "水泳"
+              },
+              {
+                "value": "Fall",
+                "label": "落下"
+              },
+              {
+                "value": "Climb",
+                "label": "登る"
+              },
+              {
+                "value": "SwimLava",
+                "label": "溶岩泳ぎ"
+              },
+              {
+                "value": "Fly",
+                "label": "飛ぶ"
+              },
+              {
+                "value": "Riding",
+                "label": "乗り物"
+              },
+              {
+                "value": "Sneak",
+                "label": "しゃがむ"
+              },
+              {
+                "value": "Sprint",
+                "label": "走る"
+              },
+              {
+                "value": "Bounce",
+                "label": "バウンス"
+              },
+              {
+                "value": "FrostWalk",
+                "label": "氷上歩行"
+              },
+              {
+                "value": "Teleport",
+                "label": "テレポート"
+              }
+            ]
+          },
+          {
+            "name": "テレポート原因",
+            "description": "テレポート原因",
+            "defaultValue": "Command",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'TeleportCause'",
+            "options": [
+              {
+                "value": "Projectile",
+                "label": "飛び道具"
+              },
+              {
+                "value": "ChorusFruit",
+                "label": "コーラスフルーツ"
+              },
+              {
+                "value": "Command",
+                "label": "コマンド"
+              },
+              {
+                "value": "Behavior",
+                "label": "ビヘイビア"
+              }
+            ]
+          },
+          {
+            "name": "モブ交流",
+            "description": "モブ交流種別",
+            "defaultValue": "Feeding",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'MobInteraction'",
+            "options": [
+              {
+                "value": "Breeding",
+                "label": "繁殖"
+              },
+              {
+                "value": "Taming",
+                "label": "手なずけ"
+              },
+              {
+                "value": "Curing",
+                "label": "治療"
+              },
+              {
+                "value": "Crafted",
+                "label": "クラフト"
+              },
+              {
+                "value": "Shearing",
+                "label": "ハサミ"
+              },
+              {
+                "value": "Milking",
+                "label": "ミルク"
+              },
+              {
+                "value": "Trading",
+                "label": "取引"
+              },
+              {
+                "value": "Feeding",
+                "label": "えさやり"
+              },
+              {
+                "value": "Igniting",
+                "label": "着火"
+              },
+              {
+                "value": "Coloring",
+                "label": "染色"
+              },
+              {
+                "value": "Naming",
+                "label": "命名"
+              },
+              {
+                "value": "Leashing",
+                "label": "リード"
+              },
+              {
+                "value": "Unleashing",
+                "label": "リード外す"
+              },
+              {
+                "value": "PetSleep",
+                "label": "ペット就寝"
+              },
+              {
+                "value": "Trusting",
+                "label": "信頼"
+              },
+              {
+                "value": "Commanding",
+                "label": "命令"
+              }
+            ]
+          },
+          {
+            "name": "アイテム使用",
+            "description": "アイテム使用方法",
+            "defaultValue": "Use",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'ItemUseMethod'",
+            "options": [
+              {
+                "value": "Use",
+                "label": "使用"
+              },
+              {
+                "value": "Place",
+                "label": "設置"
+              }
+            ]
+          },
+          {
+            "name": "アイテム取得",
+            "description": "アイテム取得方法",
+            "defaultValue": "Pickedup",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'ItemAcqMethod'",
+            "options": [
+              {
+                "value": "Pickedup",
+                "label": "拾った"
+              },
+              {
+                "value": "Crafted",
+                "label": "クラフト"
+              },
+              {
+                "value": "TakenFromChest",
+                "label": "チェストから取得"
+              },
+              {
+                "value": "TakenFromEnderChest",
+                "label": "エンダーチェストから取得"
+              },
+              {
+                "value": "Bought",
+                "label": "購入"
+              },
+              {
+                "value": "Anvil",
+                "label": "金床"
+              },
+              {
+                "value": "Smelted",
+                "label": "精錬"
+              },
+              {
+                "value": "Brewed",
+                "label": "醸造"
+              },
+              {
+                "value": "Filled",
+                "label": "バケツで汲んだ"
+              },
+              {
+                "value": "Trading",
+                "label": "取引"
+              },
+              {
+                "value": "Fishing",
+                "label": "釣り"
+              },
+              {
+                "value": "Container",
+                "label": "コンテナ"
+              },
+              {
+                "value": "Feeding",
+                "label": "えさやり"
+              }
+            ]
+          },
+          {
+            "name": "装備スロット",
+            "description": "装備スロット",
+            "defaultValue": "Head",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'EquipSlot'",
+            "options": [
+              {
+                "value": "Offhand",
+                "label": "オフハンド"
+              },
+              {
+                "value": "Head",
+                "label": "頭"
+              },
+              {
+                "value": "Chest",
+                "label": "胴体"
+              },
+              {
+                "value": "Legs",
+                "label": "脚"
+              },
+              {
+                "value": "Feet",
+                "label": "足"
+              }
+            ]
+          },
+          {
+            "name": "破壊方法",
+            "description": "ブロック破壊方法",
+            "defaultValue": "Player",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'BlockBreakMethod'",
+            "options": [
+              {
+                "value": "Player",
+                "label": "プレイヤー"
+              },
+              {
+                "value": "Explosion",
+                "label": "爆発"
+              },
+              {
+                "value": "Mob",
+                "label": "モブ"
+              },
+              {
+                "value": "Piston",
+                "label": "ピストン"
+              },
+              {
+                "value": "Other",
+                "label": "その他"
+              }
+            ]
+          },
+          {
+            "name": "設置方法",
+            "description": "ブロック設置方法",
+            "defaultValue": "Player",
+            "mode": null,
+            "editorType": "select",
+            "condition": "種別 === 'BlockPlaceMethod'",
+            "options": [
+              {
+                "value": "Player",
+                "label": "プレイヤー"
+              },
+              {
+                "value": "Other",
+                "label": "その他"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "値",
+            "description": "選択した ID または enum 値"
+          }
+        ]
+      },
+      "LocaleName": {
+        "nodeId": "ToJa",
+        "displayName": "日本語変換",
+        "menuDisplayName": "日本語変換",
+        "description": "ブロックID をローカル言語名に変換する",
+        "icon": "language",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "値",
+            "description": "Minecraft ID（\"minecraft:stone\" など）またはイベント値（\"Walk\" など）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "種別",
+            "description": "どの種別として変換するか",
+            "defaultValue": "block",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "block",
+                "label": "ブロックID"
+              },
+              {
+                "value": "item",
+                "label": "アイテムID"
+              },
+              {
+                "value": "mob",
+                "label": "モブID"
+              },
+              {
+                "value": "TravelMethod",
+                "label": "移動方法"
+              },
+              {
+                "value": "TeleportCause",
+                "label": "テレポート原因"
+              },
+              {
+                "value": "MobInteraction",
+                "label": "モブ交流種別"
+              },
+              {
+                "value": "ItemUseMethod",
+                "label": "アイテム使用方法"
+              },
+              {
+                "value": "ItemAcqMethod",
+                "label": "アイテム取得方法"
+              },
+              {
+                "value": "EquipSlot",
+                "label": "装備スロット"
+              },
+              {
+                "value": "BlockBreakMethod",
+                "label": "ブロック破壊方法"
+              },
+              {
+                "value": "BlockPlaceMethod",
+                "label": "ブロック設置方法"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "日本語名",
+            "description": "日本語に変換した名前（見つからない場合は入力値をそのまま返す）"
+          }
+        ]
+      },
+      "Vector3Op": {
+        "nodeId": "Vector3Op",
+        "displayName": "座標演算",
+        "menuDisplayName": "座標演算",
+        "description": "➕ 足す 演算を座標に適用する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "演算",
+            "description": "演算の種類",
+            "defaultValue": "add",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "assemble",
+                "label": "🔧 組み立てる"
+              },
+              {
+                "value": "add",
+                "label": "➕ 足す"
+              },
+              {
+                "value": "subtract",
+                "label": "➖ 引く"
+              },
+              {
+                "value": "scale",
+                "label": "✖️ スケール"
+              },
+              {
+                "value": "floor",
+                "label": "⬇️ 切り捨て"
+              },
+              {
+                "value": "ceil",
+                "label": "⬆️ 切り上げ"
+              },
+              {
+                "value": "fill_y",
+                "label": "📐 Y補完"
+              }
+            ]
+          },
+          {
+            "name": "x",
+            "description": "X座標",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'assemble'",
+            "options": null
+          },
+          {
+            "name": "y",
+            "description": "Y座標",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'assemble'",
+            "options": null
+          },
+          {
+            "name": "z",
+            "description": "Z座標",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'assemble'",
+            "options": null
+          },
+          {
+            "name": "座標A",
+            "description": "ベース座標 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'add' || 演算 === 'subtract'",
+            "options": null
+          },
+          {
+            "name": "座標B",
+            "description": "相手座標 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'add' || 演算 === 'subtract'",
+            "options": null
+          },
+          {
+            "name": "座標",
+            "description": "座標 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'scale' || 演算 === 'floor' || 演算 === 'ceil'",
+            "options": null
+          },
+          {
+            "name": "倍率",
+            "description": "スカラー倍率（例: 2 で2倍）",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'scale'",
+            "options": null
+          },
+          {
+            "name": "座標XZ",
+            "description": "2D座標 {x,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'fill_y'",
+            "options": null
+          },
+          {
+            "name": "Y",
+            "description": "Y座標の値",
+            "defaultValue": 64,
+            "mode": null,
+            "editorType": null,
+            "condition": "演算 === 'fill_y'",
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "座標",
+            "description": "演算結果の座標 {x,y,z}"
+          }
+        ]
+      },
+      "Vector3Distance": {
+        "nodeId": "Vector3Distance",
+        "displayName": "座標間の距離",
+        "menuDisplayName": "距離",
+        "description": "2点間のユークリッド距離を計算する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "座標A",
+            "description": "始点 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標B",
+            "description": "終点 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "距離",
+            "description": "2点間の距離（メートル）"
+          }
+        ]
+      },
+      "Vector3ToString": {
+        "nodeId": "Vector3ToString",
+        "displayName": "座標を文字列に変換",
+        "menuDisplayName": "座標→文字列",
+        "description": "座標オブジェクトを「x y z」形式の文字列に変換する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "座標",
+            "description": "変換する座標 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "文字列",
+            "description": "「x y z」形式の文字列"
+          }
+        ]
+      },
+      "Vector3Split": {
+        "nodeId": "Vector3Split",
+        "displayName": "座標を分解",
+        "menuDisplayName": "座標分解",
+        "description": "座標オブジェクトをX・Y・Zの各値に分解する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "座標",
+            "description": "分解する座標 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "x",
+            "description": "X座標"
+          },
+          {
+            "name": "y",
+            "description": "Y座標"
+          },
+          {
+            "name": "z",
+            "description": "Z座標"
+          }
+        ]
+      },
+      "ClampNumber": {
+        "nodeId": "ClampNumber",
+        "displayName": "数値を範囲に収める",
+        "menuDisplayName": "数値Clamp",
+        "description": "数値を最小〜最大の範囲に収める",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "値",
+            "description": "クランプする数値",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "最小",
+            "description": "下限値",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "最大",
+            "description": "上限値",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "クランプ後の値"
+          }
+        ]
+      },
+      "AABBCreate": {
+        "nodeId": "AABBCreate",
+        "displayName": "エリアを作る",
+        "menuDisplayName": "AABB作成",
+        "description": "2点から直方体エリア（AABB）を作る",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "角座標A",
+            "description": "エリアの角1 {x,y,z}（順序不問）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "角座標B",
+            "description": "エリアの角2 {x,y,z}（順序不問）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "エリア",
+            "description": "AABB エリアオブジェクト {min, max}"
+          }
+        ]
+      },
+      "AABBIsInside": {
+        "nodeId": "AABBIsInside",
+        "displayName": "エリア内判定",
+        "menuDisplayName": "AABB内判定",
+        "description": "座標がAABBエリア内にあるか判定する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "エリア",
+            "description": "AABBエリア {min,max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標",
+            "description": "判定する座標 {x,y,z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "座標がエリア内なら true"
+          }
+        ]
+      },
+      "Vector3Lerp": {
+        "nodeId": "Vector3Lerp",
+        "displayName": "座標補間",
+        "menuDisplayName": "座標補間",
+        "description": "2点間を線形補間する（t=0が始点、t=1が終点）",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "座標A",
+            "description": "開始座標 {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標B",
+            "description": "終了座標 {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "補間値",
+            "description": "補間係数（0.0〜1.0）",
+            "defaultValue": 0.5,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "補間後の座標 {x, y, z}"
+          }
+        ]
+      },
+      "Vector3Normalize": {
+        "nodeId": "Vector3Normalize",
+        "displayName": "正規化ベクトル",
+        "menuDisplayName": "正規化",
+        "description": "ベクトルを長さ1の単位ベクトルに正規化する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "座標",
+            "description": "正規化するベクトル {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "長さ1の単位ベクトル {x, y, z}"
+          }
+        ]
+      },
+      "Vector3Dot": {
+        "nodeId": "Vector3Dot",
+        "displayName": "内積",
+        "menuDisplayName": "内積",
+        "description": "2つのベクトルの内積を計算する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "座標A",
+            "description": "ベクトルA {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標B",
+            "description": "ベクトルB {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "値",
+            "description": "内積の値（スカラー）"
+          }
+        ]
+      },
+      "AABBTranslate": {
+        "nodeId": "AABBTranslate",
+        "displayName": "エリア移動",
+        "menuDisplayName": "AABB移動",
+        "description": "AABBエリアを指定ベクトルだけ移動する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "エリア",
+            "description": "移動するエリア {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "移動量",
+            "description": "移動量ベクトル {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "エリア",
+            "description": "移動後のエリアオブジェクト"
+          }
+        ]
+      },
+      "AABBIntersects": {
+        "nodeId": "AABBIntersects",
+        "displayName": "エリア重複判定",
+        "menuDisplayName": "AABB重複",
+        "description": "2つのAABBエリアが重なっているか判定する",
+        "icon": "calculator",
+        "color": "#107C10",
+        "inputs": [
+          {
+            "name": "エリアA",
+            "description": "エリア A {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "エリアB",
+            "description": "エリア B {min, max}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "重複していれば true"
+          }
+        ]
+      },
+      "Assert": {
+        "nodeId": "Assert",
+        "displayName": "テスト比較",
+        "menuDisplayName": "Assert",
+        "description": "actual と expected を比較し PASS/FAIL をログに記録する。常に done を emit する",
+        "icon": "list-check",
+        "color": "#767676",
+        "inputs": [
+          {
+            "name": "実際値",
+            "description": "テスト対象の値",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "期待値",
+            "description": "期待する値",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "比較",
+            "description": "比較の種類",
+            "defaultValue": "eq",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "eq",
+                "label": "一致 (===)"
+              },
+              {
+                "value": "neq",
+                "label": "不一致 (!==)"
+              },
+              {
+                "value": "deep",
+                "label": "深い一致"
+              },
+              {
+                "value": "lt",
+                "label": "より小さい (<)"
+              },
+              {
+                "value": "gt",
+                "label": "より大きい (>)"
+              },
+              {
+                "value": "lte",
+                "label": "以下 (≤)"
+              },
+              {
+                "value": "gte",
+                "label": "以上 (≥)"
+              },
+              {
+                "value": "approx",
+                "label": "近似 (±許容差)"
+              }
+            ]
+          },
+          {
+            "name": "ID",
+            "description": "テストケースID（例: TC-111）",
+            "defaultValue": "?",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "許容差",
+            "description": "approx 比較の許容誤差",
+            "defaultValue": 0.001,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "常に true を emit（次のテストへ連鎖）"
+          },
+          {
+            "name": "合格",
+            "description": "テスト合格時に true を emit"
+          },
+          {
+            "name": "不合格",
+            "description": "テスト不合格時に実際値を emit"
+          }
+        ]
+      },
+      "GetAgentLocation": {
+        "nodeId": "GetAgentLocation",
+        "displayName": "エージェント座標取得",
+        "menuDisplayName": "AG座標取得",
+        "description": "エージェントの現在座標を取得する",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "座標",
+            "description": "エージェントの座標 {x, y, z}"
+          }
+        ]
+      },
+      "AgentMove": {
+        "nodeId": "AgentMove",
+        "displayName": "エージェント移動",
+        "menuDisplayName": "AG移動",
+        "description": "エージェントを 前 方向に1ブロック移動させる",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "方向",
+            "description": "移動する方向",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "前"
+              },
+              {
+                "value": "back",
+                "label": "後"
+              },
+              {
+                "value": "left",
+                "label": "左"
+              },
+              {
+                "value": "right",
+                "label": "右"
+              },
+              {
+                "value": "up",
+                "label": "上"
+              },
+              {
+                "value": "down",
+                "label": "下"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "移動完了（true）"
+          }
+        ]
+      },
+      "AgentTurn": {
+        "nodeId": "AgentTurn",
+        "displayName": "エージェント回転",
+        "menuDisplayName": "AG回転",
+        "description": "エージェントを 左 に90度回転させる",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "方向",
+            "description": "回転する方向",
+            "defaultValue": "left",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "left",
+                "label": "左"
+              },
+              {
+                "value": "right",
+                "label": "右"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "回転完了（true）"
+          }
+        ]
+      },
+      "AgentTeleport": {
+        "nodeId": "AgentTeleport",
+        "displayName": "エージェントTP",
+        "menuDisplayName": "AGTP",
+        "description": "エージェントを指定座標（省略時はプレイヤー位置）にテレポートさせる",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標",
+            "description": "テレポート先の座標 {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "TP完了（true）"
+          }
+        ]
+      },
+      "AgentAction": {
+        "nodeId": "AgentAction",
+        "displayName": "エージェント行動",
+        "menuDisplayName": "AG行動",
+        "description": "エージェントが 攻撃 を実行する（方向: 前）",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "行動",
+            "description": "実行する行動",
+            "defaultValue": "attack",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "attack",
+                "label": "攻撃"
+              },
+              {
+                "value": "destroyBlock",
+                "label": "破壊"
+              },
+              {
+                "value": "till",
+                "label": "耕す"
+              },
+              {
+                "value": "dropAllItems",
+                "label": "全捨て"
+              }
+            ]
+          },
+          {
+            "name": "方向",
+            "description": "行動する方向",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "前"
+              },
+              {
+                "value": "back",
+                "label": "後"
+              },
+              {
+                "value": "left",
+                "label": "左"
+              },
+              {
+                "value": "right",
+                "label": "右"
+              },
+              {
+                "value": "up",
+                "label": "上"
+              },
+              {
+                "value": "down",
+                "label": "下"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "行動完了（true）"
+          }
+        ]
+      },
+      "AgentPlaceBlock": {
+        "nodeId": "AgentPlaceBlock",
+        "displayName": "ブロック設置(AG)",
+        "menuDisplayName": "AGブロック",
+        "description": "スロット1のブロックを前方向に設置する",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "方向",
+            "description": "設置する方向",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "前"
+              },
+              {
+                "value": "back",
+                "label": "後"
+              },
+              {
+                "value": "left",
+                "label": "左"
+              },
+              {
+                "value": "right",
+                "label": "右"
+              },
+              {
+                "value": "up",
+                "label": "上"
+              },
+              {
+                "value": "down",
+                "label": "下"
+              }
+            ]
+          },
+          {
+            "name": "スロット",
+            "description": "使用するインベントリスロット番号（1〜27）",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "設置完了（true）"
+          }
+        ]
+      },
+      "AgentDropItem": {
+        "nodeId": "AgentDropItem",
+        "displayName": "アイテム投棄(AG)",
+        "menuDisplayName": "AG投棄",
+        "description": "スロット1のアイテムを前方向に投棄する",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "方向",
+            "description": "投棄する方向",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "前"
+              },
+              {
+                "value": "back",
+                "label": "後"
+              },
+              {
+                "value": "left",
+                "label": "左"
+              },
+              {
+                "value": "right",
+                "label": "右"
+              },
+              {
+                "value": "up",
+                "label": "上"
+              },
+              {
+                "value": "down",
+                "label": "下"
+              }
+            ]
+          },
+          {
+            "name": "スロット",
+            "description": "対象インベントリスロット番号（1〜27）",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "個数",
+            "description": "投棄する個数",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "投棄完了（true）"
+          }
+        ]
+      },
+      "AgentMoveItem": {
+        "nodeId": "AgentMoveItem",
+        "displayName": "スロット移動(AG)",
+        "menuDisplayName": "AGスロット",
+        "description": "エージェントのインベントリ内でアイテムをスロット間移動する",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "元スロット",
+            "description": "移動元スロット番号（1〜27）",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "先スロット",
+            "description": "移動先スロット番号（1〜27）",
+            "defaultValue": 2,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "個数",
+            "description": "移動する個数",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "移動完了（true）"
+          }
+        ]
+      },
+      "AgentSetItem": {
+        "nodeId": "AgentSetItem",
+        "displayName": "アイテムセット(AG)",
+        "menuDisplayName": "AGセット",
+        "description": "エージェントの指定スロットにアイテムをセットする",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "スロット",
+            "description": "セット先スロット番号（1〜27）",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "アイテムID",
+            "description": "アイテムID（例: minecraft:apple）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "個数",
+            "description": "セットする個数",
+            "defaultValue": 1,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "データ値",
+            "description": "データ値（通常: 0）",
+            "defaultValue": 0,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "セット完了（true）"
+          }
+        ]
+      },
+      "AgentCollect": {
+        "nodeId": "AgentCollect",
+        "displayName": "アイテム収集(AG)",
+        "menuDisplayName": "AG収集",
+        "description": "エージェント周囲の指定アイテムを収集する",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "アイテムID",
+            "description": "収集するアイテムID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "収集完了（true）"
+          }
+        ]
+      },
+      "AgentDetect": {
+        "nodeId": "AgentDetect",
+        "displayName": "AG検知",
+        "menuDisplayName": "AG検知",
+        "description": "前方向のブロックを検知する",
+        "icon": "robot",
+        "color": "#D83B01",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "種別",
+            "description": "検知する対象",
+            "defaultValue": "block",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "block",
+                "label": "ブロック"
+              },
+              {
+                "value": "redstone",
+                "label": "レッドストーン"
+              }
+            ]
+          },
+          {
+            "name": "方向",
+            "description": "検知する方向",
+            "defaultValue": "forward",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "forward",
+                "label": "前"
+              },
+              {
+                "value": "back",
+                "label": "後"
+              },
+              {
+                "value": "left",
+                "label": "左"
+              },
+              {
+                "value": "right",
+                "label": "右"
+              },
+              {
+                "value": "up",
+                "label": "上"
+              },
+              {
+                "value": "down",
+                "label": "下"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "検知",
+            "description": "何かあれば true"
+          }
+        ]
+      },
+      "GetScoreboardObjectives": {
+        "nodeId": "GetScoreboardObjectives",
+        "displayName": "スコアボード目標一覧取得",
+        "menuDisplayName": "SB目標一覧",
+        "description": "全スコアボード目標の一覧を取得する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "目標一覧",
+            "description": "スコアボード目標オブジェクトの配列"
+          }
+        ]
+      },
+      "GetScoreboardObjective": {
+        "nodeId": "GetScoreboardObjective",
+        "displayName": "スコアボード目標取得",
+        "menuDisplayName": "SB目標取得",
+        "description": "指定IDのスコアボード目標を取得する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "目標ID",
+            "description": "スコアボード目標のID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "目標",
+            "description": "スコアボード目標 → SB目標情報取得ノードへ"
+          }
+        ]
+      },
+      "AddScoreboardObjective": {
+        "nodeId": "AddScoreboardObjective",
+        "displayName": "スコアボード目標追加",
+        "menuDisplayName": "SB目標追加",
+        "description": "スコアボードに新しい目標を追加する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "目標ID",
+            "description": "スコアボード目標のID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "表示名",
+            "description": "表示名（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "目標",
+            "description": "追加した目標 → SB目標情報取得ノードへ"
+          }
+        ]
+      },
+      "RemoveScoreboardObjective": {
+        "nodeId": "RemoveScoreboardObjective",
+        "displayName": "スコアボード目標削除",
+        "menuDisplayName": "SB目標削除",
+        "description": "スコアボードから指定の目標を削除する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "目標ID",
+            "description": "スコアボード目標のID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "結果",
+            "description": "削除結果"
+          }
+        ]
+      },
+      "GetScores": {
+        "nodeId": "GetScores",
+        "displayName": "全スコア取得",
+        "menuDisplayName": "全スコア",
+        "description": "プレイヤーの全スコアを取得する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "プレイヤー名",
+            "description": "プレイヤー名",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "スコア一覧",
+            "description": "全スコアの配列"
+          }
+        ]
+      },
+      "GetScore": {
+        "nodeId": "GetScore",
+        "displayName": "スコア取得",
+        "menuDisplayName": "スコア取得",
+        "description": "プレイヤーの特定目標のスコアを取得する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "プレイヤー名",
+            "description": "プレイヤー名",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "目標ID",
+            "description": "スコアボード目標のID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "スコア",
+            "description": "スコア値（数値）"
+          }
+        ]
+      },
+      "ScoreOperation": {
+        "nodeId": "ScoreOperation",
+        "displayName": "スコア演算",
+        "menuDisplayName": "スコア演算",
+        "description": "スコアに対して 加算 を実行する",
+        "icon": "list-ol",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "トリガー（任意）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "操作",
+            "description": "演算の種類",
+            "defaultValue": "add",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "add",
+                "label": "加算"
+              },
+              {
+                "value": "remove",
+                "label": "減算"
+              },
+              {
+                "value": "set",
+                "label": "設定"
+              }
+            ]
+          },
+          {
+            "name": "プレイヤー名",
+            "description": "プレイヤー名",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "目標ID",
+            "description": "スコアボード目標のID",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "値",
+            "description": "演算する値",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "新スコア",
+            "description": "演算後の新スコア値"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --test _nodes/ scripts/",
     "typecheck": "tsc --noEmit",
+    "contract": "node scripts/snapshot-contract.js",
+    "contract:update": "node scripts/snapshot-contract.js --update",
     "lang": "node scripts/set-lang.js",
     "lint:dead-code": "knip"
   },
