@@ -3064,7 +3064,7 @@
     },
     "BlockPlaceMethod": {
       "Player": "Player",
-      "Other": "Other"
+      "Command": "Command"
     }
   },
   "ENUM_CAT": {

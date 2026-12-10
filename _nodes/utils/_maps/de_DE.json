@@ -3063,8 +3063,7 @@
       "Other": "Other"
     },
     "BlockPlaceMethod": {
-      "Player": "Player",
-      "Other": "Other"
+      "Player": "Player"
     }
   },
   "ENUM_CAT": {

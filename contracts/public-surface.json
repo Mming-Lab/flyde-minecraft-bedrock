@@ -1,35 +1,35 @@
 {
   "activeLocale": "ja_JP",
   "localeHashes": {
-    "bg_BG": "8c7b6282fc9b1e4c07bacd751fba61d36276f054",
-    "cs_CZ": "6102f32dd4a2e93f1035d41911810d7a970e9b5d",
-    "da_DK": "f37f2400735e727ad6673bb00cdaa322436386c9",
-    "de_DE": "394a7a593a639c5f0ca88bf0be01722e95053ed3",
-    "el_GR": "1cb8638325f5ecde6104528033c186e15b755ba5",
-    "en_GB": "00173da32b83d40f81b2e65305444ddea1a0795c",
-    "en_US": "7bc5c8e9f85a44af351945209744f5904c18e9d1",
-    "es_ES": "8ed9129133ef5d76f8810b76aa638da3c9fa2759",
-    "es_MX": "8ed9129133ef5d76f8810b76aa638da3c9fa2759",
-    "fi_FI": "f811f376d3402614052562afcfca1b5a97ce43fd",
-    "fr_CA": "ad28cb80649dad6c5deccb5bd21c7d804ab8a533",
-    "fr_FR": "ad28cb80649dad6c5deccb5bd21c7d804ab8a533",
-    "hu_HU": "079c6e59bf725f13410e654b9b2a7ed59cc796dc",
-    "id_ID": "e5a77213d9c57fd7c2209790e8444969e67ed834",
-    "it_IT": "14c971d749096b43b060d4bafdabb564c707024c",
-    "ja_JP": "1323b57d9a34f80f433a1753e68e15f61da98c66",
-    "ko_KR": "a40e08586bf60bcabb39dfc9a9bfa5891cf91a85",
-    "nb_NO": "d8c8f3139e12e9ee25948f6a594304e2ef69694c",
-    "nl_NL": "f7114ca936099d177c6c9e0ec507b7a53c0d70e0",
-    "pl_PL": "45febabf2b550d6311c6e48cffc0c6c56b1c035f",
-    "pt_BR": "e5bec0e4d98184e76c98063ff0e0f8261674c22d",
-    "pt_PT": "d95e211a32aa2fdd747cd211fd5e351a369efd12",
-    "ru_RU": "fc2f938e583f37565dd46fc997339ab63b19901e",
-    "sk_SK": "589fdebd0ce14c9f7c573eb8f77f662bb7c90bd7",
-    "sv_SE": "7f2b7dc41ce109614b54d04dab12a50524543bdd",
-    "tr_TR": "92b3a0d607d6b6878202c3aa7caa51dcfeda93e7",
-    "uk_UA": "b776830fedbf8344c2f400a6ee5a6f0c9be3a195",
-    "zh_CN": "b81aab92d53649db99c1f4ca4ca4668380273804",
-    "zh_TW": "aed1ffdd31558b65522b64347daa95b99e5815fc"
+    "bg_BG": "180cdc296a9a1df15c485a61b6cdb5f534b2a04a",
+    "cs_CZ": "7ff5d999cec824ea52602d0910e62a1ca78f3c38",
+    "da_DK": "5207a8dc56b7c5f1c895dd5f6e37967e615d3276",
+    "de_DE": "c8391cf2f3834431a4dc737437b051ad6f68558d",
+    "el_GR": "b5ca78cd9ad7811b2e4f6c027711a3ef242f0823",
+    "en_GB": "b620deef197fe654476a758938f6feadf90916fc",
+    "en_US": "fe775ba2d14b1b055e47f28ff3f67fe7754eb05a",
+    "es_ES": "19445e57d7cfd94e48eb20f6a4c7294387870ad1",
+    "es_MX": "19445e57d7cfd94e48eb20f6a4c7294387870ad1",
+    "fi_FI": "324380cf49dc9e3c268045bf89c4204c5390916c",
+    "fr_CA": "29b39726e35ff9d34b4b1c8b08004649f416beb1",
+    "fr_FR": "29b39726e35ff9d34b4b1c8b08004649f416beb1",
+    "hu_HU": "8bf16a97890ab5d661fb9ab55d2860fb897ec957",
+    "id_ID": "8e28c3f65882892386a88e30cac2463bf292a5c0",
+    "it_IT": "c384a3b4013fadbe1a2abaff57ebec532aa63f68",
+    "ja_JP": "711fa310fb60e3b7d86007ff02874f6361fedd0b",
+    "ko_KR": "cbc17afed9c5a38b7de4adb4503b0fa98714b2d3",
+    "nb_NO": "6a28958e2ed262aa0ffc29ffa34585aa706479b3",
+    "nl_NL": "bb9cc7f842923836a0f81c3c7f7735634d3e4e99",
+    "pl_PL": "af6f4250436ca2bbaa566ebf106ba9ccbe140091",
+    "pt_BR": "15090b01de8585283c149105398c5ceed7c530a5",
+    "pt_PT": "9405b81f2de10a4d138540e53b69b9c94b70b72d",
+    "ru_RU": "c9e65161ea01b288cb7b939f966a19f524193905",
+    "sk_SK": "47766b7c476c67ef949f105e2bc9b9591f161c03",
+    "sv_SE": "f09663496ca1b3da0c8cf1343223c68e7fab9056",
+    "tr_TR": "50ae37281d9234073cb3cb8000dec18d512c1a06",
+    "uk_UA": "55b6d36f401dfa1d8779e88e8ccb55fc2b446cc4",
+    "zh_CN": "c408e676c696741f2f8ee41418a2dee7eaa86c93",
+    "zh_TW": "d3d0c5efc971fd114124e6ff14a394d59eeaeab5"
   },
   "detail": {
     "en_US": {
@@ -1944,8 +1944,8 @@
                 "label": "プレイヤー"
               },
               {
-                "value": "Other",
-                "label": "その他"
+                "value": "Command",
+                "label": "コマンド"
               }
             ]
           }
@@ -5461,8 +5461,8 @@
                 "label": "プレイヤー"
               },
               {
-                "value": "Other",
-                "label": "その他"
+                "value": "Command",
+                "label": "コマンド"
               }
             ]
           }

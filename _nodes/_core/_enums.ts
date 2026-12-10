@@ -1,4 +1,5 @@
 import {
+  BlockPlacementMethod,
   DamageCause,
   ItemAcquisitionMethod,
   ItemInteractMethod,
@@ -39,18 +40,6 @@ const BLOCK_BREAK_METHOD: EnumValues = {
   2: 'Mob',
   3: 'Piston',
   4: 'Other',
-}
-
-/**
- * socket-be 2.8.1 の BlockPlacementMethod は 1 を 'Command' とするが、
- * 本プロジェクトは従来 'Other' を出力しており、_maps の ENUM（Selector の
- * 選択肢）もその前提で翻訳されている。ここを変えると OnBlockPlaced の出力が
- * 選択肢と一致しなくなり既存フローの比較が壊れるため、据え置く。
- * 変更するなら _maps 全29ロケールの更新とセットで行うこと。
- */
-const BLOCK_PLACE_METHOD: EnumValues = {
-  0: 'Player',
-  1: 'Other',
 }
 
 /** 対応する enum がライブラリに無い（Minecraft のバイオームID） */
@@ -97,7 +86,7 @@ export const EVENT_ENUMS: Record<string, { label: string; values: EnumValues }> 
   ItemAcqMethod:    { label: 'Item Acq Method', values: reverse(ItemAcquisitionMethod) },
   EquipSlot:        { label: 'Equip Slot',      values: reverse(PlayerEquipmentSlot) },
   BlockBreakMethod: { label: 'Block Break',     values: BLOCK_BREAK_METHOD },
-  BlockPlaceMethod: { label: 'Block Place',     values: BLOCK_PLACE_METHOD },
+  BlockPlaceMethod: { label: 'Block Place',     values: reverse(BlockPlacementMethod) },
   DamageCause:      { label: 'Damage Cause',    values: reverse(DamageCause) },
   biome:            { label: 'Biome',           values: BIOME_NAMES },
 }

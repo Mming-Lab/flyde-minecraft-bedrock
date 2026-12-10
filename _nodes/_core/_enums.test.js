@@ -39,12 +39,18 @@ test('数値→名前の変換が現行と一致する', () => {
   assert.equal(toEnumString('biome', 180), 'BasaltDeltas')
 })
 
-test('BlockPlaceMethod は現行の値を保つ（ライブラリと食い違うため据え置き）', () => {
-  // socket-be 2.8.1 の BlockPlacementMethod は 1:Command だが、
-  // 現行は 1:Other。変えると OnBlockPlaced の出力が Selector の選択肢
-  // （_maps 由来の "Other"）と一致しなくなり既存フローが壊れる。
+test('BlockPlaceMethod は socket-be 2.8.1 に準拠する', () => {
+  // 以前は 1 を 'Other' としていたが、ライブラリの BlockPlacementMethod は
+  // 1 を 'Command'（コマンドによる設置）としている。こちらが実態に即している。
   assert.equal(toEnumString('BlockPlaceMethod', 0), 'Player')
-  assert.equal(toEnumString('BlockPlaceMethod', 1), 'Other')
+  assert.equal(toEnumString('BlockPlaceMethod', 1), 'Command')
+})
+
+test('BlockPlaceMethod の選択肢も Command になっている', () => {
+  require('../../scripts/lib/ts-require')
+  const { enumOpts } = require('../utils/_catalog')
+  const values = enumOpts('BlockPlaceMethod').map(o => o.value)
+  assert.deepEqual(values, ['Player', 'Command'], '_maps の ENUM が追従していない')
 })
 
 test('未知の kind / 値は数値の文字列を返す', () => {
@@ -62,6 +68,7 @@ test('ライブラリ enum を持つ kind は全値が引ける', () => {
     ItemUseMethod: 'ItemInteractMethod',
     ItemAcqMethod: 'ItemAcquisitionMethod',
     EquipSlot: 'PlayerEquipmentSlot',
+    BlockPlaceMethod: 'BlockPlacementMethod',
     DamageCause: 'DamageCause',
   }
   for (const [kind, libName] of Object.entries(backed)) {

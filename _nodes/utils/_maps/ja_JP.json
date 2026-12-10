@@ -3064,7 +3064,7 @@
     },
     "BlockPlaceMethod": {
       "Player": "プレイヤー",
-      "Other": "その他"
+      "Command": "コマンド"
     }
   },
   "ENUM_CAT": {
