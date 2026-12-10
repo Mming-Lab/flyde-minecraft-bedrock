@@ -10,6 +10,7 @@
     "contract:update": "node scripts/snapshot-contract.js --update",
     "lint:i18n": "node scripts/lint-i18n.js",
     "lint:dead-code": "knip",
+    "gen:index": "node scripts/gen-index.js",
     "lang": "node scripts/set-lang.js"
   },
   "peerDependencies": {
