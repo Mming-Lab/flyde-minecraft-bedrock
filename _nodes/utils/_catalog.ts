@@ -1,4 +1,5 @@
 import { MinecraftBlockTypes, MinecraftItemTypes, MinecraftEntityTypes } from '@minecraft/vanilla-data'
+import baseMaps from './_maps/en_US.json'  // ベース（未翻訳のフォールバック先。set-lang.js は書き換えない）
 import maps from './_maps/ja_JP.json'  // set-lang.js で書き換え
 import makecodeIds from './_makecode-ids.json'  // MakeCode に存在するID（セレクタ選択肢の絞り込み用）
 
@@ -44,14 +45,32 @@ export const ITEM_ID_TO:  Record<string, string> = Object.fromEntries(toOpts(Min
 export const MOB_ID_TO:   Record<string, string> = Object.fromEntries(toOpts(MinecraftEntityTypes, maps.MOB   ?? {}).map(o => [o.value, o.label]))
 
 // ── ENUM ─────────────────────────────────────────────────────────
+//
+// ロケールの _maps に無い kind / 値は en_US の _maps（ベース）へフォールバックする。
+// 新しいイベントの enum（DamageCause など）はベースにだけ足せばよく、
+// 29言語ぶんの翻訳を待たずに選択肢として使えるようにするため。
 
-const ENUM: Record<string, Record<string, string>> = maps.ENUM ?? {}
+type EnumMaps = Record<string, Record<string, string>>
+
+/** ロケールの ENUM にベースの ENUM を kind 単位・値単位でマージする */
+export function mergeEnum(locale: EnumMaps, base: EnumMaps): EnumMaps {
+  const merged: EnumMaps = {}
+  for (const kind of new Set([...Object.keys(base), ...Object.keys(locale)])) {
+    merged[kind] = { ...base[kind], ...locale[kind] }
+  }
+  return merged
+}
+
+const ENUM: EnumMaps = mergeEnum(
+  (maps.ENUM ?? {}) as EnumMaps,
+  (baseMaps.ENUM ?? {}) as EnumMaps,
+)
 
 export function enumOpts(kind: string): SelectOption[] {
   return Object.entries(ENUM[kind] ?? {}).map(([en, local]) => ({ label: String(local), value: en }))
 }
 
-/** イベント値（英語キー名）をロケール名に変換 */
-export function getEnumLabel(kind: string, value: string): string | undefined {
-  return (ENUM[kind] ?? {})[value]
+/** イベント値（英語キー名）をロケール名に変換。未知の値は value をそのまま返す */
+export function getEnumLabel(kind: string, value: string): string {
+  return (ENUM[kind] ?? {})[value] ?? value
 }
