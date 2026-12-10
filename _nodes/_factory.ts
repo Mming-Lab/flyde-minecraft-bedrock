@@ -44,6 +44,54 @@ function invertMap(map: Record<string, string>): Record<string, string> {
   return inv
 }
 
+/**
+ * ロケールの翻訳とベース（en_US）の翻訳をポート単位・フィールド単位でマージする。
+ * 解決順は locale → base。これにより新ノードは en_US にだけエントリを足せば、
+ * 未翻訳のロケールでは英語表記にフォールバックして表示される。
+ */
+function mergeI18n(locale?: NodeI18n, base?: NodeI18n): NodeI18n | undefined {
+  if (!locale) return base
+  if (!base) return locale
+
+  const mergeInputs = (): Record<string, InputI18n> => {
+    const result: Record<string, InputI18n> = {}
+    for (const key of new Set([...Object.keys(base.inputs ?? {}), ...Object.keys(locale.inputs ?? {})])) {
+      const b = base.inputs?.[key]
+      const l = locale.inputs?.[key]
+      if (!l) { if (b) result[key] = b; continue }
+      result[key] = {
+        name:        l.name        ?? b?.name        ?? key,
+        description: l.description ?? b?.description,
+        // select ラベルは値ごとにマージする（ロケールが一部だけ訳していても残りが英語で出る）
+        options: (l.options || b?.options) ? { ...b?.options, ...l.options } : undefined,
+      }
+    }
+    return result
+  }
+
+  const mergeOutputs = (): Record<string, OutputI18n> => {
+    const result: Record<string, OutputI18n> = {}
+    for (const key of new Set([...Object.keys(base.outputs ?? {}), ...Object.keys(locale.outputs ?? {})])) {
+      const b = base.outputs?.[key]
+      const l = locale.outputs?.[key]
+      if (!l) { if (b) result[key] = b; continue }
+      result[key] = {
+        name:        l.name        ?? b?.name        ?? key,
+        description: l.description ?? b?.description,
+      }
+    }
+    return result
+  }
+
+  return {
+    displayName:     locale.displayName     ?? base.displayName,
+    menuDisplayName: locale.menuDisplayName ?? base.menuDisplayName,
+    description:     locale.description     ?? base.description,
+    inputs:  mergeInputs(),
+    outputs: mergeOutputs(),
+  }
+}
+
 /** 英語ポート名 → ローカルポート名 */
 function buildInEnToLocal(nodeI18n: NodeI18n): Record<string, string> {
   const m: Record<string, string> = {}
@@ -142,9 +190,19 @@ function remapOutputs(
 /**
  * 英語ポート名の _core ノードに i18n 情報を合成して、
  * ローカルポート名を持つ CodeNode を返す。
+ *
+ * 解決順は localeI18n → baseI18n（en_US）→ _core の英語定義。
+ * 新しいノードは _i18n/en_US.json にエントリを足すだけでよく、
+ * 未翻訳のロケールでは英語表記にフォールバックする。
  */
-export function localizeNode(coreNode: CodeNode, nodeI18n?: NodeI18n): CodeNode {
-  // 該当ロケールの_i18nにこのノードのエントリが無い場合、_core既定の英語表記のまま返す
+export function localizeNode(
+  coreNode: CodeNode,
+  localeI18n?: NodeI18n,
+  baseI18n?: NodeI18n,
+): CodeNode {
+  const nodeI18n = mergeI18n(localeI18n, baseI18n)
+
+  // ロケールにもベースにもエントリが無い場合、_core既定の英語表記のまま返す
   // （1ノードの翻訳漏れで index.flyde.ts 全体の読み込みが落ちるのを防ぐ）
   if (!nodeI18n) return coreNode
 

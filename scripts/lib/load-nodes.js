@@ -14,6 +14,9 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..')
 const NODES_DIR = path.join(REPO_ROOT, '_nodes')
 const I18N_DIR = path.join(NODES_DIR, '_i18n')
 
+/** ベースロケール。未翻訳の項目はここへフォールバックする */
+const BASE_LOCALE = 'en_US'
+
 /**
  * _core のモジュール一覧。順序・別名は index.flyde.ts の import 順と同じ。
  * category は gen-index のコメント区切りに使う。
@@ -89,17 +92,19 @@ function loadI18n(locale) {
 function buildLocalizedNodes(locale) {
   const { localizeNode } = require(path.join(NODES_DIR, '_factory.ts'))
   const i18n = loadI18n(locale)
+  const base = loadI18n(BASE_LOCALE)
   return listCoreNodes().map(entry => ({
     exportName: entry.exportName,
     nodeId: entry.nodeId,
     category: entry.category,
-    node: localizeNode(entry.node, i18n[entry.i18nKey]),
+    node: localizeNode(entry.node, i18n[entry.i18nKey], base[entry.i18nKey]),
   }))
 }
 
 module.exports = {
   REPO_ROOT,
   LOCALES,
+  BASE_LOCALE,
   CORE_MODULES,
   I18N_KEY_OVERRIDES,
   listCoreNodes,

@@ -20,6 +20,7 @@ const { REPO_ROOT, CORE_MODULES, listCoreNodes } = require('./lib/load-nodes')
 
 const INDEX_PATH = path.join(REPO_ROOT, '_nodes/index.flyde.ts')
 const DEFAULT_LOCALE = 'en_US'
+const BASE_LOCALE = 'en_US'
 
 const HEADER = [
   '// このファイルは scripts/gen-index.js の生成物です。手で編集しないでください。',
@@ -40,11 +41,13 @@ function currentLocale() {
 function renderCategory(category, entries) {
   const nameWidth = Math.max(...entries.map(e => e.exportName.length))
   const refWidth = Math.max(...entries.map(e => `${e.ns}.${e.exportName},`.length))
+  const keyWidth = Math.max(...entries.map(e => `n.${e.i18nKey},`.length))
   const lines = [`// ${category}`]
   for (const e of entries) {
     const name = e.exportName.padEnd(nameWidth)
     const ref = `${e.ns}.${e.exportName},`.padEnd(refWidth)
-    lines.push(`export const ${name} = ln(${ref} n.${e.i18nKey})`)
+    const key = `n.${e.i18nKey},`.padEnd(keyWidth)
+    lines.push(`export const ${name} = ln(${ref} ${key} b.${e.i18nKey})`)
   }
   return lines
 }
@@ -57,13 +60,16 @@ function renderIndex() {
 
   out.push("import { localizeNode } from './_factory'")
   out.push("import { withDiagLog } from './diag'")
+  // ベース（en_US）は常に読む。未翻訳のロケールは英語表記にフォールバックする。
+  out.push(`import base from './_i18n/${BASE_LOCALE}.json'`)
   out.push(`import i18n from './_i18n/${locale}.json'`)
   for (const mod of CORE_MODULES) {
     out.push(`import * as ${mod.ns} from './${mod.path}'`)
   }
   out.push('')
   out.push('const n = i18n as Record<string, any>')
-  out.push('const ln = (node: any, t: any) => withDiagLog(localizeNode(node, t))')
+  out.push('const b = base as Record<string, any>')
+  out.push('const ln = (node: any, t: any, bt: any) => withDiagLog(localizeNode(node, t, bt))')
 
   for (const mod of CORE_MODULES) {
     const entries = nodes.filter(e => e.modulePath === mod.path)
