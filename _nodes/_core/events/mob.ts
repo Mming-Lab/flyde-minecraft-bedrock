@@ -1,65 +1,35 @@
-import type { CodeNode } from '@flyde/core'
 import {
   ServerEvent,
   type MobInteractedSignal,
   type TargetBlockHitSignal,
 } from 'socket-be'
-import { setCurrentContext } from '../../context-manager.ts'
-import { getCurrentWorld } from '../../ws-server.ts'
-import { toEnumString } from '../enum-utils.ts'
+import { defineEventNode } from '../_define.ts'
+import { toEnumString } from '../_enums.ts'
 
-const STYLE = { color: '#25567D' }
-
-export const OnMobInteracted: CodeNode = {
+export const OnMobInteracted = defineEventNode<MobInteractedSignal>({
   id: 'OnMobInteracted',
-  displayName: 'OnMobInteracted',
-  menuDisplayName: 'OnMobInteracted',
-  icon: 'bolt',
-  defaultStyle: STYLE,
-  completionOutputs: [],
-  inputs: {
-    world: { description: 'World output from MinecraftConnect node' },
-  },
+  event: ServerEvent.MobInteracted,
   outputs: {
-    mob:            { description: 'WorldMob object (interacted mob)' },
-    player:         { description: 'WorldPlayer object → pass to player info node' },
+    mob:              { description: 'WorldMob object (interacted mob)' },
+    player:           { description: 'WorldPlayer object → pass to player info node' },
     interaction_type: { description: 'Mob interaction type name' },
   },
-  run: ({ world }, { mob, player, interaction_type }, adv) => {
-    const w = getCurrentWorld()!
-    const handler = (ev: MobInteractedSignal) => {
-      setCurrentContext(w, ev.player)
-      mob.next(ev.mob)
-      player.next(ev.rawPlayer)
-      interaction_type.next(toEnumString('MobInteraction', ev.interactionType))
-    }
-    w.server.on(ServerEvent.MobInteracted, handler)
-    adv.onCleanup(() => w.server.remove(ServerEvent.MobInteracted, handler))
+  emit: (ev, o) => {
+    o.mob.next(ev.mob)
+    o.player.next(ev.rawPlayer)
+    o.interaction_type.next(toEnumString('MobInteraction', ev.interactionType))
   },
-}
+})
 
-export const OnTargetBlockHit: CodeNode = {
+export const OnTargetBlockHit = defineEventNode<TargetBlockHitSignal>({
   id: 'OnTargetBlockHit',
-  displayName: 'OnTargetBlockHit',
-  menuDisplayName: 'OnTargetBlockHit',
-  icon: 'bolt',
-  defaultStyle: STYLE,
-  completionOutputs: [],
-  inputs: {
-    world: { description: 'World output from MinecraftConnect node' },
-  },
+  event: ServerEvent.TargetBlockHit,
   outputs: {
     strength: { description: 'Redstone signal level (0–15)' },
-    player: { description: 'WorldPlayer object → pass to player info node' },
+    player:   { description: 'WorldPlayer object → pass to player info node' },
   },
-  run: ({ world }, { strength, player }, adv) => {
-    const w = getCurrentWorld()!
-    const handler = (ev: TargetBlockHitSignal) => {
-      setCurrentContext(w, ev.player)
-      strength.next(ev.redstoneLevel)
-      player.next(ev.rawPlayer)
-    }
-    w.server.on(ServerEvent.TargetBlockHit, handler)
-    adv.onCleanup(() => w.server.remove(ServerEvent.TargetBlockHit, handler))
+  emit: (ev, o) => {
+    o.strength.next(ev.redstoneLevel)
+    o.player.next(ev.rawPlayer)
   },
-}
+})
