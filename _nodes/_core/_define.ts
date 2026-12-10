@@ -1,6 +1,6 @@
 import type { CodeNode } from '@flyde/core'
-import type { ServerEvent } from 'socket-be'
-import { setCurrentContext } from '../context-manager.ts'
+import type { Agent, ServerEvent, World } from 'socket-be'
+import { getCurrentContext, setCurrentContext } from '../context-manager.ts'
 import { getCurrentWorld } from '../ws-server.ts'
 
 /**
@@ -71,6 +71,72 @@ export function defineEventNode<Signal = any>(spec: EventNodeSpec<Signal>): Code
       }
       world.server.on(event, handler)
       adv.onCleanup(() => world.server.remove(event, handler))
+    },
+  }
+}
+
+// ── エージェント系 ────────────────────────────────────────────────
+
+const AGENT_STYLE = { color: '#D83B01' }
+const TRIGGER_INPUT = { description: 'Trigger (optional)' }
+
+/** 方向の選択肢。agents.ts の複数ノードで共有する */
+export const DIRECTION_OPTIONS = [
+  { label: 'Forward', value: 'forward' },
+  { label: 'Back',    value: 'back' },
+  { label: 'Left',    value: 'left' },
+  { label: 'Right',   value: 'right' },
+  { label: 'Up',      value: 'up' },
+  { label: 'Down',    value: 'down' },
+]
+
+export const TURN_OPTIONS = [
+  { label: 'Left',  value: 'left' },
+  { label: 'Right', value: 'right' },
+]
+
+export interface AgentNodeSpec {
+  /** node id。displayName / menuDisplayName も同じ値になる */
+  id: string
+  description?: string
+  /** trigger の後ろに並ぶ追加入力。宣言順がポート順になる */
+  inputs?: Record<string, any>
+  /** 省略すると { done: {} } */
+  outputs?: Record<string, PortSpec>
+  /** agent は getOrCreateAgent() 済み。world はコマンドを直接撃ちたいとき用 */
+  run: (
+    agent: Agent,
+    inputs: Record<string, unknown>,
+    outputs: Record<string, { next: (v: unknown) => void }>,
+    world: World,
+  ) => Promise<void>
+}
+
+/**
+ * エージェントノードを作る。
+ * getCurrentContext() と getOrCreateAgent() の定型をここが持つ。
+ */
+export function defineAgentNode(spec: AgentNodeSpec): CodeNode {
+  const { id, description, inputs = {}, outputs = { done: {} }, run } = spec
+
+  return {
+    id,
+    displayName: id,
+    menuDisplayName: id,
+    ...(description !== undefined ? { description } : {}),
+    icon: 'robot',
+    defaultStyle: AGENT_STYLE,
+    inputs: { trigger: TRIGGER_INPUT, ...inputs },
+    outputs,
+    run: async (nodeInputs, nodeOutputs) => {
+      const { world } = getCurrentContext()
+      const agent = await world.getOrCreateAgent()
+      await run(
+        agent,
+        nodeInputs as Record<string, unknown>,
+        nodeOutputs as Record<string, { next: (v: unknown) => void }>,
+        world,
+      )
     },
   }
 }

@@ -51,3 +51,48 @@ test('未接続なら分かるエラーを投げる', () => {
     '未接続時に Minecraft 接続を促すエラーが出ていない'
   )
 })
+
+// ── エージェントノード ────────────────────────────────────────────
+
+test('エージェントノードの定型部分を揃える', () => {
+  const { defineAgentNode } = require('./_define')
+  const n = defineAgentNode({ id: 'AgentDemo', run: async () => {} })
+  assert.equal(n.id, 'AgentDemo')
+  assert.equal(n.displayName, 'AgentDemo')
+  assert.equal(n.icon, 'robot')
+  assert.equal(n.defaultStyle.color, '#D83B01')
+  assert.deepEqual(Object.keys(n.inputs), ['trigger'])
+  assert.deepEqual(Object.keys(n.outputs), ['done'])
+})
+
+test('追加入力は trigger の後ろに並ぶ', () => {
+  const { defineAgentNode } = require('./_define')
+  const n = defineAgentNode({
+    id: 'AgentDemo2',
+    inputs: { slot: { description: 'S' }, amount: { description: 'A' } },
+    run: async () => {},
+  })
+  assert.deepEqual(Object.keys(n.inputs), ['trigger', 'slot', 'amount'])
+})
+
+test('出力を指定すれば done を置き換える', () => {
+  const { defineAgentNode } = require('./_define')
+  const n = defineAgentNode({ id: 'AgentQ', outputs: { position: {} }, run: async () => {} })
+  assert.deepEqual(Object.keys(n.outputs), ['position'])
+})
+
+test('方向の select は現行と同じ選択肢・同じ順序', () => {
+  const { DIRECTION_OPTIONS, TURN_OPTIONS } = require('./_define')
+  assert.deepEqual(DIRECTION_OPTIONS, [
+    { label: 'Forward', value: 'forward' },
+    { label: 'Back',    value: 'back' },
+    { label: 'Left',    value: 'left' },
+    { label: 'Right',   value: 'right' },
+    { label: 'Up',      value: 'up' },
+    { label: 'Down',    value: 'down' },
+  ])
+  assert.deepEqual(TURN_OPTIONS, [
+    { label: 'Left',  value: 'left' },
+    { label: 'Right', value: 'right' },
+  ])
+})
