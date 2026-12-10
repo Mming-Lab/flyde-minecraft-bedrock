@@ -8,8 +8,9 @@
     "typecheck": "tsc --noEmit",
     "contract": "node scripts/snapshot-contract.js",
     "contract:update": "node scripts/snapshot-contract.js --update",
-    "lang": "node scripts/set-lang.js",
-    "lint:dead-code": "knip"
+    "lint:i18n": "node scripts/lint-i18n.js",
+    "lint:dead-code": "knip",
+    "lang": "node scripts/set-lang.js"
   },
   "peerDependencies": {
     "@flyde/core": "*",
