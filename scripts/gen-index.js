@@ -58,13 +58,17 @@ function renderIndex() {
 
   const out = [...HEADER, '']
 
-  out.push("import { localizeNode } from './_factory'")
-  out.push("import { withDiagLog } from './diag'")
+  // import は拡張子を明示し、JSON には import 属性を付ける。
+  // Flyde は .ts を ts-node 経由で読むが、環境によっては ts-node の登録に失敗して
+  // Node のネイティブ型ストリップ（= ESM）にフォールバックする。ESM は拡張子なしの
+  // 相対 import を解決できず、JSON には属性を要求するため、両方の経路で読める形にする。
+  out.push("import { localizeNode } from './_factory.ts'")
+  out.push("import { withDiagLog } from './diag.ts'")
   // ベース（en_US）は常に読む。未翻訳のロケールは英語表記にフォールバックする。
-  out.push(`import base from './_i18n/${BASE_LOCALE}.json'`)
-  out.push(`import i18n from './_i18n/${locale}.json'`)
+  out.push(`import base from './_i18n/${BASE_LOCALE}.json' with { type: 'json' }`)
+  out.push(`import i18n from './_i18n/${locale}.json' with { type: 'json' }`)
   for (const mod of CORE_MODULES) {
-    out.push(`import * as ${mod.ns} from './${mod.path}'`)
+    out.push(`import * as ${mod.ns} from './${mod.path}.ts'`)
   }
   out.push('')
   out.push('const n = i18n as Record<string, any>')

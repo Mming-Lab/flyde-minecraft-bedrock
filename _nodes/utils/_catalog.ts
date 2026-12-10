@@ -1,7 +1,7 @@
 import { MinecraftBlockTypes, MinecraftItemTypes, MinecraftEntityTypes } from '@minecraft/vanilla-data'
-import baseMaps from './_maps/en_US.json'  // ベース（未翻訳のフォールバック先。set-lang.js は書き換えない）
-import maps from './_maps/ja_JP.json'  // set-lang.js で書き換え
-import makecodeIds from './_makecode-ids.json'  // MakeCode に存在するID（セレクタ選択肢の絞り込み用）
+import baseMaps from './_maps/en_US.json' with { type: 'json' }  // ベース（未翻訳のフォールバック先。set-lang.js は書き換えない）
+import maps from './_maps/ja_JP.json' with { type: 'json' }  // set-lang.js で書き換え
+import makecodeIds from './_makecode-ids.json' with { type: 'json' }  // MakeCode に存在するID（セレクタ選択肢の絞り込み用）
 
 export type SelectOption = { value: string; label: string }
 

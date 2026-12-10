@@ -4,24 +4,24 @@
 // ロケールの切り替えは `npm run lang -- <locale>` で行います
 // （scripts/set-lang.js が下の i18n の import 行を書き換えます）。
 
-import { localizeNode } from './_factory'
-import { withDiagLog } from './diag'
-import base from './_i18n/en_US.json'
-import i18n from './_i18n/ja_JP.json'
-import * as conn from './_core/connection'
-import * as evPlayer from './_core/events/player'
-import * as evBlock from './_core/events/block'
-import * as evItem from './_core/events/item'
-import * as evMob from './_core/events/mob'
-import * as cmdGameplay from './_core/commands/gameplay'
-import * as cmdPlayer from './_core/commands/player'
-import * as info from './_core/utils/info'
-import * as selectors from './_core/utils/selectors'
-import * as converters from './_core/utils/converters'
-import * as math from './_core/utils/math'
-import * as assertUtil from './_core/utils/assert'
-import * as agents from './_core/agents'
-import * as scoreboard from './_core/scoreboard'
+import { localizeNode } from './_factory.ts'
+import { withDiagLog } from './diag.ts'
+import base from './_i18n/en_US.json' with { type: 'json' }
+import i18n from './_i18n/ja_JP.json' with { type: 'json' }
+import * as conn from './_core/connection.ts'
+import * as evPlayer from './_core/events/player.ts'
+import * as evBlock from './_core/events/block.ts'
+import * as evItem from './_core/events/item.ts'
+import * as evMob from './_core/events/mob.ts'
+import * as cmdGameplay from './_core/commands/gameplay.ts'
+import * as cmdPlayer from './_core/commands/player.ts'
+import * as info from './_core/utils/info.ts'
+import * as selectors from './_core/utils/selectors.ts'
+import * as converters from './_core/utils/converters.ts'
+import * as math from './_core/utils/math.ts'
+import * as assertUtil from './_core/utils/assert.ts'
+import * as agents from './_core/agents.ts'
+import * as scoreboard from './_core/scoreboard.ts'
 
 const n = i18n as Record<string, any>
 const b = base as Record<string, any>

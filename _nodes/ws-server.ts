@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync, unlinkSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { Server, ServerEvent, type World } from 'socket-be'
-import { diagLog } from './diag'
+import { diagLog } from './diag.ts'
 
 const log = (msg: string) => diagLog('INFO',  'ws-server', msg)
 const dbg = (msg: string) => diagLog('DEBUG', 'flyde-mc',  msg)

@@ -2,14 +2,17 @@ const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const { rewriteIndex, rewriteCatalog } = require('./set-lang')
 
+// JSON import には ESM 経路のための属性が必須
+const ATTR = " with { type: 'json' }"
+
 const INDEX_EN = [
-  "import base from './_i18n/en_US.json'",
-  "import i18n from './_i18n/en_US.json'",
+  `import base from './_i18n/en_US.json'${ATTR}`,
+  `import i18n from './_i18n/en_US.json'${ATTR}`,
 ].join('\n')
 
 const INDEX_JA = [
-  "import base from './_i18n/en_US.json'",
-  "import i18n from './_i18n/ja_JP.json'",
+  `import base from './_i18n/en_US.json'${ATTR}`,
+  `import i18n from './_i18n/ja_JP.json'${ATTR}`,
 ].join('\n')
 
 test('en_USから切り替えてもベース行は守られる', () => {
@@ -56,6 +59,8 @@ test('_catalogのlocale定数も書き換わる', () => {
 
 test('ベース行が失われたら検出できる', () => {
   const { assertBaseIntact } = require('./set-lang')
-  assert.throws(() => assertBaseIntact("import i18n from './_i18n/ja_JP.json'", 'index.flyde.ts'))
+  assert.throws(() => assertBaseIntact("import i18n from './_i18n/ja_JP.json'" + ATTR, 'index.flyde.ts'))
+  // 属性が落ちた行もベース行として認めない（ESM 経路で壊れるため）
+  assert.throws(() => assertBaseIntact("import base from './_i18n/en_US.json'", 'index.flyde.ts'))
   assert.doesNotThrow(() => assertBaseIntact(INDEX_JA, 'index.flyde.ts'))
 })

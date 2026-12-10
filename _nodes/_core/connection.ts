@@ -1,8 +1,8 @@
-import { CodeNode } from '@flyde/core'
+import type { CodeNode } from '@flyde/core'
 import { ServerEvent } from 'socket-be'
-import { getServer, stopServer } from '../ws-server'
-import { clearCurrentContext } from '../context-manager'
-import { diagLog } from '../diag'
+import { getServer, stopServer } from '../ws-server.ts'
+import { clearCurrentContext } from '../context-manager.ts'
+import { diagLog } from '../diag.ts'
 
 const log = (msg: string) => diagLog('INFO',  'connection', msg)
 const dbg = (msg: string) => diagLog('DEBUG', 'flyde-mc',    msg)

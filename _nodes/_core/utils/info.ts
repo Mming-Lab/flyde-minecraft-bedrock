@@ -1,4 +1,4 @@
-import { CodeNode } from '@flyde/core'
+import type { CodeNode } from '@flyde/core'
 
 const STYLE = { color: '#767676' }
 

@@ -25,8 +25,10 @@ const INDEX_PATH = path.join(ROOT, '_nodes/index.flyde.ts')
 const CATALOG_PATH = path.join(ROOT, '_nodes/utils/_catalog.ts')
 const BASE_LOCALE = 'en_US'
 
-const BASE_I18N_IMPORT = `import base from './_i18n/${BASE_LOCALE}.json'`
-const BASE_MAPS_IMPORT = `import baseMaps from './_maps/${BASE_LOCALE}.json'`
+// JSON の import 属性まで含めて一致を見る（ESM 経路で読むために必須の記述なので、
+// これが落ちていたら未翻訳の英語フォールバックごと壊れている）
+const BASE_I18N_IMPORT = `import base from './_i18n/${BASE_LOCALE}.json' with { type: 'json' }`
+const BASE_MAPS_IMPORT = `import baseMaps from './_maps/${BASE_LOCALE}.json' with { type: 'json' }`
 
 /** 行単位で置換する。pattern に一致した行だけ replacer を適用する */
 function replaceLines(content, pattern, replacer) {

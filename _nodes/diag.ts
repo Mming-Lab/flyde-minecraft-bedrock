@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync, readFileSync } from 'fs'
 import { join } from 'path'
-import { CodeNode } from '@flyde/core'
+import type { CodeNode } from '@flyde/core'
 
 const LEVELS = { DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3 } as const
 type LogLevel = keyof typeof LEVELS

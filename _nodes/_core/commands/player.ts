@@ -1,5 +1,5 @@
-import { CodeNode } from '@flyde/core'
-import { getCurrentContext } from '../../context-manager'
+import type { CodeNode } from '@flyde/core'
+import { getCurrentContext } from '../../context-manager.ts'
 
 const STYLE = { color: '#0078D7' }
 

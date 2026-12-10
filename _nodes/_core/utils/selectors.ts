@@ -1,5 +1,5 @@
-import { CodeNode } from '@flyde/core'
-import { BLOCK_ALL, ITEM_ALL, MOB_ALL, enumOpts } from '../../utils/_catalog'
+import type { CodeNode } from '@flyde/core'
+import { BLOCK_ALL, ITEM_ALL, MOB_ALL, enumOpts } from '../../utils/_catalog.ts'
 
 const STYLE = { color: '#767676' }
 

@@ -1,4 +1,4 @@
-import { CodeNode } from '@flyde/core'
+import type { CodeNode } from '@flyde/core'
 import {
   ServerEvent,
   type PlayerBouncedSignal,
@@ -12,9 +12,9 @@ import {
   type PlayerTravelledSignal,
   type PlayerDiedSignal,
 } from 'socket-be'
-import { setCurrentContext } from '../../context-manager'
-import { getCurrentWorld } from '../../ws-server'
-import { toEnumString } from '../enum-utils'
+import { setCurrentContext } from '../../context-manager.ts'
+import { getCurrentWorld } from '../../ws-server.ts'
+import { toEnumString } from '../enum-utils.ts'
 
 const STYLE = { color: '#25567D' }
 

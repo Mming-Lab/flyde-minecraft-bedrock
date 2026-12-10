@@ -1,5 +1,5 @@
-import { CodeNode } from '@flyde/core'
-import { diagLog } from '../../diag'
+import type { CodeNode } from '@flyde/core'
+import { diagLog } from '../../diag.ts'
 
 const STYLE = { color: '#767676' }
 

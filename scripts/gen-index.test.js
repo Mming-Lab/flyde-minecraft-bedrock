@@ -30,10 +30,21 @@ test('i18nキーの例外（LocaleName→ToJa）を保持する', () => {
   assert.ok(/export const LocaleName\s*=.*n\.ToJa/.test(renderIndex()))
 })
 
-test('全_coreモジュールをimportする', () => {
+test('全_coreモジュールを拡張子つきでimportする', () => {
+  // ESM 経路（ts-node 登録に失敗した環境）では拡張子なしの相対 import を解決できない
   const out = renderIndex()
   for (const mod of require('./lib/load-nodes').CORE_MODULES) {
-    assert.ok(out.includes(`'./${mod.path}'`), `${mod.path} のimportが無い`)
+    assert.ok(out.includes(`'./${mod.path}.ts'`), `${mod.path} のimportが無いか拡張子が落ちている`)
+  }
+})
+
+test('JSON importに import 属性を付ける', () => {
+  // ESM 経路では属性なしの JSON import が ERR_IMPORT_ATTRIBUTE_MISSING になる
+  const out = renderIndex()
+  const jsonImports = out.split('\n').filter(l => /^import .*\.json'/.test(l))
+  assert.ok(jsonImports.length >= 2, 'JSON import が見つからない')
+  for (const line of jsonImports) {
+    assert.match(line, /with \{ type: 'json' \}/, `属性が無い: ${line}`)
   }
 })
 
