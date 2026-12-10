@@ -72,6 +72,10 @@ export const GetWeather       = ln(cmdGameplay.GetWeather,       n.GetWeather,  
 export const FillBlocks       = ln(cmdGameplay.FillBlocks,       n.FillBlocks,       b.FillBlocks)
 export const GetTopSolidBlock = ln(cmdGameplay.GetTopSolidBlock, n.GetTopSolidBlock, b.GetTopSolidBlock)
 export const WorldQuery       = ln(cmdGameplay.WorldQuery,       n.WorldQuery,       b.WorldQuery)
+export const SetBlock         = ln(cmdGameplay.SetBlock,         n.SetBlock,         b.SetBlock)
+export const SpawnEntity      = ln(cmdGameplay.SpawnEntity,      n.SpawnEntity,      b.SpawnEntity)
+export const QueryEntities    = ln(cmdGameplay.QueryEntities,    n.QueryEntities,    b.QueryEntities)
+export const GetGameRule      = ln(cmdGameplay.GetGameRule,      n.GetGameRule,      b.GetGameRule)
 
 // Player commands
 export const GetPlayerLocation    = ln(cmdPlayer.GetPlayerLocation,    n.GetPlayerLocation,    b.GetPlayerLocation)
@@ -83,6 +87,7 @@ export const GetGameMode          = ln(cmdPlayer.GetGameMode,          n.GetGame
 export const GetPlayerAbilities   = ln(cmdPlayer.GetPlayerAbilities,   n.GetPlayerAbilities,   b.GetPlayerAbilities)
 export const GetPlayers           = ln(cmdPlayer.GetPlayers,           n.GetPlayers,           b.GetPlayers)
 export const GetLocalPlayer       = ln(cmdPlayer.GetLocalPlayer,       n.GetLocalPlayer,       b.GetLocalPlayer)
+export const GetPlayerExperience  = ln(cmdPlayer.GetPlayerExperience,  n.GetPlayerExperience,  b.GetPlayerExperience)
 
 // Info
 export const GetFromEntity              = ln(info.GetFromEntity,              n.GetFromEntity,              b.GetFromEntity)

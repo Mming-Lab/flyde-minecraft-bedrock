@@ -2171,5 +2171,147 @@
         "description": "WorldPlayerオブジェクト → プレイヤー情報ノードへ"
       }
     }
+  },
+  "SetBlock": {
+    "displayName": "ﾌﾞﾛｯｸ設置",
+    "menuDisplayName": "ﾌﾞﾛｯｸ設置",
+    "description": "指定した座標にブロックを1個置く",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "position": {
+        "name": "座標",
+        "description": "ブロックを置く座標 {x, y, z}"
+      },
+      "block_id": {
+        "name": "ﾌﾞﾛｯｸID",
+        "description": "ブロックID（例: minecraft:stone）"
+      },
+      "mode": {
+        "name": "置き方",
+        "description": "元のブロックをどうするか",
+        "options": {
+          "replace": "置き換える",
+          "keep": "残す",
+          "destroy": "壊す"
+        }
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "設置が終わったら true を流す"
+      },
+      "position": {
+        "name": "座標",
+        "description": "実際に置かれた座標 {x,y,z}"
+      }
+    }
+  },
+  "SpawnEntity": {
+    "displayName": "ｴﾝﾃｨﾃｨ召喚",
+    "menuDisplayName": "ｴﾝﾃｨﾃｨ召喚",
+    "description": "指定した座標にエンティティを出現させる",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "entity_id": {
+        "name": "ｴﾝﾃｨﾃｨID",
+        "description": "出現させるID（例: minecraft:chicken）"
+      },
+      "position": {
+        "name": "座標",
+        "description": "出現させる座標 {x,y,z}（省略時はプレイヤー位置）"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "完了",
+        "description": "処理が終わったら true を流す"
+      },
+      "spawned": {
+        "name": "成功",
+        "description": "実際に出現したかどうか（true/false）"
+      },
+      "position": {
+        "name": "座標",
+        "description": "出現した座標 {x,y,z}"
+      },
+      "entity_id": {
+        "name": "ｴﾝﾃｨﾃｨID",
+        "description": "出現したエンティティのID"
+      }
+    }
+  },
+  "QueryEntities": {
+    "displayName": "ｴﾝﾃｨﾃｨ検索",
+    "menuDisplayName": "ｴﾝﾃｨﾃｨ検索",
+    "description": "ターゲットセレクタでエンティティを探す",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "selector": {
+        "name": "ｾﾚｸﾀ",
+        "description": "ターゲットセレクタ（例: @e[type=chicken]）。空なら全部"
+      }
+    },
+    "outputs": {
+      "list": {
+        "name": "一覧",
+        "description": "見つかったエンティティの配列"
+      },
+      "count": {
+        "name": "件数",
+        "description": "見つかった数"
+      }
+    }
+  },
+  "GetGameRule": {
+    "displayName": "ｹﾞｰﾑﾙｰﾙ取得",
+    "menuDisplayName": "ｹﾞｰﾑﾙｰﾙ取得",
+    "description": "ゲームルールの値を読む",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      },
+      "rule": {
+        "name": "ﾙｰﾙ名",
+        "description": "ゲームルール名（例: doDaylightCycle）。空なら全部"
+      }
+    },
+    "outputs": {
+      "value": {
+        "name": "値",
+        "description": "[null可] ルールの値。ルール名が空なら全ルールのオブジェクト"
+      }
+    }
+  },
+  "GetPlayerExperience": {
+    "displayName": "経験値取得",
+    "menuDisplayName": "経験値取得",
+    "description": "プレイヤーの経験値レベルと進捗を取得する",
+    "inputs": {
+      "trigger": {
+        "name": "トリガー",
+        "description": "実行のきっかけ（省略可）"
+      }
+    },
+    "outputs": {
+      "level": {
+        "name": "ﾚﾍﾞﾙ",
+        "description": "経験値レベル"
+      },
+      "progress": {
+        "name": "進捗",
+        "description": "現在レベル内の進捗（0.0〜1.0）"
+      }
+    }
   }
 }

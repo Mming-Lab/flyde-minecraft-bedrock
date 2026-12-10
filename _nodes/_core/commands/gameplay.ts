@@ -119,3 +119,96 @@ export const WorldQuery = defineQueryNode({
     out.list.next(await (world.queryData as any)(inputs.type))
   },
 })
+
+export const SetBlock = defineCommandNode({
+  id: 'SetBlock',
+  color: COLOR,
+  inputs: {
+    position: { description: 'Position to place the block {x, y, z}' },
+    block_id: { description: 'Block ID (e.g. minecraft:stone)' },
+    mode: {
+      description: 'What to do with the existing block',
+      defaultValue: 'replace',
+      editorType: 'select',
+      editorTypeData: {
+        options: [
+          { label: 'Replace', value: 'replace' },
+          { label: 'Keep',    value: 'keep' },
+          { label: 'Destroy', value: 'destroy' },
+        ],
+      },
+    },
+  },
+  outputs: {
+    done:     { description: 'Emits true when the block is placed' },
+    position: { description: 'Position where the block was actually placed {x,y,z}' },
+  },
+  run: async ({ world }, inputs, out) => {
+    const placed = await world.setBlock(
+      inputs.position as { x: number; y: number; z: number },
+      String(inputs.block_id),
+      { mode: inputs.mode as any },
+    )
+    out.position.next(placed)
+    out.done.next(true)
+  },
+})
+
+export const SpawnEntity = defineCommandNode({
+  id: 'SpawnEntity',
+  color: COLOR,
+  inputs: {
+    entity_id: { description: 'Entity ID to spawn (e.g. minecraft:chicken)' },
+    position:  { description: 'Spawn position {x,y,z} (default: player location)', defaultValue: null },
+  },
+  outputs: {
+    done:      { description: 'Emits true when the spawn request completes' },
+    spawned:   { description: 'Whether the entity was actually spawned (true/false)' },
+    position:  { description: 'Position where the entity spawned {x,y,z}' },
+    entity_id: { description: 'Namespaced ID of the spawned entity' },
+  },
+  run: async ({ world }, inputs, out) => {
+    const position = inputs.position
+    const result = await world.spawnEntity(
+      String(inputs.entity_id),
+      position != null ? (position as any) : undefined,
+    )
+    out.spawned.next(result.wasSpawned)
+    out.position.next(result.spawnPos)
+    out.entity_id.next(result.entityType)
+    out.done.next(true)
+  },
+})
+
+export const QueryEntities = defineQueryNode({
+  id: 'QueryEntities',
+  color: COLOR,
+  inputs: {
+    selector: { description: 'Target selector (e.g. @e[type=chicken]). Empty = all entities', defaultValue: '' },
+  },
+  outputs: {
+    list:  { description: 'Array of matching entities {position, yRot, dimension, id, uniqueId}' },
+    count: { description: 'Number of matching entities' },
+  },
+  run: async ({ world }, inputs, out) => {
+    const selector = String(inputs.selector ?? '').trim()
+    const list = await world.queryEntities(selector === '' ? undefined : selector)
+    out.list.next(list)
+    out.count.next(list.length)
+  },
+})
+
+export const GetGameRule = defineQueryNode({
+  id: 'GetGameRule',
+  color: COLOR,
+  inputs: {
+    rule: { description: 'Game rule name (e.g. doDaylightCycle). Empty = get all rules' , defaultValue: '' },
+  },
+  outputs: {
+    value: { description: '[nullable] Value of the rule, or all rules as an object when rule is empty' },
+  },
+  run: async ({ world }, inputs, out) => {
+    const rule = String(inputs.rule ?? '').trim()
+    out.value.next(rule === '' ? await world.getGameRules() : (await world.getGameRule(rule) ?? null))
+  },
+})

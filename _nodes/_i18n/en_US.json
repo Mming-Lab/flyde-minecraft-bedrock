@@ -2171,5 +2171,147 @@
         "description": "WorldPlayer object → pass to the player info node"
       }
     }
+  },
+  "SetBlock": {
+    "displayName": "Set Block",
+    "menuDisplayName": "SetBlock",
+    "description": "Place a single block at the given position.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "position": {
+        "name": "position",
+        "description": "Position to place the block {x, y, z}"
+      },
+      "block_id": {
+        "name": "block_id",
+        "description": "Block ID (e.g. minecraft:stone)"
+      },
+      "mode": {
+        "name": "mode",
+        "description": "What to do with the existing block",
+        "options": {
+          "replace": "Replace",
+          "keep": "Keep",
+          "destroy": "Destroy"
+        }
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when the block is placed"
+      },
+      "position": {
+        "name": "position",
+        "description": "Position where the block was actually placed {x,y,z}"
+      }
+    }
+  },
+  "SpawnEntity": {
+    "displayName": "Spawn Entity",
+    "menuDisplayName": "SpawnEntity",
+    "description": "Spawn an entity at the given position.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "entity_id": {
+        "name": "entity_id",
+        "description": "Entity ID to spawn (e.g. minecraft:chicken)"
+      },
+      "position": {
+        "name": "position",
+        "description": "Spawn position {x,y,z} (default: player location)"
+      }
+    },
+    "outputs": {
+      "done": {
+        "name": "done",
+        "description": "Emits true when the spawn request completes"
+      },
+      "spawned": {
+        "name": "spawned",
+        "description": "Whether the entity was actually spawned (true/false)"
+      },
+      "position": {
+        "name": "position",
+        "description": "Position where the entity spawned {x,y,z}"
+      },
+      "entity_id": {
+        "name": "entity_id",
+        "description": "Namespaced ID of the spawned entity"
+      }
+    }
+  },
+  "QueryEntities": {
+    "displayName": "Query Entities",
+    "menuDisplayName": "QueryEntities",
+    "description": "Find entities with a target selector.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "selector": {
+        "name": "selector",
+        "description": "Target selector (e.g. @e[type=chicken]). Empty = all entities"
+      }
+    },
+    "outputs": {
+      "list": {
+        "name": "list",
+        "description": "Array of matching entities"
+      },
+      "count": {
+        "name": "count",
+        "description": "Number of matching entities"
+      }
+    }
+  },
+  "GetGameRule": {
+    "displayName": "Get Game Rule",
+    "menuDisplayName": "GetGameRule",
+    "description": "Read a game rule value.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      },
+      "rule": {
+        "name": "rule",
+        "description": "Game rule name (e.g. doDaylightCycle). Empty = get all rules"
+      }
+    },
+    "outputs": {
+      "value": {
+        "name": "value",
+        "description": "[nullable] Value of the rule, or all rules when rule is empty"
+      }
+    }
+  },
+  "GetPlayerExperience": {
+    "displayName": "Get Player Experience",
+    "menuDisplayName": "GetPlayerXP",
+    "description": "Read the player XP level and progress.",
+    "inputs": {
+      "trigger": {
+        "name": "trigger",
+        "description": "Trigger (optional)"
+      }
+    },
+    "outputs": {
+      "level": {
+        "name": "level",
+        "description": "Player XP level"
+      },
+      "progress": {
+        "name": "progress",
+        "description": "Progress into the current level (0.0–1.0)"
+      }
+    }
   }
 }

@@ -101,3 +101,17 @@ export const GetLocalPlayer = defineQueryNode({
     out.player.next({ ...snapshot, name: localPlayer.rawName })
   },
 })
+
+export const GetPlayerExperience = defineQueryNode({
+  id: 'GetPlayerExperience',
+  color: COLOR,
+  outputs: {
+    level:    { description: 'Player XP level' },
+    progress: { description: 'Progress into the current level (0.0–1.0)' },
+  },
+  run: async ({ player }, _in, out) => {
+    const xp = await player.getExperience()
+    out.level.next(xp.level)
+    out.progress.next(xp.amount)
+  },
+})

@@ -1,35 +1,35 @@
 {
   "activeLocale": "ja_JP",
   "localeHashes": {
-    "bg_BG": "a0ba4681dac8d6387fd63a12a9c8ed61ab589dd8",
-    "cs_CZ": "4f23a0aa903a375c1f02051e8a2675555b6b8659",
-    "da_DK": "31fb27866fd82a4a005b46116bef164645440415",
-    "de_DE": "94c6e38676ba586965367a2c4e7cb2e825953de5",
-    "el_GR": "ba3c94f7af15dece3cfcab1ab600f98d2c2aa17a",
-    "en_GB": "c2b5c3cee26c66cd59eff575b534ae952cefd2ac",
-    "en_US": "dee9d51b093c9bfe512ea5af45e78e9da0da484d",
-    "es_ES": "8f3ada3a479932206c2df42dd7a0d3f1051dc424",
-    "es_MX": "8f3ada3a479932206c2df42dd7a0d3f1051dc424",
-    "fi_FI": "f8cb64fc9665f1607eafc72dfafe067c2c1d4181",
-    "fr_CA": "fe5b07fcb5d8fd827cd9256322cb0236a41a12bb",
-    "fr_FR": "fe5b07fcb5d8fd827cd9256322cb0236a41a12bb",
-    "hu_HU": "4357fcc6b4f4237ec18c99995f537111b434543a",
-    "id_ID": "3f324a06ec220122abc874f64033aaac4fedc49b",
-    "it_IT": "a98de38b5383fea67a91102fa00f4febc079cac9",
-    "ja_JP": "8cd8fa5c8a67dd0670f196a7dc611c1f6f021c45",
-    "ko_KR": "280c84a0d477fa28f361ebae0b26c36d6aca93ab",
-    "nb_NO": "12bad120c89c30e6d30bce229ef94f2a1725ca7c",
-    "nl_NL": "48fc45fe15557f4a4d5f9d7f8377a13ada4d0b85",
-    "pl_PL": "8455377de6de6e489a070f1ac80d4a86b5fd5951",
-    "pt_BR": "b361357a284e09fb3489f100fdbbfb99ea26a7ad",
-    "pt_PT": "6c6626d5f89b9eb5629063161374208a5e7eb638",
-    "ru_RU": "fe55a91a960d765707fce6175bc3812072ccf0d5",
-    "sk_SK": "bd7c8587461bdf2fd646ac548d48aac6e4e40c97",
-    "sv_SE": "f00a98d7cf9efe6e9ec3e7d44f8042171ceb4c92",
-    "tr_TR": "52dde9ff4ca5e545a3b04a3dc27a5609dd1f8737",
-    "uk_UA": "7973bf1be41b28266fe6200ed02e27b6222501d9",
-    "zh_CN": "dc3e6d1177da15caf6d11e188eb35c71cbf06d7c",
-    "zh_TW": "1d951e9916d4ddb54e0e2c3084e9089e3b0f677b"
+    "bg_BG": "0d8dbc65d9e26736da93c67ee1f48dfcdab5963c",
+    "cs_CZ": "267d0b02f29f9ea44ae8a9142553ecefacf07d53",
+    "da_DK": "b9f9ad3c065cd66b2f788016853f06e42cc84211",
+    "de_DE": "87bbe4e4246197dc5bf3beb23674eac55a814d28",
+    "el_GR": "6559cea6f69d2a2d6cefaba2cd319e73aec9dee6",
+    "en_GB": "dd4d12bf6a84b4990c92bcf264b953ab14345601",
+    "en_US": "8cabbeb50a1060910a15504fff10cc02edca20e0",
+    "es_ES": "faa6ec42eb44b0d61136ce23a07c1ddf6f27629c",
+    "es_MX": "faa6ec42eb44b0d61136ce23a07c1ddf6f27629c",
+    "fi_FI": "6ac9f5be42e10df9e6134b6be1fdad926e845d7a",
+    "fr_CA": "d1c4a8f7ff12f8ee75294908c4c2d4e87fd3e26b",
+    "fr_FR": "d1c4a8f7ff12f8ee75294908c4c2d4e87fd3e26b",
+    "hu_HU": "aceaae6abfbad9a9a94800b4eb16e392f4546b08",
+    "id_ID": "73b8adf54c2fca428d427df6f79b99aa69f8c35a",
+    "it_IT": "dfb7605992da2b590aeaaee7f5a2f168d3f55d11",
+    "ja_JP": "75fca0d96eee5748dce55bfc16b56dd15618aa83",
+    "ko_KR": "bf9c316ef8df92fed62a0d2356c7902d22df3e8a",
+    "nb_NO": "47b1b24d0476b59ac8daede905e24b9cc54ad2c9",
+    "nl_NL": "fd60d10ace1c05707956dd7b2d1e0a202efeacad",
+    "pl_PL": "f8eedf9e43538321916f897f4b2259cac3e6ca68",
+    "pt_BR": "742b23b36f0e7ed56f4ae9f92a05563da88b7315",
+    "pt_PT": "1efe16e03da1b1238e6917118d45b41f790ecbb7",
+    "ru_RU": "824f2d4ae358abce95cd4b3fe9603490c82e92fc",
+    "sk_SK": "8c745f42e24d272862a23f910e48aa859a772b32",
+    "sv_SE": "25266fe5567f6deda65f37970f3d2192da0309e1",
+    "tr_TR": "4a7cb0bb9de66ef0be0af1b9b0a49ed888abf888",
+    "uk_UA": "e551c69fe0bfd9c39bafe9950985ebb6f4a986ab",
+    "zh_CN": "00ec8967610bb06947665a43b722201d161274ed",
+    "zh_TW": "fdf66fe841f70bd8e6476c2f887339fdd5ee6844"
   },
   "detail": {
     "en_US": {
@@ -1202,6 +1202,202 @@
           }
         ]
       },
+      "SetBlock": {
+        "nodeId": "SetBlock",
+        "displayName": "Set Block",
+        "menuDisplayName": "SetBlock",
+        "description": "Place a single block at the given position.",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "position",
+            "description": "Position to place the block {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "block_id",
+            "description": "Block ID (e.g. minecraft:stone)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "mode",
+            "description": "What to do with the existing block",
+            "defaultValue": "replace",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "replace",
+                "label": "Replace"
+              },
+              {
+                "value": "keep",
+                "label": "Keep"
+              },
+              {
+                "value": "destroy",
+                "label": "Destroy"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when the block is placed"
+          },
+          {
+            "name": "position",
+            "description": "Position where the block was actually placed {x,y,z}"
+          }
+        ]
+      },
+      "SpawnEntity": {
+        "nodeId": "SpawnEntity",
+        "displayName": "Spawn Entity",
+        "menuDisplayName": "SpawnEntity",
+        "description": "Spawn an entity at the given position.",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "entity_id",
+            "description": "Entity ID to spawn (e.g. minecraft:chicken)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "position",
+            "description": "Spawn position {x,y,z} (default: player location)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "done",
+            "description": "Emits true when the spawn request completes"
+          },
+          {
+            "name": "spawned",
+            "description": "Whether the entity was actually spawned (true/false)"
+          },
+          {
+            "name": "position",
+            "description": "Position where the entity spawned {x,y,z}"
+          },
+          {
+            "name": "entity_id",
+            "description": "Namespaced ID of the spawned entity"
+          }
+        ]
+      },
+      "QueryEntities": {
+        "nodeId": "QueryEntities",
+        "displayName": "Query Entities",
+        "menuDisplayName": "QueryEntities",
+        "description": "Find entities with a target selector.",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "selector",
+            "description": "Target selector (e.g. @e[type=chicken]). Empty = all entities",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "list",
+            "description": "Array of matching entities"
+          },
+          {
+            "name": "count",
+            "description": "Number of matching entities"
+          }
+        ]
+      },
+      "GetGameRule": {
+        "nodeId": "GetGameRule",
+        "displayName": "Get Game Rule",
+        "menuDisplayName": "GetGameRule",
+        "description": "Read a game rule value.",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "rule",
+            "description": "Game rule name (e.g. doDaylightCycle). Empty = get all rules",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "value",
+            "description": "[nullable] Value of the rule, or all rules when rule is empty"
+          }
+        ]
+      },
       "GetPlayerLocation": {
         "nodeId": "GetPlayerLocation",
         "displayName": "Get Player Location",
@@ -1437,6 +1633,35 @@
           {
             "name": "player",
             "description": "Local player object"
+          }
+        ]
+      },
+      "GetPlayerExperience": {
+        "nodeId": "GetPlayerExperience",
+        "displayName": "Get Player Experience",
+        "menuDisplayName": "GetPlayerXP",
+        "description": "Read the player XP level and progress.",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "trigger",
+            "description": "Trigger (optional)",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "level",
+            "description": "Player XP level"
+          },
+          {
+            "name": "progress",
+            "description": "Progress into the current level (0.0–1.0)"
           }
         ]
       },
@@ -5164,6 +5389,202 @@
           }
         ]
       },
+      "SetBlock": {
+        "nodeId": "SetBlock",
+        "displayName": "ﾌﾞﾛｯｸ設置",
+        "menuDisplayName": "ﾌﾞﾛｯｸ設置",
+        "description": "指定した座標にブロックを1個置く",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標",
+            "description": "ブロックを置く座標 {x, y, z}",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾌﾞﾛｯｸID",
+            "description": "ブロックID（例: minecraft:stone）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "置き方",
+            "description": "元のブロックをどうするか",
+            "defaultValue": "replace",
+            "mode": null,
+            "editorType": "select",
+            "condition": null,
+            "options": [
+              {
+                "value": "replace",
+                "label": "置き換える"
+              },
+              {
+                "value": "keep",
+                "label": "残す"
+              },
+              {
+                "value": "destroy",
+                "label": "壊す"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "設置が終わったら true を流す"
+          },
+          {
+            "name": "座標",
+            "description": "実際に置かれた座標 {x,y,z}"
+          }
+        ]
+      },
+      "SpawnEntity": {
+        "nodeId": "SpawnEntity",
+        "displayName": "ｴﾝﾃｨﾃｨ召喚",
+        "menuDisplayName": "ｴﾝﾃｨﾃｨ召喚",
+        "description": "指定した座標にエンティティを出現させる",
+        "icon": "play",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ｴﾝﾃｨﾃｨID",
+            "description": "出現させるID（例: minecraft:chicken）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "座標",
+            "description": "出現させる座標 {x,y,z}（省略時はプレイヤー位置）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "完了",
+            "description": "処理が終わったら true を流す"
+          },
+          {
+            "name": "成功",
+            "description": "実際に出現したかどうか（true/false）"
+          },
+          {
+            "name": "座標",
+            "description": "出現した座標 {x,y,z}"
+          },
+          {
+            "name": "ｴﾝﾃｨﾃｨID",
+            "description": "出現したエンティティのID"
+          }
+        ]
+      },
+      "QueryEntities": {
+        "nodeId": "QueryEntities",
+        "displayName": "ｴﾝﾃｨﾃｨ検索",
+        "menuDisplayName": "ｴﾝﾃｨﾃｨ検索",
+        "description": "ターゲットセレクタでエンティティを探す",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ｾﾚｸﾀ",
+            "description": "ターゲットセレクタ（例: @e[type=chicken]）。空なら全部",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "一覧",
+            "description": "見つかったエンティティの配列"
+          },
+          {
+            "name": "件数",
+            "description": "見つかった数"
+          }
+        ]
+      },
+      "GetGameRule": {
+        "nodeId": "GetGameRule",
+        "displayName": "ｹﾞｰﾑﾙｰﾙ取得",
+        "menuDisplayName": "ｹﾞｰﾑﾙｰﾙ取得",
+        "description": "ゲームルールの値を読む",
+        "icon": "magnifying-glass",
+        "color": "#8F6D40",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          },
+          {
+            "name": "ﾙｰﾙ名",
+            "description": "ゲームルール名（例: doDaylightCycle）。空なら全部",
+            "defaultValue": "",
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "値",
+            "description": "[null可] ルールの値。ルール名が空なら全ルールのオブジェクト"
+          }
+        ]
+      },
       "GetPlayerLocation": {
         "nodeId": "GetPlayerLocation",
         "displayName": "プレイヤー座標取得",
@@ -5399,6 +5820,35 @@
           {
             "name": "プレイヤー",
             "description": "ローカルプレイヤーオブジェクト"
+          }
+        ]
+      },
+      "GetPlayerExperience": {
+        "nodeId": "GetPlayerExperience",
+        "displayName": "経験値取得",
+        "menuDisplayName": "経験値取得",
+        "description": "プレイヤーの経験値レベルと進捗を取得する",
+        "icon": "magnifying-glass",
+        "color": "#0078D7",
+        "inputs": [
+          {
+            "name": "トリガー",
+            "description": "実行のきっかけ（省略可）",
+            "defaultValue": null,
+            "mode": null,
+            "editorType": null,
+            "condition": null,
+            "options": null
+          }
+        ],
+        "outputs": [
+          {
+            "name": "ﾚﾍﾞﾙ",
+            "description": "経験値レベル"
+          },
+          {
+            "name": "進捗",
+            "description": "現在レベル内の進捗（0.0〜1.0）"
           }
         ]
       },
