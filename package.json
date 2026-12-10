@@ -18,7 +18,7 @@
     "@minecraft/vanilla-data": "*",
     "@types/node": "^20.0.0",
     "knip": "^6.17.1",
-    "socket-be": "*",
+    "socket-be": "^2.8.1",
     "typescript": "^5.0.0"
   },
   "keywords": [

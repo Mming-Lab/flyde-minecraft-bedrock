@@ -62,12 +62,13 @@ export const OnBlockPlaced: CodeNode = {
   run: ({ world }, { block, player, underwater, place_method, item }, adv) => {
     const w = getCurrentWorld()!
     const handler = (ev: BlockPlacedSignal) => {
-      setCurrentContext(w, ev.player)
+      // socket-be 2.8 以降、コマンドによる設置ではプレイヤー関連が undefined になる
+      if (ev.player) setCurrentContext(w, ev.player)
       block.next(ev.placedBlockType)
-      player.next(ev.rawPlayer)
-      underwater.next(ev.placedUnderwater)
+      player.next(ev.rawPlayer ?? null)
+      underwater.next(ev.placedUnderwater ?? null)
       place_method.next(toEnumString('BlockPlaceMethod', ev.placementMethod))
-      item.next(ev.itemStackBeforePlace)
+      item.next(ev.itemStackBeforePlace ?? null)
     }
     w.server.on(ServerEvent.BlockPlaced, handler)
     adv.onCleanup(() => w.server.remove(ServerEvent.BlockPlaced, handler))
