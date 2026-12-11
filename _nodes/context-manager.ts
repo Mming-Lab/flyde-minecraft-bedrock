@@ -1,31 +1,29 @@
 import type { World, Player } from 'socket-be'
+import { processState } from './process-state.ts'
 
 interface McContext {
   world: World
   player: Player
 }
 
-// Flyde がモジュールキャッシュをクリアして再 require した場合でも、
-// TS ソース・dist バンドルで別インスタンスになった場合でも、
-// process オブジェクト経由で同一コンテキストを共有する。
-let _ctx: McContext | null = (process as any).__fmcContext ?? null
-
-function syncToProcess(): void {
-  ;(process as any).__fmcContext = _ctx
-}
+/**
+ * 現在操作対象の world と player を保持する（教室用途＝1人ずつ使用が前提）。
+ *
+ * イベントノードがハンドラ内で setCurrentContext() を呼び、
+ * コマンドノードが getCurrentContext() で取り出す。
+ * 状態は process に置いてフロー再起動をまたいで保つ（process-state.ts）。
+ */
 
 export function setCurrentContext(world: World, player: Player): void {
-  _ctx = { world, player }
-  syncToProcess()
+  processState.context = { world, player }
 }
 
 export function getCurrentContext(): McContext {
-  if (!_ctx) _ctx = (process as any).__fmcContext ?? null
-  if (!_ctx) throw new Error('Not connected to Minecraft. Please connect first.')
-  return _ctx
+  const ctx = processState.context
+  if (!ctx) throw new Error('Not connected to Minecraft. Please connect first.')
+  return ctx
 }
 
 export function clearCurrentContext(): void {
-  _ctx = null
-  syncToProcess()
+  processState.context = null
 }

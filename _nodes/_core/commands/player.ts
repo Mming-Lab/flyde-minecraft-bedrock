@@ -7,7 +7,9 @@ export const GetPlayerLocation = defineQueryNode({
   color: COLOR,
   outputs: {
     position:  { description: 'Player position {x,y,z}' },
-    direction: { description: 'Look direction vector {x,y,z}' },
+    // socket-be の query() は yaw しか返さないため、ベクトルではなく角度。
+    // GetPlayerOrientation の angle と同じ値になる。
+    direction: { description: 'Player yaw angle (degrees). Same value as GetPlayerOrientation' },
   },
   run: async ({ player }, _in, out) => {
     const result = await player.query()

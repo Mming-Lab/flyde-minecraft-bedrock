@@ -216,7 +216,7 @@ export const Vector3Lerp: CodeNode = {
 export const Vector3Normalize: CodeNode = {
   id: 'Vector3Normalize',
   displayName: 'Vector3Normalize',
-  menuDisplayName: 'Vec3Normalize',
+  menuDisplayName: 'Vector3Normalize',
   icon: 'calculator',
   defaultStyle: STYLE,
   inputs: {

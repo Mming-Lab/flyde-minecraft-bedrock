@@ -3,21 +3,20 @@ import { ServerEvent } from 'socket-be'
 import { getServer, stopServer } from '../ws-server.ts'
 import { clearCurrentContext } from '../context-manager.ts'
 import { diagLog } from '../diag.ts'
+import { onceInProcess, processState } from '../process-state.ts'
 
 const log = (msg: string) => diagLog('INFO',  'connection', msg)
 const dbg = (msg: string) => diagLog('DEBUG', 'flyde-mc',    msg)
 
 const STYLE = { color: '#5C5C5C' }
 
-if (!(process as any).__fmcRejectionHandlerRegistered) {
-  ;(process as any).__fmcRejectionHandlerRegistered = true
+// モジュール再読込のたびに登録すると多重になるので1回だけ登録する。
+onceInProcess('rejectionHandler', () => {
   process.on('unhandledRejection', (reason: unknown) => {
     if (String(reason).includes('fetch')) return
     console.error('\n[Error]', reason, '\n')
   })
-}
-
-let _mcConnectRunning = false
+})
 
 export const MinecraftConnect: CodeNode = {
   id: 'MinecraftConnect',
@@ -35,10 +34,10 @@ export const MinecraftConnect: CodeNode = {
     error: {},
   },
   run: ({ port }, { world, error }, adv) => {
-    if (_mcConnectRunning) {
+    if (processState.connectRunning) {
       return new Promise<void>(() => {})
     }
-    _mcConnectRunning = true
+    processState.connectRunning = true
     return new Promise<void>((resolve) => {
       try {
         const p = port ?? 8080
@@ -63,12 +62,12 @@ export const MinecraftConnect: CodeNode = {
           server.remove(ServerEvent.WorldRemove, removeHandler)
           await stopServer()
           clearCurrentContext()
-          _mcConnectRunning = false
+          processState.connectRunning = false
           resolve()
         })
       } catch (e) {
         error.next(String(e))
-        _mcConnectRunning = false
+        processState.connectRunning = false
         resolve()
       }
     })
