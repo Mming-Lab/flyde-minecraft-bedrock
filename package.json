@@ -11,6 +11,7 @@
     "lint:i18n": "node scripts/lint-i18n.js",
     "lint:dead-code": "knip",
     "gen:index": "node scripts/gen-index.js",
+    "new-node": "node scripts/new-node.js",
     "lang": "node scripts/set-lang.js"
   },
   "peerDependencies": {
